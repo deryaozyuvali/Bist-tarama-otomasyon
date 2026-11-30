@@ -139,3 +139,16 @@ listeye girmek "al" demek değildir, elle inceleme listesini daraltır.
 - **Patron/ortak güvenilirliği:** ortaklar hakkında adli süreç nedeniyle şirketin temerrüde
   düştüğü KAP'tan belgelenirse aynı dosyada `ortak_adli_surec` kategorisiyle ağır bayrak
   (⚠ PATRON/ORTAK) yazılır (şu an: SKYLP).
+
+## Serbest nakit akışı tablosu (GEM v6.2 + Çağkan)
+
+`python temel/fcf_tablo.py` → `results/temel/fcf/BIST_FCF_2024-2026.xlsx`
+
+- 2024/9, 2025/9, 2026/9 TTM (yıllık) serbest nakit akışı, tüm BIST şirketleri için; banka, sigorta/emeklilik,
+  holding (sektör veya unvan), GYO, MKYO, GSYO hesaplanmaz.
+- **GEM FCF_STD** = CFO − (MDV/MODV + YAGM alımı) − kira anapara (finansman bölümü); FCF_HLD = + yatırım bölümünde
+  alınan temettü. C6 (ters işaret), C7 (çeyrek kayıt sayısı) ve statüler (KESİN / KOŞULLU / NULL kodları)
+  mekanik uygulanır; belge kontrolleri (C1, C9, C11, C14, TFRYK12) yapılmaz.
+- **Çağkan SNA** = CFO − min(CAPEX_STD, amortisman) − kira anapara.
+- Ham veri: `temel/ham/fcf/` (EVO). Ayrıntılı tanımlar Excel'in README sayfasında.
+
