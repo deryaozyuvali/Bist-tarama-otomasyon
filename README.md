@@ -99,8 +99,8 @@ listeye girmek "al" demek değildir, elle inceleme listesini daraltır.
   K4 işlerde daralma yok (vekil gösterge).
 - **K2 nasıl ölçülür:** kayan 12 aylık pencereler — son açıklanan dönemin
   TTM'i ile 1 ve 2 yıl önceki aynı dönemin TTM'i (ör. 2026/9, 2025/9, 2024/9).
-  Son pencere > 0 ve en az 2/3 pencere > 0 olmalı. Her pencere kendi döneminin
-  TL'siyle (TMS 29) olduğundan yalnız işaret karşılaştırılır; boş pencere sıfır
+  Son pencere > 0 ve en az 2/3 pencere > 0 olmalı. EVO eski dönemleri son satın alma
+  gücüne çektiği için tutarlar karşılaştırılabilir, ama kural yalnız işarete bakar; boş pencere sıfır
   sayılmaz. EVO'da 2023/9 TTM tüm şirketlerde boş olduğundan en fazla 3 pencere
   var. Pencere verisi: `temel/ham/sna_pencere.csv`. Negatif geçmiş pencere
   hafif bayrak olarak yazılır.

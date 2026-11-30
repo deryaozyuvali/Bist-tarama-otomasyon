@@ -213,7 +213,7 @@ def main():
 
 README = [
     ("BAŞLIK", "BIST serbest nakit akışı — GEM v6.2 (FCF v2.2) ve Çağkan formülü, 2024/9 · 2025/9 · 2026/9 TTM"),
-    ("", "Kaynak: EVO / Fintables (veri_sorgula), 30.11.2026'da çekildi. Tutarlar milyon TL; her pencere kendi döneminin TL'siyle (TMS 29) raporlanmış TTM değeridir — pencereler arası tutar karşılaştırması yapılmaz, işaret ve oran karşılaştırılır."),
+    ("", "Kaynak: EVO / Fintables (veri_sorgula), 30.11.2026'da çekildi. Tutarlar milyon TL. EVO eski dönemleri son satın alma gücüne (TMS 29, son bilanço tarihi) göre yeniden düzenliyor (kontrol: TRMET 2025/9 CFO = şirketin 2026/9 raporundaki karşılaştırmalı rakam); bu yüzden pencereler arası tutarlar doğrudan karşılaştırılabilir."),
     ("", "Her pencere yıllıktır: TTM = o dönem sonuna kadar son 4 çeyrek (ör. 2026/9 = 2025/10–2026/9). EVO try_ttm alanı kullanıldı; çeyrek kayıt sayısı (try_ceyreklik) C7 kontrolü için sayıldı."),
     ("BAŞLIK", "Kapsam dışı (hesaplanmadı)"),
     ("", "Bankacılık, Sigorta, Emeklilik, Holding sektörü, Menkul Kıymet ve Girişim Sermayesi Yatırım Ortaklıkları, unvanında 'Gayrimenkul Yatırım Ortaklığı' geçenler (GYO). Ek olarak unvanında 'Holding' geçen şirketler de elendi (EVO sektörü başka olsa bile; ör. DEVA, PETKM, TAVHL — işletme şirketidir, isterseniz geri alınabilir). Liste 'Kapsam dışı' sayfasında."),
