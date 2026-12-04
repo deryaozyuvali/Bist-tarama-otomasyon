@@ -187,6 +187,37 @@ Videonun söylediği ama tanımlarını eksik bıraktığı kavramlar:
 
 ---
 
+## 8. BIST Buffett Filtresi v1 (uygulanan)
+
+Kararlar (2026-12-04): **Tüm BIST**, reel eşik **TÜFE**, çıktı **filtre** (sıralama sonra), brüt marj medyanı **%15**,
+likidite eşiği **5 mn TL/gün**, **holding ve GYO/gayrimenkul hariç**.
+
+**Veri (Fintables):** Yıllık tablolar 2016–2025 (395 → 633 şirket) + 2026 Mart/Haziran/Eylül; TÜFE 2003–Ağustos 2026.
+- 2016–2021 nominal, 2022+ TMS 29 (yıllar arası TL birimi farklı) → yalnızca **yıl içi oranlar** kullanılır.
+- Reel ROIC: 2016–2021 `(1+ROIC)/(1+TÜFE)-1`; 2022+ tablo zaten reel → tekrar düzeltilmez.
+- Borsadan çıkmış şirketler yok (hayatta kalma yanlılığı — backtest'te dikkat).
+- Finansallar (banka/sigorta/faktoring/leasing/aracı kurum) farklı şablon → ayrı filtre gerekecek.
+
+**Tanımlar**
+- ROIC = Çekirdek FVÖK × 0,78 / (Toplam Özkaynak + Net Borç); Çekirdek FVÖK = Brüt kâr − GYG − Pazarlama − Ar-Ge.
+- Net Borç = Kısa + uzun vadeli Finansal Borçlar − Nakit.
+- Sunucu medyan/stddev desteklemediği için: medyan ≥ X ⇔ gözlemlerin en az yarısı ≥ X; std ≤ s ⇔ AVG(x²) − AVG(x)² ≤ s².
+
+| # | Filtre | Eşik |
+|---|---|---|
+| FL | Likidite | Eylül 2026'dan beri ort. günlük hacim ≥ 5 mn TL |
+| F1 | Reel ROIC | 2016–2025 ≥ 7 yıl veri, medyan ≥ %10; 2024, 2025, TTM medyan ≥ %12; 2022–TTM negatif yok |
+| F2 | Brüt marj | 2016–2025 medyan ≥ %15; std ≤ 6 puan |
+| F3 | Sermaye hafifliği | 2021–2025 toplam Capex / FNA ≤ %60 |
+| F4 | Nakit kalitesi | 2021–2025 toplam SNA > 0; FNA / FAVÖK ≥ %60 |
+| F5 | Bilanço | Net borç / FAVÖK (TTM) ≤ 2 |
+| F6 | Sulandırma | 2021+ bedelli oranları toplamı ≤ %10 |
+| F7 | Fiyat | (sonraki adım) |
+
+Sorgu: `buffett/buffett_filtre.sql` · İlk sonuç: `results/buffett/2026-12-04_buffett_filtre_v1.md` (461 → 3).
+
+---
+
 ## Kaynaklar
 
 - Frazzini, Kabiller, Pedersen — *Buffett's Alpha*: [NBER WP 19681](https://nber.org/papers/w19681), [SSRN](https://papers.ssrn.com/abstract=3197185), [CFA Institute özet](https://rpc.cfainstitute.org/en/research/financial-analysts-journal/2018/faj-v74-n4-3)
