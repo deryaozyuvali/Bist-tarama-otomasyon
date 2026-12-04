@@ -11,6 +11,7 @@ mantığına (RSI/MACD/OBV, mum formasyonları vb.) hiç dokunulmadı — sadece
 |---|---|---|
 | **Günlük tarama** | `xutum_tarama_v2.py`, `xutum_tarama_haftalik_son.py` | Her hafta içi gün 09:30 (İstanbul) |
 | **Mum tarama** | `mum_tarama_v1_7_strict_raw_ohlc.py` | Sadece haftanın SON işlem günü ve ayın SON işlem günü, kapanıştan sonra (18:30 İstanbul) |
+| **Ülke / ons altın taraması** | `ulke_altin_tarama.py` | Her Cumartesi 10:00 (İstanbul) |
 
 Mum taramanın "hafta/ay sonu mu?" kararını `gate.py` veriyor. Bu, resmi BIST
 (XIST) takvimini kullanıyor — yani resmi tatil yüzünden hafta Cuma yerine
@@ -71,6 +72,8 @@ Bir workflow'un zamanlamasını beklemeden hemen çalıştırmak için:
 - `results/gunluk/latest_*.csv` → en güncel günlük tarama sonucu
 - `results/mum/<TARİH>/` → o hafta/ay sonu mum tarama çıktıları
 - `results/mum/latest.csv` → en güncel mum tarama sonucu
+- `results/ulke_altin/<TARİH>/` → o haftanın ülke/ons altın taraması
+- `results/ulke_altin/latest.md` → en güncel özet tablo (GitHub'da doğrudan okunur)
 
 Bu dosyalar repo geçmişinde kalıcı olarak birikir, yani istediğin zaman
 geçmiş tarihli bir taramaya da bakabilirsin.
@@ -79,6 +82,9 @@ geçmiş tarihli bir taramaya da bakabilirsin.
 
 - `xutum_tarama_v2.py`, `xutum_tarama_haftalik_son.py`,
   `mum_tarama_v1_7_strict_raw_ohlc.py` — orijinal script'lerin, **değiştirilmeden**.
+- `ulke_altin_tarama.py` — ~30 ülke borsasını ons altın bazında (endeks USD /
+  ons) kendi geçmişine göre konumlar; ülke ETF'lerinden F/K, PD/DD ve temettü
+  verimini ekler; ikisini birleştiren bir "ucuzluk skoru" üretir (yeni).
 - `gate.py` — mum taramanın hafta/ay sonu kontrolü (yeni).
 - `.github/workflows/*.yml` — zamanlama tanımları (yeni).
 - `requirements.txt` — gerekli Python paketleri.
