@@ -212,9 +212,9 @@ likidite eşiği **5 mn TL/gün**, **holding ve GYO/gayrimenkul hariç**.
 | F4 | Nakit kalitesi | 2021–2025 toplam SNA > 0; FNA / FAVÖK ≥ %60 |
 | F5 | Bilanço | Net borç / FAVÖK (TTM) ≤ 2 |
 | F6 | Sulandırma | 2021+ bedelli oranları toplamı ≤ %10 |
-| F7 | Fiyat | (sonraki adım) |
+| F7 | Fiyat | Sahip kârı (0,78×Çekirdek FVÖK + Amortisman − min(Capex, Amortisman), TTM) / FD ≥ %6 reel **ve** FD/FAVÖK ≤ 12 |
 
-Sorgu: `buffett/buffett_filtre.sql` · Sonuçlar: v1 (std ≤ 6) `results/buffett/2026-12-04_buffett_filtre_v1.md` (461 → 3); v1.1 (std ≤ 8) `results/buffett/2026-12-04_buffett_filtre_v1_1.md` (461 → 5).
+Sorgu: `buffett/buffett_filtre.sql` · Sonuçlar: v1 (std ≤ 6) `results/buffett/2026-12-04_buffett_filtre_v1.md` (461 → 3); v1.1 (std ≤ 8) `results/buffett/2026-12-04_buffett_filtre_v1_1.md` (461 → 5); v1.2 (+F7, sorgu `buffett/buffett_f7_fiyat.sql`) `results/buffett/2026-12-04_buffett_filtre_v1_2.md` (5 → 3: MAVI, NTGAZ, CLEBI).
 
 ---
 
