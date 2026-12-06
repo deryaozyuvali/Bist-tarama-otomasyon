@@ -208,14 +208,14 @@ likidite eşiği **5 mn TL/gün**, **holding ve GYO/gayrimenkul hariç**.
 | FL | Likidite | Eylül 2026'dan beri ort. günlük hacim ≥ 5 mn TL |
 | F1 | Reel ROIC | 2016–2025 ≥ 7 yıl veri, medyan ≥ %10; 2024, 2025, TTM medyan ≥ %12; 2022–TTM negatif yok |
 | F2 | Brüt marj | 2016–2025 medyan ≥ %15; std ≤ 8 puan (v1'de 6 puandı) |
-| F3 | Bakım yatırımı (v2) | 2021–2025 toplam bakım capex [yıllık min(capex, amortisman)] / FAVÖK ≤ %35 (v1: capex / FNA ≤ %60) |
+| F3 | Bakım yatırımı (v2.2) | 2021–2025 toplam bakım capex [yıllık min(capex, amortisman)] / FAVÖK ≤ %45 (v2.0–2.1: %35; v1: capex / FNA ≤ %60) |
 | F4 | Nakit kalitesi | 2021–2025 toplam SNA > 0; FNA / FAVÖK ≥ %60 |
 | F5 | Bilanço | Net borç / FAVÖK (TTM) ≤ 2 |
 | F6 | Sulandırma | 2021+ bedelli oranları toplamı ≤ %10 |
 | F7 | Fiyat | Sahip kârı (0,78×Çekirdek FVÖK + Amortisman − min(Capex, Amortisman), TTM) / FD ≥ %6 reel **ve** FD/FAVÖK ≤ 12 |
 | F8 | Sermaye tahsisi (v2.1) | Pencere içi reel net kârın ≥ %80'i dağıtıldı **veya** alıkonan reel sermayenin artımsal reel NOPAT getirisi ≥ %10. Pencere: 2016–17 → 2024–25 (veri yoksa 2018–19 → 2024–25) |
 
-Sorgu: `buffett/buffett_filtre.sql` · Sonuçlar: v1 (std ≤ 6) `results/buffett/2026-12-04_buffett_filtre_v1.md` (461 → 3); v1.1 (std ≤ 8) `results/buffett/2026-12-04_buffett_filtre_v1_1.md` (461 → 5); v1.2 (+F7) `results/buffett/2026-12-04_buffett_filtre_v1_2.md` (5 → 3: MAVI, NTGAZ, CLEBI); v2 (F3 bakım yatırımı, +F8) `results/buffett/2026-12-06_buffett_filtre_v2.md` (23 aday → 4 kalite → 3: MAVI, NTGAZ, CLEBI); v2.1 (F8 en uzun pencere + duyarlılık testi) `results/buffett/2026-12-06_buffett_filtre_v2_1.md` (sonuç aynı; F3 %45 olursa + TBORG, LOGO, MTRKS).
+Sorgu: `buffett/buffett_filtre.sql` · Sonuçlar: v1 (std ≤ 6) `results/buffett/2026-12-04_buffett_filtre_v1.md` (461 → 3); v1.1 (std ≤ 8) `results/buffett/2026-12-04_buffett_filtre_v1_1.md` (461 → 5); v1.2 (+F7) `results/buffett/2026-12-04_buffett_filtre_v1_2.md` (5 → 3: MAVI, NTGAZ, CLEBI); v2 (F3 bakım yatırımı, +F8) `results/buffett/2026-12-06_buffett_filtre_v2.md` (23 aday → 4 kalite → 3: MAVI, NTGAZ, CLEBI); v2.1 (F8 en uzun pencere + duyarlılık testi) `results/buffett/2026-12-06_buffett_filtre_v2_1.md` (sonuç aynı; F3 %45 olursa + TBORG, LOGO, MTRKS); **v2.2 (F3 eşiği %45) `results/buffett/2026-12-06_buffett_filtre_v2_2.md` → 6: MAVI, NTGAZ, CLEBI, TBORG, LOGO, MTRKS**.
 
 **Filtrede olmayan, elle bakılacak nitel kontroller** (yayıncı videosuyla karşılaştırmadan): yönetim dürüstlüğü ve ilişkili taraf işlemleri, moat'ın kaynağı (dağıtım, regülasyon, marka, ölçek), teknolojik/yapay zekâ kaynaklı bozulma riski, kriz dönemlerinde (2018, 2020) satış ve marj dayanıklılığı. Yatırımcı düzeyinde kaldıraç kullanılmaz (portföy kuralı).
 

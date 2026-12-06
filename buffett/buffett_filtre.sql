@@ -14,7 +14,7 @@
 --   F1 Reel ROIC: 2016–2025 en az 7 yıl veri, medyan >= %10; son 3 dönem (2024, 2025, TTM) medyan >= %12;
 --                 2022–TTM arasında negatif dönem yok
 --   F2 Brüt marj: 2016–2025 medyan >= %15, standart sapma <= 8 puan
---   F3 Bakım yatırımı (v2): 2021–2025 toplam bakım capex / toplam FAVÖK <= %35
+--   F3 Bakım yatırımı (v2): 2021–2025 toplam bakım capex / toplam FAVÖK <= %45 (v2.0–2.1: %35)
 --                 bakım capex (yıllık) = min(capex, amortisman). Büyüme capex'i burada cezalandırılmaz;
 --                 değer yaratıp yaratmadığına F8 bakar. (v1: toplam capex / FNA <= %60)
 --   F4 Nakit kalitesi: 2021–2025 toplam serbest nakit akışı > 0 ve FNA / FAVÖK >= %60
@@ -195,7 +195,7 @@ bayrak AS (
     CASE WHEN l.ort_hacim >= 5000000 THEN 1 ELSE 0 END AS fl,
     CASE WHEN k.n_roic >= 7 AND 2 * k.n_roic10 >= k.n_roic AND 2 * k.n_son3_12 >= k.n_son3 AND k.n_son3 >= 2 AND k.min_roic_son5 >= 0 THEN 1 ELSE 0 END AS f1,
     CASE WHEN k.n_gm >= 7 AND 2 * k.n_gm15 >= k.n_gm AND k.var_gm <= 0.0064 THEN 1 ELSE 0 END AS f2,
-    CASE WHEN k.favok_5y > 0 AND 1.0 * n.bakim_5y / k.favok_5y <= 0.35 THEN 1 ELSE 0 END AS f3,
+    CASE WHEN k.favok_5y > 0 AND 1.0 * n.bakim_5y / k.favok_5y <= 0.45 THEN 1 ELSE 0 END AS f3,
     CASE WHEN n.cfo_5y + n.capex_5y > 0 AND k.favok_5y > 0 AND 1.0 * n.cfo_5y / k.favok_5y >= 0.60 THEN 1 ELSE 0 END AS f4,
     CASE WHEN k.favok_ttm > 0 AND (k.net_borc_son <= 0 OR 1.0 * k.net_borc_son / k.favok_ttm <= 2) THEN 1 ELSE 0 END AS f5,
     CASE WHEN COALESCE(su.bedelli_top, 0) <= 10 THEN 1 ELSE 0 END AS f6,
