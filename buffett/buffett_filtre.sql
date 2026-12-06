@@ -10,7 +10,8 @@
 --
 -- Filtreler:
 --   F0 Evren : standart şablon; Holding, Gayrimenkul/GYO, finansal sektörler hariç
---   FL Likidite: 2026-09-01 sonrası ort. günlük işlem hacmi >= 5 milyon TL
+--   FL Likidite: KALDIRILDI (v2.3). fl sütunu bilgi amaçlı hesaplanıyor (2026-09-01 sonrası ort. günlük hacim >= 5 mn TL);
+--                hacmi 5 mn TL altındaki 44 şirketin hiçbiri F1+F2'yi geçmiyor.
 --   F1 Reel ROIC: 2016–2025 en az 7 yıl veri, medyan >= %10; son 3 dönem (2024, 2025, TTM) medyan >= %12;
 --                 2022–TTM arasında negatif dönem yok
 --   F2 Brüt marj: 2016–2025 medyan >= %15, standart sapma <= 8 puan
@@ -266,6 +267,6 @@ SELECT kod, sektor, ROUND(CAST(pd / 1000000000 AS numeric), 1) AS pd_mr,
   f3, f4, f5, f6, f8,
   CASE WHEN fd > 0 AND oe > 0 AND 1.0 * oe / fd >= 0.06 AND favok_t > 0 AND 1.0 * fd / favok_t <= 12 THEN 1 ELSE 0 END AS f7
 FROM deg
-WHERE fl = 1 AND f1 = 1 AND f2 = 1
+WHERE f1 = 1 AND f2 = 1
 ORDER BY f3 + f4 + f5 + f6 + f8 DESC, 1.0 * oe / NULLIF(fd, 0) DESC
 LIMIT 100
