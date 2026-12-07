@@ -5,6 +5,8 @@ GEM FCF   : FCF_MASTER, FCF sayfası, dönem 2026/09, 'FCF · güncel baz (mn TL
             Amortisman: temel/ham/fcf/sirket_amortisman.csv am26 (2026/9 TTM, bin TL).
             CAPEX boşsa bakım yatırımı = amortisman; amortisman yoksa CAPEX'in tamamı.
 Funnel    : FCF_MASTER FUNNEL sayfası, Funnel MIN, 2026/06 ve 2026/09.
+Karne     : Bilanço /10 ve Hikâye /10, Dropbox /BIST/GEM Analizleri/satirlar/<KOD>2026Q3 karneleri
+            (temel/ham/fcf/gem_karne_2026q3.csv). Karnesi olmayan şirkette boş.
 P/FCF     : piyasa değeri (EVO, 07.12.2026) ÷ FCF; FCF ≤ 0 ise boş.
 Kapsam    : holding, banka, GYO, sigorta/emeklilik, yatırım ortaklıkları hariç (kapsam_disi.csv + master Tip=Holding).
 Kullanım  : python temel/fcf_pfcf.py <hesaplanmış FCF_MASTER.xlsx>
@@ -29,6 +31,7 @@ disi = set(pd.read_csv(H("temel/ham/fcf/kapsam_disi.csv")).kod)
 am = pd.read_csv(H("temel/ham/fcf/sirket_amortisman.csv")).set_index("kod")["am26"] / 1000
 pdg = pd.read_csv(H("temel/ham/fcf/piyasa_degeri_20261207.csv")).set_index("kod")["pd_mn"]
 
+karne = pd.read_csv(H("temel/ham/fcf/gem_karne_2026q3.csv")).set_index("kod")
 fun = pd.read_excel(sys.argv[1], "FUNNEL")
 fun = fun[fun["Dönem"].isin(["2026/06", "2026/09"])].pivot_table(index="Kod", columns="Dönem", values="Funnel MIN", aggfunc="first")
 m = m[(m["Tip"] != "Holding") & ~m.index.isin(disi)]
@@ -57,6 +60,8 @@ for k, r in m.iterrows():
         "Çağkan P/FCF": p / cag if pd.notna(cag) and cag > 0 and pd.notna(p) else np.nan,
         "Funnel 2026/6": fun["2026/06"].get(k, np.nan) if "2026/06" in fun else np.nan,
         "Funnel 2026/9": fun["2026/09"].get(k, np.nan) if "2026/09" in fun else np.nan,
+        "Bilanço 2026/9": karne["bilanco"].get(k, np.nan),
+        "Hikâye 2026/9": karne["hikaye"].get(k, np.nan),
     })
 df = pd.DataFrame(rows).sort_values("Kod")
 
@@ -79,6 +84,8 @@ for i, r in enumerate(df.itertuples(index=False), 2):
             c.number_format = "0.0"
         elif j in (7, 8):
             c.number_format = "0"
+        elif j in (9, 10):
+            c.number_format = "0.0"
 t = Table(displayName="PFCF", ref=f"A1:{get_column_letter(len(df.columns))}{len(df) + 1}")
 t.tableStyleInfo = TableStyleInfo(name="TableStyleLight9", showRowStripes=True)
 ws.add_table(t); ws.freeze_panes = "C2"
