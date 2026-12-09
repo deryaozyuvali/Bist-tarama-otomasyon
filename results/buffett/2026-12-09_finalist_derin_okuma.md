@@ -5,7 +5,7 @@ LOGO 19.11, KLKIM 23.11, MTRKS 23.11.2026) ve Fintables EVO'daki 2026/09 faaliye
 
 | Sıra | Kod | Filtre durumu | GEM karnesi | TTM serbest nakit (FCF_STD) | Buffett yorumu | Karar |
 |---|---|---|---|---|---|---|
-| 1 | MAVI | Geçti, U2 | Yok | — (9A yatırım 2.182 mn TL, net nakit 4.209 mn TL) | Talep zayıfken brüt marj %51,6 → %52,9: fiyatlama gücü sağlam. Net kâr −%45'in kaynağı satış/pazarlama gideri +%9 ve vergi (909 → 1.381 mn). "Geçici sorun yaşayan iyi şirket" profiline en uyan aday | Öncelikli; GEM analizi yapılmalı |
+| 1 | MAVI | Geçti, U2 | Yok (ayrı not: `2026-12-09_MAVI_derin_okuma.md`) | 3.547 mn TL, P/FCF 6,8 | Talep zayıfken brüt marj %51,6 → %52,9: fiyatlama gücü sağlam. Net kâr −%45'in kaynağı satış/pazarlama gideri +%9 ve vergi (909 → 1.381 mn). "Geçici sorun yaşayan iyi şirket" profiline en uyan aday | Öncelikli |
 | 2 | CLEBI | Geçti | Funnel 87, Ana Liste | 4.996 mn TL, P/FCF 6,4 | CFO sıçramasının ~4,5 mlr TL'si işletme sermayesinden; arındırılınca FCF ~2,47 mlr, P/FCF ~13. Hindistan izin iptali, imtiyaz işinin siyasi riskini gösterdi. Holdinge yönetim ödemesi 707 mn TL. Marjlar daralıyor | Aday; normalize FCF ile değerle |
 | 3 | LOGO | Sınırda (F8 %9) | Funnel 81, Ana Liste | 1.175 mn TL, P/FCF 9,4 | %97 brüt marj, ~%86 tekrarlayan gelir, net nakit: iş ekonomisi güçlü. Ama aktifleştirilen Ar-Ge personeli +%21, satış +%3,7; çeyreklik FCF 177 → 162 → 160; ertelenmiş gelir 3,37 → 2,59 mlr; temettü+geri alım (760) > 9A FCF (499). F8'in düşük artımsal getirisiyle aynı sinyal | Aday; sermaye dağılımı izlenmeli |
 | 4 | NTGAZ | Geçti, U2 | Funnel 85, Ana Liste | ~934 mn TL (bant 877–987), P/FCF 6,0 | Ucuz, net nakit. Ama yönetim "boru hattına erken geçişleri" kendisi söylüyor: şebeke dışı pazar daralıyor (hendek aşınıyor). 3Ç birim brüt kâr −%19. BOTAŞ/EPDK fiyat bağımlılığı; grup şirketlerine niteliği açıklanmamış 77,7 mn TL gider | Ucuz ama "kalıcı avantaj" zayıf; izleme |
@@ -18,3 +18,9 @@ LOGO 19.11, KLKIM 23.11, MTRKS 23.11.2026) ve Fintables EVO'daki 2026/09 faaliye
 Beş yıllık toplamlar (F3, F4) son 12 aydaki bozulmayı kaçırdı: KLKIM'de TTM FCF negatif, MTRKS'te FCF sıfır.
 Öneri: **U3 uyarısı** = TTM FCF_STD (CFO − capex − kira anaparası) ≤ 0. Ayrıca CFO'nun işletme sermayesiyle
 şişip şişmediği (CLEBI) ve aktifleştirilen geliştirme gideri (LOGO, MTRKS) elle kontrol edilmeli.
+
+## U3 eklendi (v3.1)
+
+`buffett_filtre.sql` içinde U3 uyarısı: TTM FCF_STD (EVO) ≤ 0.
+Kontrol (EVO, son dönem, mn TL): CLEBI 4.996 · LOGO 1.175 · MAVI 3.547 · NTGAZ 823 · TBORG 4.127 → U3 yok;
+KLKIM −340 · MTRKS −3 · SUWEN −9 → U3 var. KLKIM'de GEM'in belge düzeltmeli değeri −57; ikisi de negatif.

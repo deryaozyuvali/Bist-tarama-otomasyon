@@ -35,6 +35,8 @@
 --   F9 Reel kâr büyümesi (v3): 2024–25 ort. reel net kâr > başlangıç penceresi ort. reel net kâr
 --   U1 uyarı: pazarlama+yönetim / brüt kâr, TTM'de 2016–21 ortalamasından > 10 puan yüksek
 --   U2 uyarı: TTM reel NOPAT, 2016–TTM zirvesinin %60'ından düşük (geçici sıkıntı mı, kalıcı mı: elle bakılır)
+--   U3 uyarı (v3.1): TTM serbest nakit (FCF_STD = İFNA − MDV/MODV alımı − TFRS 16 kira anaparası) <= 0.
+--                 5 yıllık toplamlar (F3, F4) son 12 aydaki bozulmayı kaçırabiliyor (KLKIM, MTRKS, 2026/9).
 --
 -- ROIC = Çekirdek FVÖK x (1-0,22) / (Toplam Özkaynaklar + Net Borç)
 --   Çekirdek FVÖK = Brüt Kâr + Genel Yönetim + Pazarlama + Ar-Ge giderleri
@@ -278,10 +280,12 @@ tg AS (
 tn AS (
   SELECT c.hisse_senedi_kodu AS kod,
     SUM(CASE WHEN c.kalem = 'İşletme Faaliyetlerinden Nakit Akışları' THEN c.try_ttm END) AS cfo_t,
-    SUM(CASE WHEN c.kalem = 'Maddi ve Maddi Olmayan Duran Varlıkların Alımından Kaynaklanan Nakit Çıkışları' THEN c.try_ttm END) AS capex_t
+    SUM(CASE WHEN c.kalem = 'Maddi ve Maddi Olmayan Duran Varlıkların Alımından Kaynaklanan Nakit Çıkışları' THEN c.try_ttm END) AS capex_t,
+    COALESCE(SUM(CASE WHEN c.kalem = 'Kira Sözleşmelerinden Kaynaklanan Borç Ödemelerine İlişkin Nakit Çıkışları' THEN c.try_ttm END), 0) AS kira_t
   FROM hisse_finansal_tablolari_nakit_akis_tablosu_kalemleri c
   JOIN son s ON s.kod = c.hisse_senedi_kodu AND s.yil = c.yil AND s.ay = c.ay AND s.rn = 1
-  WHERE c.kalem IN ('İşletme Faaliyetlerinden Nakit Akışları','Maddi ve Maddi Olmayan Duran Varlıkların Alımından Kaynaklanan Nakit Çıkışları')
+  WHERE c.kalem IN ('İşletme Faaliyetlerinden Nakit Akışları','Maddi ve Maddi Olmayan Duran Varlıkların Alımından Kaynaklanan Nakit Çıkışları',
+                    'Kira Sözleşmelerinden Kaynaklanan Borç Ödemelerine İlişkin Nakit Çıkışları')
   GROUP BY 1
 ),
 tb AS (
@@ -301,7 +305,7 @@ deg AS (
     s.yil * 100 + s.ay AS donem,
     y.piyasa_degeri + t3.nb_t AS fd,
     0.78 * t1.ebit_t + t1.amort_t + CASE WHEN -1 * t2.capex_t < t1.amort_t THEN t2.capex_t ELSE -1 * t1.amort_t END AS oe,
-    t1.favok_t, t1.nk_t, t2.cfo_t + t2.capex_t AS sna_t, t3.ozk_ana
+    t1.favok_t, t1.nk_t, t2.cfo_t + t2.capex_t AS sna_t, t2.cfo_t + t2.capex_t + t2.kira_t AS fcf_t, t3.ozk_ana
   FROM bayrak y
   JOIN son s ON s.kod = y.kod AND s.rn = 1
   LEFT JOIN tg t1 ON t1.kod = y.kod
@@ -317,7 +321,10 @@ SELECT kod, sektor, ROUND(CAST(pd / 1000000000 AS numeric), 1) AS pd_mr,
   ROUND(CAST(100.0 * sga_eski AS numeric), 0) AS sga_16_21, ROUND(CAST(100.0 * sga_ttm AS numeric), 0) AS sga_ttm,
   ROUND(CAST(100.0 * oe / fd AS numeric), 1) AS oe_getiri,
   ROUND(CAST(1.0 * fd / favok_t AS numeric), 1) AS fd_favok,
+  ROUND(CAST(100.0 * fcf_t / NULLIF(pd, 0) AS numeric), 1) AS fcf_verimi,
   f3, f4, f5, f6, f8, f9, u1, u2,
+  -- U3 uyarı (eleme değil): TTM FCF_STD sıfır veya negatif
+  CASE WHEN fcf_t IS NULL OR fcf_t <= 0 THEN 1 ELSE 0 END AS u3,
   CASE WHEN fd > 0 AND oe > 0 AND 1.0 * oe / fd >= 0.06 AND favok_t > 0 AND 1.0 * fd / favok_t <= 12 THEN 1 ELSE 0 END AS f7
 FROM deg
 WHERE f1 = 1 AND f2 = 1
