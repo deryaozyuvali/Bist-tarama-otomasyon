@@ -1,6 +1,7 @@
 # MAVI — Mavi Giyim | 2026/9 (1 Şubat–31 Ekim 2026) derin okuma, Buffett açısından
 
-Tarih: 2026-12-09. Dropbox'ta (GEM Analizleri, MKE) MAVI raporu yok; bu not ilk okuma.
+Tarih: 2026-12-09. İlk okuma; aynı gün yazılan GEM raporuyla (`/BIST/GEM Analizleri/MAVI/MAVI2026Q3_GEM.paper`)
+karşılaştırması ve düzeltmeler en altta (§6). **§6 bu notun önceki bölümlerine göre önceliklidir.**
 Kaynaklar: KAP 1709499 finansal rapor ve 1709503 faaliyet raporu (09.12.2026, 18:12'de yayımlandı), Fintables EVO.
 Tutarlar milyon TL, 31 Ekim 2026 satın alma gücü (TMS 29). Fiyat 30,20 TL, PD 23.990 mn TL (EVO son fiyat; rapor
 yayımından önceki kapanış olabilir).
@@ -89,3 +90,33 @@ yurt dışı yatırım. Asıl soru sermaye dağılımı: alıkonan nakdin ABD'ye
 2. ABD/Kanada zararı daralıyor mu? Azınlık payı zararı izlenmeli.
 3. Efektif vergi oranı normale iniyor mu?
 4. Satış/pazarlama gideri ile hasılat arasındaki makas kapanıyor mu?
+
+## 6. GEM raporuyla karşılaştırma ve düzeltmeler (09.12.2026)
+
+GEM karnesi: Funnel 72/100 (Ana Liste) · Bilanço 7/10 · Hikâye 6/10 · FCF_STD TTM 3.546,9 mn TL (KESİN, belge köprüsüyle doğrulandı).
+Örtüşenler: serbest nakit, P/FCF 6,8, FD/FAVÖK 2,4, F/K 14,3, brüt marj artışı, gider baskısı.
+
+**Bu notta düzeltilmesi gerekenler:**
+
+| Konu | Bu notta | GEM bulgusu | Buffett etkisi |
+|---|---|---|---|
+| Vergi | "Nedeni dipnotta okunmalı", normalleşebilir | Yönetim yüksek efektif vergiyi (9A %48) **yeni normal** sayıyor: yasal enflasyon muhasebesi kalktı, TFRS'deki devam ediyor | Sahip kârı kalıcı olarak düşük; "geçici" tezinin bir ayağı gidiyor |
+| Net nakit | Kira hariç 4.209 mn | Kiralar dahil **637 mn**; tedarikçi finansmanı da düşülürse ~192 mn. Banka kredileri kısa vadeli | Perakendecide kira borçtur; tampon ince |
+| Serbest nakit | TTM 3.547, "hep pozitif" | 3Ç bağımsız FCF **−1.791**, 9A FCF **−37 mn**. TTM'yi geçen yılın 4Ç'si (3.584) taşıyor | Son 9 ayda sahip kârı ≈ 0 |
+| Dağıtım | "Serbest nakitten karşılanıyor" | 9A temettü 1.430 + geri alım 374, 9A FCF'nin çok üstünde | Dağıtım nakit tamponundan yapılıyor |
+| Fiyatlama gücü | Brüt marj artışı = fiyatlama gücü | 3Ç Türkiye LFL reel −%6,5, reel sepet −%5,8, hacim +%0,6 | Hacim ve marka tutuyor ama reel fiyat düşüyor; marj artışı kısmen maliyet/tedarik kaynaklı olabilir |
+
+**GEM'in eklediği yeni bulgular:**
+- **İlişkili taraf tedarik:** Erak ve Akay'dan alım, 9A satışların maliyetinin ~%34'ü; bu iki şirkete borç 2.875 mn TL (ticari borçların %36'sı).
+  9A'da ilişkili taraflara borç 1.018 mn TL arttı. Bu artış olmasaydı 9A FCF ≈ −1.055 mn TL. Usulsüzlük kanıtı yok,
+  ama nakdi aile şirketlerinin vadesi destekliyor. Buffett yönetim/sermaye dağılımı sorusu olarak not eder.
+- **Stok:** Sezon normunun üstünde; stok karşılık oranı %5,03'ten %3,45'e indi. Yıllık denetimde stok karşılığı
+  kilit denetim konusu. 4Ç'de marj bozulmadan nakde dönmesi şart.
+- **Rehber düşürüldü:** Reel satış büyümesi %5 ± 1'den "düşük tek haneli daralma"ya, FAVÖK marjı %18'den %17 ± 0,5'e indi.
+- **Finansman:** 5 mlr TL borçlanma aracı ihraç tavanı onaylandı (kullanılmış değil). Toplam geri alınan pay %3,12.
+
+**Güncellenmiş hüküm:** İş kalitesi (marka, hacim, %50+ brüt marj, yüksek sermaye getirisi) yerinde. Ama "geçici sorun"
+tezi zayıfladı: vergi kalıcı, son 9 ayın serbest nakdi sıfır, kiralar dahil net nakit ince, dağıtım tampondan yapılıyor.
+MAVI aday olarak kalıyor ama **tez 4. çeyreğe (Kasım 2026–Ocak 2027) bağlı**: stoklar marj bozulmadan nakde dönmeli,
+4Ç FCF geçen yılki ~3,5 mlr TL düzeyine yaklaşmalı. Yaklaşmazsa TTM serbest nakit 2027 başında sert düşer ve
+6,8x P/FCF ucuzluğu kaybolur.

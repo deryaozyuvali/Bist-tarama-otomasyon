@@ -24,3 +24,9 @@ Beş yıllık toplamlar (F3, F4) son 12 aydaki bozulmayı kaçırdı: KLKIM'de T
 `buffett_filtre.sql` içinde U3 uyarısı: TTM FCF_STD (EVO) ≤ 0.
 Kontrol (EVO, son dönem, mn TL): CLEBI 4.996 · LOGO 1.175 · MAVI 3.547 · NTGAZ 823 · TBORG 4.127 → U3 yok;
 KLKIM −340 · MTRKS −3 · SUWEN −9 → U3 var. KLKIM'de GEM'in belge düzeltmeli değeri −57; ikisi de negatif.
+
+## MAVI GEM sonrası güncelleme (09.12.2026)
+
+GEM: Funnel 72 (Ana Liste), Bilanço 7, Hikâye 6. Vergi yükü kalıcı, 9A serbest nakit ≈ 0, kiralar dahil net nakit 637 mn TL,
+ilişkili taraf tedarikçi finansmanı nakdi destekliyor. MAVI 1. sıradan **2. sıraya** iniyor: aday, ama tez 4Ç'de stokların
+nakde dönmesine bağlı. Yeni sıra: CLEBI → MAVI → LOGO → NTGAZ → (izleme) KLKIM. Ayrıntı: `2026-12-09_MAVI_derin_okuma.md` §6.
