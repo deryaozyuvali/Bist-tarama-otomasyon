@@ -154,3 +154,19 @@ Gruplar sabit yıl aralıklarına göre değil, **2026'da biten kesintisiz ödem
 **Ek bayrak:** Dağıtım > kârın 1,2 katı. Tek seferlik yüksek temettü olabilir.
 
 **Not:** Yeni düzenlilerin çoğu +%15 büyüme sınırına dayanıyor; kısa kayıtta TL→USD dönüşümü ve temettüye geçiş etkisi büyümeyi şişiriyor. Bu gruptaki sonuçlar büyüme varsayımına çok duyarlı.
+
+## 8. Toparlanan şirketler (`toparlanan.py`) [V]
+
+**Bu bölüm yayıncının yönteminde yoktur; benim eklememdir.** Yayıncının evreni 5 yıl kesintisiz kâr ister. Ardışık zarar ve bedelli artırım onun kırmızı bayraklarıdır. Bu liste, zarardan çıkmış şirketlerin gözden kaçmaması için yalnızca takip amaçlıdır.
+
+**Evren:** 2025 yıllık ve son 12 ay ana ortaklık kârı > 0, 2021–2024'te en az bir zarar yılı, standart bilanço şablonu.
+
+**Hesap:** İzleme listesiyle aynı (bölüm 7): temettü serisine göre gruplar, aynı nakit ve borç katsayıları. 2022–2026'nın her yılında temettü ödemiş olanlar ayrı bir **Düzenli (5/5)** grubunda gösterilir.
+
+**Ek bayraklar ve kural:**
+- Zarar yılı sayısı ve yılları.
+- 2022 sonrası bedelli sermaye artırımı.
+- Son bilanço 2026/9'dan eskiyse belirtilir.
+- 2021–2024'te 3 ya da daha fazla zarar yılı olan şirket en fazla **SINIRDA** alır.
+
+**Uyarı:** 2022–2023 zararlarının bir kısmı enflasyon muhasebesine (TMS 29) geçişten kaynaklanıyor olabilir; bu, faaliyet zararıyla aynı şey değildir. Zarar yıllarını tek tek incelemek gerekir.
