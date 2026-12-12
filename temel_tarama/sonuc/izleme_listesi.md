@@ -11,7 +11,7 @@ Yayıncının ölçüsüne göre bunlar **alım adayı değil**: "Hiç dağıtma
 
 ## YENİ DÜZENLİ (23)
 
-2024, 2025 ve 2026'da her yıl ödemiş; temettüye yeni başlamış olabilir.
+2026'da biten en az 3 yıllık kesintisiz ödeme serisi; temettüye yeni başlamış olabilir.
 
 | Kod | Sektör | Ödeme yılı (5'te) | Geri ödeme (yıl) | Temettü büyümesi (USD) | DD/Net kâr | Karar | Bayraklar |
 |---|---|---|---|---|---|---|---|
@@ -39,6 +39,19 @@ Yayıncının ölçüsüne göre bunlar **alım adayı değil**: "Hiç dağıtma
 | SUWEN | Tekstil Giyim ve Deri | 4 | **23.1** | %15 | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var |
 | BIGCH | Gıda ve İçecek | 3 | **>40** | %-10 | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Dağıtım > kâr (tek seferlik olabilir) |
 
+## YENİ BAŞLAYAN (6)
+
+2025 ve 2026'da ödemiş, öncesinde (2022–2024) ödeme yok; taban = 2026 temettüsü, nakit ×0,5.
+
+| Kod | Sektör | Ödeme yılı (5'te) | Geri ödeme (yıl) | Temettü büyümesi (USD) | DD/Net kâr | Karar | Bayraklar |
+|---|---|---|---|---|---|---|---|
+| LMKDC | Taş Toprak Çimento | 2 | **13.3** | - | 5.4 | SINIRDA (10-15 yıl) | Geri alınmış pay var |
+| DESA | Tekstil Giyim ve Deri | 2 | **>40** | - | 6.6 | - | Finansal yatırımlar büyük (düşülmedi) |
+| OYAKC | Taş Toprak Çimento | 2 | **>40** | - | 11.2 | - | Geri alınmış pay var |
+| MHRGY | Gayrimenkul | 2 | **>40** | - | 7.8 | - | 2026'da zararlı çeyrek; Geri alınmış pay var |
+| OFSYM | Gıda ve İçecek | 2 | **>40** | - | 30.1 | - | Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var |
+| DURKN | Gıda ve İçecek | 2 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek |
+
 ## İLK TEMETTÜ (8)
 
 Yalnızca 2026'da ödemiş ya da açıklamış; temettüye geçiş sinyali, taban = 2026 temettüsü, nakit ×0,5.
@@ -54,9 +67,9 @@ Yalnızca 2026'da ödemiş ya da açıklamış; temettüye geçiş sinyali, taba
 | KRGYO | Gayrimenkul | 1 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi) |
 | NTHOL | Holding | 1 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele |
 
-## DÜZENSİZ (35)
+## DÜZENSİZ (29)
 
-2022–2026 arasında bazı yıllar ödemiş; taban = 5 yıllık ortalama, nakit ×0,5.
+Ödeme serisi kırılmış (arada boş yıl var ya da 2026'da ödeme yok); taban = 5 yıllık ortalama, nakit ×0,5.
 
 | Kod | Sektör | Ödeme yılı (5'te) | Geri ödeme (yıl) | Temettü büyümesi (USD) | DD/Net kâr | Karar | Bayraklar |
 |---|---|---|---|---|---|---|---|
@@ -65,17 +78,13 @@ Yalnızca 2026'da ödemiş ya da açıklamış; temettüye geçiş sinyali, taba
 | YEOTK | Enerji Teknolojileri | 1 | **>40** | - | 11.2 | - | - |
 | AHGAZ | Enerji | 2 | **>40** | - | 24.5 | - | Geri alınmış pay var |
 | CMENT | Taş Toprak Çimento | 1 | **>40** | - | 44.3 | - | 2026'da zararlı çeyrek |
-| DESA | Tekstil Giyim ve Deri | 2 | **>40** | - | 6.6 | - | Finansal yatırımlar büyük (düşülmedi) |
 | INDES | Teknolojik Ürün Ticareti | 4 | **>40** | - | 8.6 | - | Geri alınmış pay var |
 | LINK | Bilişim ve Yazılım | 2 | **>40** | - | 5.8 | - | 2026'da zararlı çeyrek |
-| LMKDC | Taş Toprak Çimento | 2 | **>40** | - | 5.4 | - | Geri alınmış pay var |
-| OYAKC | Taş Toprak Çimento | 2 | **>40** | - | 11.2 | - | Geri alınmış pay var |
 | VBTYZ | Bilişim ve Yazılım | 2 | **>40** | - | 9.3 | - | 2026'da zararlı çeyrek |
 | PSDTC | Toptan ve Perakende Ticaret | 3 | **19.5** | - | 13.8 | - | 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?) |
 | AKSEN | Enerji | 3 | **>40** | - | 46.7 | - | Borç yükü yüksek; Geri alınmış pay var |
 | CWENE | Enerji Teknolojileri | 1 | **>40** | - | 13.9 | - | Para nerede? (FNA/kâr düşük); Borç yükü yüksek |
 | GWIND | Enerji | 4 | **>40** | - | 5.3 | - | Para nerede? (FNA/kâr düşük); Geri alınmış pay var |
-| MHRGY | Gayrimenkul | 2 | **>40** | - | 7.8 | - | 2026'da zararlı çeyrek; Geri alınmış pay var |
 | SEGMN | Gıda ve İçecek | 1 | **>40** | - | 27.3 | - | 2026'da zararlı çeyrek; Geri alınmış pay var |
 | TNZTP | İlaç ve Sağlık | 1 | **>40** | - | 16.3 | - | Para nerede? (FNA/kâr düşük); Geri alınmış pay var |
 | TTKOM | Haberleşme | 1 | **>40** | - | 11.7 | - | Borç yükü yüksek; Geri alınmış pay var |
@@ -87,12 +96,10 @@ Yalnızca 2026'da ödemiş ya da açıklamış; temettüye geçiş sinyali, taba
 | OYYAT | Aracı Kurum | 2 | **>40** | - | 3.5 | - | 2026'da zararlı çeyrek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
 | PETUN | Gıda ve İçecek | 4 | **>40** | - | 27.7 | - | Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi) |
 | YATAS | Mobilya ve Dekorasyon | 2 | **>40** | - | 29.6 | - | 2026'da zararlı çeyrek; Borç yükü yüksek; Geri alınmış pay var |
-| OFSYM | Gıda ve İçecek | 2 | **>40** | - | 30.1 | - | Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var |
 | SANFM | Kimya ve Plastik | 3 | **>40** | - | 659.1 | - | 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var |
 | THYAO | Ulaştırma | 1 | **>40** | - | 16.5 | - | Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var; Finansal yatırımlar büyük (düşülmedi) |
 | YYLGD | Gıda ve İçecek | 1 | **>40** | - | 12.5 | - | 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var |
 | TTRAK | Otomotiv | 4 | **12.7** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek |
-| DURKN | Gıda ve İçecek | 2 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek |
 | DUNYH | Gıda ve İçecek | 1 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi) |
 | TLMAN | Ulaştırma | 1 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi) |
 

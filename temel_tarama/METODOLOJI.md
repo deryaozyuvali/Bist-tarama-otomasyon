@@ -137,9 +137,14 @@ Yayıncının 5 yıl kuralı bu şirketleri ana taramadan çıkarır. Onun ölç
 
 | Grup | Tanım | Uygulama |
 |---|---|---|
-| **Yeni düzenli** | 2024, 2025 ve 2026'nın her birinde ödemiş | Ana yöntem. Büyüme kısa kayıttan hesaplanır (−%10…+%15 sınırı) [V] |
+| **Yeni düzenli** | 2026'da biten kesintisiz ödeme serisi ≥ 3 yıl | Ana yöntem. Büyüme kısa kayıttan hesaplanır (−%10…+%15 sınırı) [V] |
+| **Yeni başlayan** | 2025 ve 2026'da ödemiş, 2022–2024'te ödeme yok | Taban = 2026 temettüsü, büyüme yok, nakit ×0,5 [V] |
 | **İlk temettü** | Yalnızca 2026'da ödemiş ya da açıklamış | Taban = 2026 temettüsü, büyüme yok, nakit ×0,5. Tek temettü güven vermez. [V] |
-| **Düzensiz** | Bazı yıllar ödemiş | Taban temettü = 5 yıllık ortalama (sıfırlar dahil), büyüme yok, nakit ×0,5 [V] |
+| **Düzensiz** | Seri kırılmış: arada boş yıl var ya da 2026'da ödeme yok | Taban temettü = 5 yıllık ortalama (sıfırlar dahil), büyüme yok, nakit ×0,5 [V] |
+
+Gruplar sabit yıl aralıklarına göre değil, **2026'da biten kesintisiz ödeme serisine** göre belirlenir. Böylece her şirket tam olarak bir gruba düşer (önceki sürümde 2025'te başlayıp 2026'da devam edenler yanlışlıkla "düzensiz" sayılıyordu).
+
+**Not (iskonto):** Büyüme yokken %8 iskontoyla sonsuz temettü akışının bugünkü değeri tabanın 12,5 katıdır. Bu yüzden büyümesiz gruplarda DD / taban temettü > 12,5 olan şirket hiçbir ufukta geri ödeme yapamaz ve ">40" görünür.
 | **Hiç vermemiş** | 2022–2026 arasında hiç nakit temettü yok | Nakit ×0,1 [Y: "10'u 1 sayarım"]. Geri ödeme hesaplanamaz; DD / net kâr gösterilir (kârın tamamı dağıtılsa kaç yıl) |
 
 **Kararlar**

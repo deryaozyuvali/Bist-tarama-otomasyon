@@ -12,13 +12,15 @@ Beklenen dosyalar:
   izleme_temettu.csv   k,y,m,n
   usdtry_aylik.csv     y,m,kur
 
-Gruplar:
-  YENİ DÜZENLİ  2024, 2025 ve 2026'nın her birinde ödemiş. Ana yöntem uygulanır;
-                büyüme kısa kayıttan hesaplanır (ana taramayla aynı −%10…+%15 sınırı).
-  DÜZENSİZ      Bazı yıllar ödemiş. Taban temettü = 2022-26 ortalaması (sıfırlar dahil),
-                g = 0, nakit katsayısı 0,5.                                       [V]
-  İLK TEMETTÜ   Yalnızca 2026'da ödemiş/açıklamış. Taban = 2026 temettüsü, g = 0,
-                nakit katsayısı 0,5 (tek temettü güven vermez).                    [V]
+Gruplar, 2026'da biten kesintisiz ödeme serisine göre (pencere 2022-2026):
+  YENİ DÜZENLİ  Seri ≥ 3 yıl. Ana yöntem uygulanır; büyüme kısa kayıttan
+                hesaplanır (ana taramayla aynı −%10…+%15 sınırı).
+  YENİ BAŞLAYAN Seri 2 yıl (2025-2026), öncesinde pencerede ödeme yok. Taban =
+                2026 temettüsü, g = 0, nakit katsayısı 0,5.                     [V]
+  İLK TEMETTÜ   Seri 1 yıl (yalnızca 2026), öncesinde ödeme yok. Taban = 2026
+                temettüsü, g = 0, nakit katsayısı 0,5 (tek temettü güven vermez). [V]
+  DÜZENSİZ      Seri kırılmış: seriden önce de ödeme var ya da 2026'da ödeme yok.
+                Taban = 2022-26 ortalaması (sıfırlar dahil), g = 0, nakit ×0,5.  [V]
   HİÇ VERMEMİŞ  Temettü yok. Nakit katsayısı 0,1 (yayıncı: "10'u 1 sayarım").     [Y]
                 Geri ödeme hesaplanamaz; DD / net kâr gösterilir: kârın TAMAMINI
                 dağıtsa bile şirketin kendini kaç yılda geri ödeyeceği.
@@ -45,9 +47,17 @@ def grup(r) -> str:
     yillar = [r.get(f"tem_usd_{y}", 0) > 0 for y in range(BUGUN_YIL - 4, BUGUN_YIL + 1)]
     if not any(yillar):
         return "HİÇ VERMEMİŞ"
-    if all(yillar[-3:]):
+    seri = 0  # 2026'da biten kesintisiz ödeme serisi
+    for odedi in reversed(yillar):
+        if not odedi:
+            break
+        seri += 1
+    if seri >= 3:
         return "YENİ DÜZENLİ"
-    if yillar[-1] and not any(yillar[:-1]):
+    oncesi = any(yillar[:len(yillar) - seri])
+    if seri == 2 and not oncesi:
+        return "YENİ BAŞLAYAN"
+    if seri == 1 and not oncesi:
         return "İLK TEMETTÜ"
     return "DÜZENSİZ"
 
@@ -64,7 +74,7 @@ def hesapla(firma: pd.DataFrame, tem: pd.DataFrame, fx: pd.DataFrame) -> pd.Data
 
     # Taban temettü (USD) ve büyüme
     df["tem_ttm_usd"] = np.where(
-        df["grup"].isin(["YENİ DÜZENLİ", "İLK TEMETTÜ"]), df[f"tem_usd_{BUGUN_YIL}"], df[usd_kol].mean(axis=1)
+        df["grup"].isin(["YENİ DÜZENLİ", "YENİ BAŞLAYAN", "İLK TEMETTÜ"]), df[f"tem_usd_{BUGUN_YIL}"], df[usd_kol].mean(axis=1)
     )
     # Yeni düzenli: kısa kayıttan büyüme (ana taramayla aynı sınırlar); diğerleri g = 0
     y0, y1, y2 = (f"tem_usd_{BUGUN_YIL - i}" for i in (2, 1, 0))
@@ -77,7 +87,7 @@ def hesapla(firma: pd.DataFrame, tem: pd.DataFrame, fx: pd.DataFrame) -> pd.Data
     df["dagitim_orani"] = np.where(df["t25"] > 0, df[f"tem_try_{BUGUN_YIL}"] / df["t25"], 0)
 
     df["k_nakit"] = np.select(
-        [df["grup"] == "HİÇ VERMEMİŞ", df["grup"].isin(["DÜZENSİZ", "İLK TEMETTÜ"])],
+        [df["grup"] == "HİÇ VERMEMİŞ", df["grup"].isin(["DÜZENSİZ", "YENİ BAŞLAYAN", "İLK TEMETTÜ"])],
         [NAKIT_KATSAYI_HIC, NAKIT_KATSAYI_DUZENSIZ],
         df["dagitim_orani"].apply(nakit_katsayisi),
     )
@@ -134,7 +144,7 @@ def hesapla(firma: pd.DataFrame, tem: pd.DataFrame, fx: pd.DataFrame) -> pd.Data
         return "-"
 
     df["karar"] = df.apply(karar, axis=1)
-    gsira = {"YENİ DÜZENLİ": 0, "İLK TEMETTÜ": 1, "DÜZENSİZ": 2, "HİÇ VERMEMİŞ": 3}
+    gsira = {"YENİ DÜZENLİ": 0, "YENİ BAŞLAYAN": 1, "İLK TEMETTÜ": 2, "DÜZENSİZ": 3, "HİÇ VERMEMİŞ": 4}
     ksira = {"TAKİP (≤10 yıl)": 0, "TAKİP (DD/kâr ≤10)": 0, "SINIRDA (10-15 yıl)": 1, "-": 2, "ELENDİ (zarar)": 3}
     df["_g"], df["_k"] = df["grup"].map(gsira), df["karar"].map(ksira)
     df["_y"] = df["geri_odeme_yili"].fillna(df["dd_netkar"])
@@ -167,9 +177,10 @@ def rapor(df: pd.DataFrame, cikti: Path):
         "",
     ]
     for g, aciklama in [
-        ("YENİ DÜZENLİ", "2024, 2025 ve 2026'da her yıl ödemiş; temettüye yeni başlamış olabilir"),
+        ("YENİ DÜZENLİ", "2026'da biten en az 3 yıllık kesintisiz ödeme serisi; temettüye yeni başlamış olabilir"),
+        ("YENİ BAŞLAYAN", "2025 ve 2026'da ödemiş, öncesinde (2022–2024) ödeme yok; taban = 2026 temettüsü, nakit ×0,5"),
         ("İLK TEMETTÜ", "Yalnızca 2026'da ödemiş ya da açıklamış; temettüye geçiş sinyali, taban = 2026 temettüsü, nakit ×0,5"),
-        ("DÜZENSİZ", "2022–2026 arasında bazı yıllar ödemiş; taban = 5 yıllık ortalama, nakit ×0,5"),
+        ("DÜZENSİZ", "Ödeme serisi kırılmış (arada boş yıl var ya da 2026'da ödeme yok); taban = 5 yıllık ortalama, nakit ×0,5"),
         ("HİÇ VERMEMİŞ", "2022–2026 arasında hiç nakit temettü yok; nakit ×0,1"),
     ]:
         alt = df[df["grup"] == g]
