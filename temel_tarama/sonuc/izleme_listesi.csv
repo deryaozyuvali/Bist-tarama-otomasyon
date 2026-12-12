@@ -1,0 +1,115 @@
+k,grup,sektor,karar,odeme_yil_sayisi,geri_odeme_yili,dd_netkar,dagitim_orani,k_nakit,c_borc,pd,fd,dd,np_ttm,bayraklar
+LILAK,YENİ DÜZENLİ,Kağıt ve Kağıt Ürünleri,TAKİP (≤10 yıl),3,5.531,9.129,0.425,0.95,1.0,10584600000,6743290000.0,6660068350.0,729583557,2026'da zararlı çeyrek
+AVPGY,YENİ DÜZENLİ,Gayrimenkul,TAKİP (≤10 yıl),3,6.14,10.879,1.0,0.95,1.0,19200000000,17107515348.0,17181607558.35,1579311373,Geri alınmış pay var
+TBORG,YENİ DÜZENLİ,Gıda ve İçecek,TAKİP (≤10 yıl),4,7.491,8.159,0.732,0.95,1.0,33766614089,31338066089.0,31795018649.0,3896962292,2026'da zararlı çeyrek
+ISDMR,YENİ DÜZENLİ,Ana Metal,TAKİP (≤10 yıl),4,7.829,10.756,2.135,0.95,1.0,149205000000,148113668000.0,149990749220.0,13944352000,Dağıtım > kâr (tek seferlik olabilir)
+TRGYO,YENİ DÜZENLİ,Gayrimenkul,TAKİP (≤10 yıl),4,8.034,5.691,0.52,0.95,1.0,78650000000,73387280000.0,60400845030.0,10613675230,Geri alınmış pay var
+AKSGY,YENİ DÜZENLİ,Gayrimenkul,TAKİP (≤10 yıl),3,9.894,4.172,0.274,0.9,1.0,18885300000,17921001000.0,17730949000.0,4249481849,Geri alınmış pay var
+MACKO,YENİ DÜZENLİ,Destek ve Hizmet,TAKİP (≤10 yıl),4,3.769,6.816,1.126,0.95,1.0,2200000000,2211274047.0,2135064359.88,313260482,Diğer alacak > kâr (ilişkili taraf?); Geri alınmış pay var
+PLTUR,YENİ DÜZENLİ,Servis Taşımacılığı ve Araç Kiralama,SINIRDA (10-15 yıl),4,12.547,8.545,0.338,0.9,1.2,3066717500,5775532636.0,6205565987.36,726223145,Borç yükü yüksek
+KCAER,YENİ DÜZENLİ,Ana Metal,-,4,inf,23.016,0.552,0.95,1.0,18039300000,20686708649.0,20172519831.39,876466733,
+TUPRS,YENİ DÜZENLİ,Kimya ve Plastik,-,4,inf,3.296,0.899,0.95,1.0,611757602365,407656206365.0,427418731855.0,129692340183,
+EBEBK,YENİ DÜZENLİ,Toptan ve Perakende Ticaret,-,3,31.246,14.16,1.449,0.95,1.0,10408000000,10902674561.0,10365404763.45,731996928,Dağıtım > kâr (tek seferlik olabilir)
+ASTOR,YENİ DÜZENLİ,Enerji Teknolojileri,-,4,inf,30.907,0.229,0.9,1.0,154989400000,160532672940.0,155668621630.78,5036603699,2026'da zararlı çeyrek
+ENERY,YENİ DÜZENLİ,Enerji,-,3,inf,24.808,0.026,0.5,1.0,141750000000,135433548452.0,154863933071.0,6242421178,Geri alınmış pay var
+KBORU,YENİ DÜZENLİ,Ana Metal,-,3,inf,27.698,0.016,0.5,1.5,5760000000,11035554523.0,13918712078.1,502521796,Para nerede? (FNA/kâr düşük); Borç yükü yüksek
+MGROS,YENİ DÜZENLİ,Gıda Perakendeciliği,-,4,inf,13.562,0.249,0.9,1.0,72919592341,75449733341.0,76859282581.0,5667146515,2026'da zararlı çeyrek; Geri alınmış pay var
+EREGL,YENİ DÜZENLİ,Ana Metal,-,4,inf,38.671,7.522,0.95,1.5,211540000000,261011752000.0,358520190420.0,9271136000,Borç yükü yüksek; Geri alınmış pay var; Dağıtım > kâr (tek seferlik olabilir)
+PSGYO,YENİ DÜZENLİ,Gayrimenkul,-,4,inf,18.69,0.02,0.5,1.5,8350025204,30451422350.0,41590076100.8,2225228767,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var
+SDTTR,YENİ DÜZENLİ,Savunma,ELENDİ (zarar),4,inf,inf,0.141,0.5,1.5,5703720000,6417815469.0,6879451930.1,-259797127,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek
+GIPTA,YENİ DÜZENLİ,İmalat,ELENDİ (zarar),3,5.54,inf,0.737,0.95,1.5,2970000000,1446375486.0,1571086346.08,-602583454,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var
+TEZOL,YENİ DÜZENLİ,Kağıt ve Kağıt Ürünleri,ELENDİ (zarar),4,5.554,inf,0.988,0.95,1.5,3085000000,1575353000.0,1730975090.0,-326673804,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var
+SUWEN,YENİ DÜZENLİ,Tekstil Giyim ve Deri,ELENDİ (zarar),4,23.087,inf,0.724,0.95,1.5,2335200000,4411283857.0,5708739898.3,-159611928,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var
+BIGCH,YENİ DÜZENLİ,Gıda ve İçecek,ELENDİ (zarar),3,inf,inf,4.033,0.95,1.5,1000450000,1667060113.0,2163351370.7,-44065866,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Dağıtım > kâr (tek seferlik olabilir)
+INFO,DÜZENSİZ,Aracı Kurum,TAKİP (≤10 yıl),1,7.406,2.039,0.0,0.5,1.0,1728604800,-4795071289.0,529664045.0,259808996,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi)
+FMIZP,DÜZENSİZ,Otomotiv Yan Sanayi,-,4,inf,14.943,0.934,0.5,1.0,2702596347,2216418450.0,2464965596.0,164956286,
+VKGYO,DÜZENSİZ,Gayrimenkul,-,1,inf,9.008,0.363,0.5,1.0,6160000000,7378590973.0,7470167342.0,829249668,
+YEOTK,DÜZENSİZ,Enerji Teknolojileri,-,1,inf,11.166,0.0,0.5,1.0,19754000000,25343338344.0,27203620229.2,2436289470,
+AHGAZ,DÜZENSİZ,Enerji,-,2,inf,24.535,0.042,0.5,1.0,122200000000,101289451104.0,141982761373.3,5787004394,Geri alınmış pay var
+AKFGY,DÜZENSİZ,Gayrimenkul,-,1,inf,6.746,0.016,0.5,1.0,7215000000,12039044878.0,13075333350.5,1938165562,Geri alınmış pay var
+ARDYZ,DÜZENSİZ,Bilişim ve Yazılım,-,4,inf,9.401,0.0,0.5,1.0,13857785655,15774894320.0,15925397142.3,1694030533,Geri alınmış pay var
+CMENT,DÜZENSİZ,Taş Toprak Çimento,-,1,inf,44.34,0.0,0.5,1.0,19338966786,19036471786.0,25046564286.0,564870187,2026'da zararlı çeyrek
+DESA,DÜZENSİZ,Tekstil Giyim ve Deri,-,2,inf,6.64,0.187,0.5,1.0,3150700000,3580736927.0,3595926951.5,541571341,Finansal yatırımlar büyük (düşülmedi)
+INDES,DÜZENSİZ,Teknolojik Ürün Ticareti,-,4,inf,8.604,0.278,0.5,1.0,5910000000,5084164713.0,9200606514.6,1069367742,Geri alınmış pay var
+LINK,DÜZENSİZ,Bilişim ve Yazılım,-,2,inf,5.84,0.0,0.5,1.0,2033201300,2113741633.0,1951466437.3,334171997,2026'da zararlı çeyrek
+LMKDC,DÜZENSİZ,Taş Toprak Çimento,-,2,inf,5.378,0.41,0.5,1.0,9998400789,8160433789.0,9090766289.0,1690264132,Geri alınmış pay var
+MOPAS,DÜZENSİZ,Gıda Perakendeciliği,-,1,inf,15.182,0.516,0.5,1.0,3527160000,4293435721.0,4774937641.5,314510171,Finansal yatırımlar büyük (düşülmedi)
+OYAKC,DÜZENSİZ,Taş Toprak Çimento,-,2,inf,11.243,0.223,0.5,1.0,81286884692,73039930692.0,75899134592.0,6750736394,Geri alınmış pay var
+VBTYZ,DÜZENSİZ,Bilişim ve Yazılım,-,2,inf,9.284,0.0,0.5,1.0,1960920000,2597788812.0,2604814954.4,280562052,2026'da zararlı çeyrek
+PSDTC,DÜZENSİZ,Toptan ve Perakende Ticaret,-,3,19.531,13.753,0.0,0.5,1.0,442530000,56726566.0,274694152.3,19973474,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?)
+AKSEN,DÜZENSİZ,Enerji,-,3,inf,46.75,0.0,0.5,1.5,77381942692,150476696569.0,197656228732.4,4227961684,Borç yükü yüksek; Geri alınmış pay var
+CWENE,DÜZENSİZ,Enerji Teknolojileri,-,1,inf,13.858,0.0,0.5,1.2,18244666952,26840187622.0,29250138917.7,2110723738,Para nerede? (FNA/kâr düşük); Borç yükü yüksek
+GWIND,DÜZENSİZ,Enerji,-,4,inf,5.257,0.0,0.5,1.0,9131400000,11901503461.0,12020594720.2,2286709566,Para nerede? (FNA/kâr düşük); Geri alınmış pay var
+MHRGY,DÜZENSİZ,Gayrimenkul,-,2,inf,7.78,0.139,0.5,1.0,4056435000,3400501570.0,3513597445.7,451647149,2026'da zararlı çeyrek; Geri alınmış pay var
+SEGMN,DÜZENSİZ,Gıda ve İçecek,-,1,inf,27.336,0.0,0.5,1.0,2685000000,2383061884.0,2434464725.0,89057322,2026'da zararlı çeyrek; Geri alınmış pay var
+TNZTP,DÜZENSİZ,İlaç ve Sağlık,-,1,inf,16.284,0.0,0.5,1.0,7348000000,6516744064.0,7736100088.0,475065200,Para nerede? (FNA/kâr düşük); Geri alınmış pay var
+TTKOM,DÜZENSİZ,Haberleşme,-,1,inf,11.684,0.0,0.5,1.2,143010000000,266196660000.0,311711796900.0,26679051964,Borç yükü yüksek; Geri alınmış pay var
+BLCYT,DÜZENSİZ,Holding,-,2,inf,21.001,0.0,0.5,1.0,1280000000,935952590.0,2446914872.5,116514598,2026'da zararlı çeyrek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi)
+EFOR,DÜZENSİZ,Gıda ve İçecek,-,1,inf,75.138,0.0,0.5,1.5,28314000000,31018002573.0,32696276995.5,435148087,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek
+GRTHO,DÜZENSİZ,Gıda ve İçecek,-,3,inf,10.97,0.05,0.5,1.0,7262500000,6956387528.0,7402216093.8,674744428,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Geri alınmış pay var
+MAKIM,DÜZENSİZ,Metal Eşya ve Makine,-,1,inf,25.876,0.0,0.5,1.2,1190560000,1448168708.0,1659017345.6,64115336,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek
+MARBL,DÜZENSİZ,Taş Toprak Çimento,-,1,inf,121.852,0.0,0.5,1.5,1689354000,2705399564.0,3423767962.0,28097684,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek
+OYYAT,DÜZENSİZ,Aracı Kurum,-,2,inf,3.501,0.402,0.5,1.0,6120000000,8607836069.0,9645121671.0,2754696549,2026'da zararlı çeyrek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi)
+PETUN,DÜZENSİZ,Gıda ve İçecek,-,4,inf,27.723,0.636,0.5,1.5,2420693100,6303096925.0,8552308340.5,308491205,Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi)
+SRVGY,DÜZENSİZ,Gayrimenkul,-,1,inf,4.95,0.12,0.5,1.0,5005000000,5992863116.0,17308298805.4,3496525930,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Konsolidasyon: elle incele
+TAVHL,DÜZENSİZ,Ulaştırma,-,1,inf,33.105,0.466,0.5,1.5,105805664063,197372106063.0,278298985863.0,8406653000,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek
+YATAS,DÜZENSİZ,Mobilya ve Dekorasyon,-,2,inf,29.556,0.0,0.5,1.5,2576541630,10941281101.0,15997075214.9,541238320,2026'da zararlı çeyrek; Borç yükü yüksek; Geri alınmış pay var
+BVSAN,DÜZENSİZ,İmalat,-,2,inf,153.906,0.0,0.5,1.5,1990920000,3180773400.0,3963156732.8,25750480,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek
+OFSYM,DÜZENSİZ,Gıda ve İçecek,-,2,inf,30.074,0.257,0.5,1.5,5232825000,8615704166.0,11381308922.7,378449142,Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var
+SANFM,DÜZENSİZ,Kimya ve Plastik,-,3,inf,659.056,0.0,0.5,1.5,1901250000,2517960935.0,3096456554.4,4698324,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var
+THYAO,DÜZENSİZ,Ulaştırma,-,1,inf,16.468,0.0,0.5,1.5,460920000000,1385988000000.0,1934553000000.0,117474000000,Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var; Finansal yatırımlar büyük (düşülmedi)
+YYLGD,DÜZENSİZ,Gıda ve İçecek,-,1,inf,12.528,0.0,0.5,1.5,6119697400,22055281345.0,31102768687.8,2482734022,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var
+TTRAK,DÜZENSİZ,Otomotiv,ELENDİ (zarar),4,12.712,inf,0.0,0.5,1.5,30095112656,38074832040.0,47172622280.4,-1413173830,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek
+DURKN,DÜZENSİZ,Gıda ve İçecek,ELENDİ (zarar),2,inf,inf,0.073,0.5,1.5,798975000,2306612289.0,3182060035.3,-168771357,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek
+DUNYH,DÜZENSİZ,Gıda ve İçecek,ELENDİ (zarar),1,inf,inf,0.0,0.5,1.5,456215154,439861792.0,448045869.0,-851798549,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi)
+KRGYO,DÜZENSİZ,Gayrimenkul,ELENDİ (zarar),1,inf,inf,0.215,0.5,1.5,3336300000,3266639724.0,3301469862.0,-39538921,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi)
+TLMAN,DÜZENSİZ,Ulaştırma,ELENDİ (zarar),1,inf,inf,0.0,0.5,1.5,883680000,996260005.0,1054644170.5,-122370788,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi)
+ISGSY,HİÇ VERMEMİŞ,Girişim Sermayesi,TAKİP (DD/kâr ≤10),0,,2.592,0.0,0.1,1.0,5205000000,7560527911.0,7583787604.6,2926036927,Finansal yatırımlar büyük (düşülmedi)
+BNTAS,HİÇ VERMEMİŞ,Ambalaj,TAKİP (DD/kâr ≤10),0,,3.353,0.0,0.1,1.0,1173093750,312954181.0,1127766090.4,336308185,2026'da zararlı çeyrek
+ORGE,HİÇ VERMEMİŞ,Enerji Teknolojileri,TAKİP (DD/kâr ≤10),0,,6.756,0.0,0.1,1.0,6828000000,6381810781.0,6802092112.36,1006825635,Geri alınmış pay var
+PKENT,HİÇ VERMEMİŞ,Turizm,TAKİP (DD/kâr ≤10),0,,8.639,0.0,0.1,1.0,2717245440,2180504752.0,2663571371.2,308336212,2026'da zararlı çeyrek
+DZGYO,HİÇ VERMEMİŞ,Gayrimenkul,TAKİP (DD/kâr ≤10),0,,9.96,0.0,0.1,1.0,3020000000,2797400753.0,3015605631.62,302761452,2026'da zararlı çeyrek
+MRGYO,HİÇ VERMEMİŞ,Gayrimenkul,TAKİP (DD/kâr ≤10),0,,1.384,0.0,0.1,1.0,2040132600,3359886853.0,3362047897.9,2428517639,Para nerede? (FNA/kâr düşük); Geri alınmış pay var
+TEHOL,HİÇ VERMEMİŞ,Holding,TAKİP (DD/kâr ≤10),0,,1.875,0.0,0.1,1.0,4271097600,5162380016.0,7001230954.4,3734749706,Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi)
+RYGYO,HİÇ VERMEMİŞ,Gayrimenkul,TAKİP (DD/kâr ≤10),0,,4.088,0.0,0.1,1.0,78160000000,92107082580.0,93854626550.1,22956265585,Para nerede? (FNA/kâr düşük); Geri alınmış pay var
+TCKRC,HİÇ VERMEMİŞ,İmalat,TAKİP (DD/kâr ≤10),0,,7.492,0.0,0.1,1.0,19006000000,19676310957.0,20039887268.1,2674828427,Para nerede? (FNA/kâr düşük); Geri alınmış pay var
+A1YEN,HİÇ VERMEMİŞ,Enerji,TAKİP (DD/kâr ≤10),0,,9.063,0.0,0.1,1.0,714000000,1119575599.0,1132340210.8,124946423,Para nerede? (FNA/kâr düşük); Finansal yatırımlar büyük (düşülmedi)
+RALYH,HİÇ VERMEMİŞ,Holding,TAKİP (DD/kâr ≤10),0,,2.605,0.0,0.1,1.0,1408590000,4441331212.0,5461713634.96,2096737132,2026'da zararlı çeyrek; Geri alınmış pay var; Konsolidasyon: elle incele
+FONET,HİÇ VERMEMİŞ,Bilişim ve Yazılım,-,0,,10.048,0.0,0.1,1.0,3481920000,3369735850.0,3503108080.18,348645871,
+HTTBT,HİÇ VERMEMİŞ,Bilişim ve Yazılım,-,0,,17.319,0.0,0.1,1.0,7086000000,6907035765.0,7332157080.82,423348003,
+CVKMD,HİÇ VERMEMİŞ,Madencilik,-,0,,32.068,0.0,0.1,1.0,44150400000,45639175468.0,48924293774.58,1525664376,
+SAYAS,HİÇ VERMEMİŞ,Enerji Teknolojileri,-,0,,12.176,0.0,0.1,1.0,2890695000,2633984319.0,3122360432.7,256441361,Geri alınmış pay var
+TUREX,HİÇ VERMEMİŞ,Servis Taşımacılığı ve Araç Kiralama,-,0,,12.768,0.0,0.1,1.0,4309200000,4492727000.0,4742818980.0,371467303,Geri alınmış pay var
+SAFKR,HİÇ VERMEMİŞ,Metal Eşya ve Makine,-,0,,15.244,0.0,0.1,1.0,2420000000,2168962577.0,2436834159.1,159858732,2026'da zararlı çeyrek
+MPARK,HİÇ VERMEMİŞ,İlaç ve Sağlık,-,0,,15.408,0.0,0.1,1.0,83997615830,97276216830.0,110166794990.0,7150200615,Geri alınmış pay var
+GLRMK,HİÇ VERMEMİŞ,İnşaat,-,0,,18.383,0.0,0.1,1.0,35227920000,37812200161.0,53935833203.48,2934063890,Para nerede? (FNA/kâr düşük)
+EUPWR,HİÇ VERMEMİŞ,Enerji Teknolojileri,-,0,,31.801,0.0,0.1,1.2,19800000000,23159362000.0,25197927180.0,792356926,Borç yükü yüksek
+CGCAM,HİÇ VERMEMİŞ,Cam Seramik Porselen,-,0,,64.087,0.0,0.1,1.0,3165120000,3462927040.0,3495562613.78,54544045,2026'da zararlı çeyrek
+MOBTL,HİÇ VERMEMİŞ,Teknolojik Ürün Ticareti,-,0,,13.944,0.0,0.1,1.0,9430000000,11646671899.0,12252057998.5,878644186,Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?)
+PASEU,HİÇ VERMEMİŞ,Ulaştırma,-,0,,14.592,0.0,0.1,1.0,16638720000,18499210775.0,18551117037.5,1271340407,Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?)
+MEGMT,HİÇ VERMEMİŞ,Ana Metal,-,0,,15.142,0.0,0.1,1.2,7835520000,13750983003.0,18258295015.5,1205795026,Borç yükü yüksek; Geri alınmış pay var
+TURGG,HİÇ VERMEMİŞ,İnşaat,-,0,,16.763,0.0,0.1,1.0,3083830952,3077478357.0,3084034998.3,183973246,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük)
+ARTMS,HİÇ VERMEMİŞ,Tekstil Giyim ve Deri,-,0,,25.219,0.0,0.1,1.2,1792000000,2263796877.0,2604800157.6,103288966,2026'da zararlı çeyrek; Borç yükü yüksek
+ALTNY,HİÇ VERMEMİŞ,Savunma,-,0,,64.291,0.0,0.1,1.5,10230000000,13233663946.0,15555204705.44,241949642,2026'da zararlı çeyrek; Borç yükü yüksek
+AVTUR,HİÇ VERMEMİŞ,Toptan ve Perakende Ticaret,-,0,,24.45,0.0,0.1,1.0,336600000,328728490.0,332015505.88,13579140,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?)
+GESAN,HİÇ VERMEMİŞ,Enerji Teknolojileri,-,0,,26.787,0.0,0.1,1.5,12456800000,20283804000.0,31629968760.0,1180805327,Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Konsolidasyon: elle incele
+AKFIS,HİÇ VERMEMİŞ,İnşaat,-,0,,42.992,0.0,0.1,1.5,55573790009,75608830009.0,86746530269.0,2017758078,2026'da zararlı çeyrek; Borç yükü yüksek; Geri alınmış pay var
+YIGIT,HİÇ VERMEMİŞ,Otomotiv Yan Sanayi,-,0,,66.871,0.0,0.1,1.0,3590975000,4304884603.0,4348864476.4,65033921,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Finansal yatırımlar büyük (düşülmedi)
+CONSE,HİÇ VERMEMİŞ,Enerji,-,0,,105.421,0.0,0.1,1.5,963750000,7642516678.0,12741668886.8,120864819,2026'da zararlı çeyrek; Borç yükü yüksek; Konsolidasyon: elle incele
+ARMGD,HİÇ VERMEMİŞ,Gıda ve İçecek,-,0,,14.102,0.0,0.1,1.2,12106161460,21687549616.0,23898450984.6,1694706888,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var
+SNGYO,HİÇ VERMEMİŞ,Gayrimenkul,-,0,,34.338,0.0,0.1,1.5,8640000000,18455296470.0,33203142178.1,966949002,2026'da zararlı çeyrek; Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele
+KLRHO,HİÇ VERMEMİŞ,Holding,-,0,,43.313,0.0,0.1,1.0,26822250000,30987094000.0,50135350400.0,1157516054,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi)
+DAPGM,HİÇ VERMEMİŞ,Gayrimenkul,-,0,,92.968,0.0,0.1,1.5,6015500000,7974960569.0,9811279583.1,105533394,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var
+EUREN,HİÇ VERMEMİŞ,Enerji,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,4389000000,6062761309.0,7136505680.46,-379449930,TTM zarar; Borç yükü yüksek
+ALVES,HİÇ VERMEMİŞ,İmalat,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,576000000,3969399950.0,5763434037.76,-4003980868,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek
+ODINE,HİÇ VERMEMİŞ,Bilişim ve Yazılım,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,8177000000,7800562617.0,8550489266.7,-115479356,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek
+ZEDUR,HİÇ VERMEMİŞ,Enerji,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,692010000,1226588600.0,1518536941.4,-117868708,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek
+ADESE,HİÇ VERMEMİŞ,Gayrimenkul,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,2167200000,2506432000.0,9149313200.0,-206481295,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Konsolidasyon: elle incele
+BOSSA,HİÇ VERMEMİŞ,Tekstil Giyim ve Deri,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,6006000000,7766599333.0,9398467954.24,-56142654,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var
+OSTIM,HİÇ VERMEMİŞ,Holding,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,796500000,884903445.0,1353342269.82,-119962705,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Konsolidasyon: elle incele
+TUKAS,HİÇ VERMEMİŞ,Gıda ve İçecek,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,8055000000,15229141050.0,19194565517.9,-1477902672,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var
+ULAS,HİÇ VERMEMİŞ,Turizm,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,239607732,262821106.0,398288009.6,-43076899,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi)
+YYAPI,HİÇ VERMEMİŞ,İnşaat,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,699060479,685641472.0,701515949.7,-640136051,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var
+DERHL,HİÇ VERMEMİŞ,Tekstil Giyim ve Deri,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,870477593,2610632491.0,7741088978.4,-23755970,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele
+GLRYH,HİÇ VERMEMİŞ,Holding,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,606000000,1567096790.0,17829126133.8,-75661085,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi)
+NTHOL,HİÇ VERMEMİŞ,Holding,ELENDİ (zarar),0,,inf,0.0,0.1,1.5,14490000000,21927521000.0,35727258640.0,-646938836,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele

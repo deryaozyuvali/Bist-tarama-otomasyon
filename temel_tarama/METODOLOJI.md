@@ -122,3 +122,28 @@ Tarama karar vermez, **aday listesini daraltır**. Gerçek 10 yıllık projeksiy
 python temel_tarama/mental_tarama.py <veri_klasoru> [cikti_klasoru]
 ```
 Veri Fintables'tan çekilir: hisse_senetleri, finansal tablo kalemleri, temettüler, USDTRY ve sermaye artırımları. Ham veri lisans gereği repoya konmaz. Sonuçlar `temel_tarama/sonuc/` altına yazılır.
+
+---
+
+## 7. İzleme listesi: temettüsü eksik ya da hiç olmayan kârlı şirketler (`izleme_listesi.py`)
+
+Yayıncının 5 yıl kuralı bu şirketleri ana taramadan çıkarır. Onun ölçüsüne göre bunlar **alım adayı değil**, en fazla takip adayıdır. [Y]
+- "Hiç dağıtmamış şirketlerin temettüye geçme oranı yüksek değil."
+- "Dağıtmazlarsa kurduğun bütün sistem gider."
+- "Bir seferlik temettüyü yüksek gösterebilirsin, 10 yıl boyunca yapamazsın."
+
+**Evren:** 2021–2025 her yıl ana ortaklık kârı > 0, ama 2022–2026'da 5 yılın her birinde temettü yok. Standart şablon.
+
+| Grup | Tanım | Uygulama |
+|---|---|---|
+| **Yeni düzenli** | 2024, 2025 ve 2026'nın her birinde ödemiş | Ana yöntem. Büyüme kısa kayıttan hesaplanır (−%10…+%15 sınırı) [V] |
+| **Düzensiz** | Bazı yıllar ödemiş | Taban temettü = 5 yıllık ortalama (sıfırlar dahil), büyüme yok, nakit ×0,5 [V] |
+| **Hiç vermemiş** | 2022–2026 arasında hiç nakit temettü yok | Nakit ×0,1 [Y: "10'u 1 sayarım"]. Geri ödeme hesaplanamaz; DD / net kâr gösterilir (kârın tamamı dağıtılsa kaç yıl) |
+
+**Kararlar**
+- **TAKİP:** Geri ödeme ≤ 10 yıl; hiç vermemişlerde DD / net kâr ≤ 10.
+- **SINIRDA:** Geri ödeme 10–15 yıl.
+
+**Ek bayrak:** Dağıtım > kârın 1,2 katı. Tek seferlik yüksek temettü olabilir.
+
+**Not:** Yeni düzenlilerin çoğu +%15 büyüme sınırına dayanıyor; kısa kayıtta TL→USD dönüşümü ve temettüye geçiş etkisi büyümeyi şişiriyor. Bu gruptaki sonuçlar büyüme varsayımına çok duyarlı.

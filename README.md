@@ -90,4 +90,5 @@ Düzeltilmiş Değer / Temettü yöntemine dayalı bir temettü-değerleme taram
 
 - `temel_tarama/METODOLOJI.md`: üç videodan çıkarılan yöntem ve taramaya çevirisi
 - `temel_tarama/mental_tarama.py`: tarama scripti (Fintables'tan çekilmiş CSV klasörünü okur)
+- `temel_tarama/izleme_listesi.py`: 5 yıldır kârlı ama temettüsü eksik ya da hiç olmayanlar için takip listesi
 - `temel_tarama/sonuc/`: son çalıştırmanın türetilmiş sonuçları (ham veri repoya konmaz)
