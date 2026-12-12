@@ -82,3 +82,12 @@ geçmiş tarihli bir taramaya da bakabilirsin.
 - `gate.py` — mum taramanın hafta/ay sonu kontrolü (yeni).
 - `.github/workflows/*.yml` — zamanlama tanımları (yeni).
 - `requirements.txt` — gerekli Python paketleri.
+
+## Temel tarama (Mental Yatırım metodolojisi)
+
+`temel_tarama/` klasörü teknik taramalardan bağımsızdır ve zamanlanmış çalışmaz.
+Düzeltilmiş Değer / Temettü yöntemine dayalı bir temettü-değerleme taraması içerir.
+
+- `temel_tarama/METODOLOJI.md`: üç videodan çıkarılan yöntem ve taramaya çevirisi
+- `temel_tarama/mental_tarama.py`: tarama scripti (Fintables'tan çekilmiş CSV klasörünü okur)
+- `temel_tarama/sonuc/`: son çalıştırmanın türetilmiş sonuçları (ham veri repoya konmaz)

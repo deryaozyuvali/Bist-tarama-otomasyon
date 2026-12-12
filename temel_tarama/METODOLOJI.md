@@ -1,0 +1,124 @@
+# Mental Yatırım metodolojisi: Düzeltilmiş Değer / Temettü
+
+Bu doküman, Mental Yatırım kanalının üç videosundan **yalnızca yayıncının anlattıkları** esas alınarak çıkarılmıştır:
+
+- **Video 1:** Firma değeri / temettü, Gürsel örneği
+- **Video 2:** Canlı yayın; MSCI, temettü vermeyenler, kırmızı bayraklar
+- **Video 3:** Düzeltilmiş değer ve TMS 33
+
+İşaretler:
+- **[Y]** Yayıncının doğrudan söylediği kural
+- **[V]** Yayıncının sayısını vermediği, taramayı mekanikleştirmek için seçilmiş varsayım. Bu parametreler `mental_tarama.py` içinden değiştirilebilir.
+
+---
+
+## 1. Temel fikir
+
+> Hisseye ev ya da dükkân alır gibi bak: **Ne ödüyorum, karşılığında cebime ne giriyor?** [Y]
+
+- Bugünkü **düzeltilmiş değeri** ödeyerek aldığın şirket, önümüzdeki ~10 yılda dağıtacağı temettülerle kendini geri ödüyorsa al. Hesap reel, yani dolar bazında yapılır. [Y]
+- Varsayımlar doğruysa bu bir **"kazanma koşulu"** olur ve fiyat hareketi önemsizleşir. [Y]
+- Yatırım fiyatla değil, **net kâr ve temettüyle** takip edilir. Kasap örneği: "İşler nasıl?" sorusunun cevabı "dükkânı 10'a satarım" değildir. [Y]
+- Ne kadar kâr edeceğini kabaca bile tahmin edemediğin şirkete yatırım yapılmaz. "Ne aldığını bil." [Y]
+
+**Hiyerarşi** [Y]
+
+| | Temel | İyi | En iyi |
+|---|---|---|---|
+| Pay | Piyasa değeri | Firma değeri | **Düzeltilmiş değer** |
+| Payda | FAVÖK (kullanılmaz) | Net kâr | **Temettü** |
+
+## 2. Pay: Piyasa değerinden düzeltilmiş değere
+
+### 2.1 Hisse sayısı ve hisse başına kâr [Y] (TMS 33 Md. 10 ve 12)
+- **Pay:** Ana ortaklığa düşen net kâr. Dönem net kârı kullanılmaz.
+- **Payda:** Dolaşımdaki payların ağırlıklı ortalaması. **Geri alınmış paylar yok sayılır.** Sermayeden düşülmemiş olsalar bile temettü almazlar ve oy hakları yoktur.
+- Geri alınmış paylar piyasa değeri ve firma değeri hesabında da düşülür.
+
+### 2.2 Firma değeri (FD) [Y]
+```
+FD = Piyasa Değeri − Nakit ve Nakit Benzerleri + Finansal Borçlar
+Finansal Borçlar = KV borçlanmalar + UV borçlanmaların KV kısmı + UV borçlanmalar
+```
+Kiralama yükümlülükleri **dahil edilmez**. Sadece banka kredisi ve tahvil gibi gerçek finansal borçlar sayılır.
+
+### 2.3 Düzeltilmiş değer (DD) [Y]
+
+Kalemler birebir taşınmaz; her biri ayrı ayrı değerlendirilir.
+
+| Kalem | Kural |
+|---|---|
+| **Nakit** | Kontrol bizde olmadığı için yönetime güvene göre iskontolanır. Temettü vermeyen ya da parayı şirketten uygunsuz yollarla çıkaran yönetimde ağır iskonto: 3 birim 0,05–0,1 sayılır. Dürüst yönetimde ~%10 iskonto. Dürüst ve temettü dağıtan yönetimde daha az (10'a 9,7). ROIC sermaye maliyetinden yüksekse ve iyi yatırım fırsatları varsa nakde **prim** bile verilebilir. |
+| **Borç** | Kâra göre küçükse olduğu gibi alınır. Kârın katları kadarsa (10 kâra 40 borç) refinansman, likidite ve iflas riski için **ek yük** eklenir. |
+| **Stok** | Nakde çevrilebilirliğine göre değerlenir. Kuyumcunun altını ≈ nakit; masa üreticisinin stoğu iskontolanır. |
+| **Finansal yatırımlar** | Likit ve güvenli olanlar (Eurobond, DİBS) küçük iskontoyla nakit gibi düşülür. Riskli olanlara (batık şirket tahvili) ek iskonto uygulanır. |
+| **Ticari alacaklar, ilişkili taraf alacak/borçları** | Tahsil edilebilirliğe göre düzeltilir. |
+| **Konsolidasyon** | Nakit ya da borç ana şirkette mi, bağlı ortaklıkta mı? Bağlı ortaklık temettü veriyor mu? |
+
+Yayıncıya göre pay kısmı, paydaya göre çok daha az tahmin gerektiriyor. "Sadece bu kısmı yapıp mevcut kârla karşılaştırmak bile ciddi alfa üretebilir." [Y]
+
+## 3. Payda: İleriye dönük temettü
+
+- Geçmiş ya da bu yılki temettü değil, **önümüzdeki 5–10 yılın temettüsü** esas alınır ve DCF'teki gibi bugüne indirgenir. [Y]
+  - Video 1'deki "geçen yılın temettüsü bu yıl da dağıtılır" varsayımı yalnızca öğretmek amaçlı bir basitleştirmeydi.
+- **Tahminin yapı taşları:** ciro, satışların maliyeti, faaliyet giderleri, finansman gelir ve giderleri, efektif vergi, net kâr ve dağıtım oranı. [Y]
+- **Mevsimsellik:** Mevsimsel olmayan işlerde 6 aylık kâr ×2 yapılabilir. Mevsimsel işlerde (pansiyon örneği) yıl sonu kârı kullanılır. [Y]
+- **Neden net kâr değil de temettü?** Net kâr makyajlanabilir; görünmeyen yıpranma ya da değer transferi olabilir. Temettü ise gerçekten hesaba yatan para. Bir kez makyajlanabilir, 10 yıl boyunca makyajlanamaz. [Y]
+- **Yüksek ROIC'li, az dağıtan şirket elenmez.** Kalan kâr iyi yatırımlara gider ve temettü yıllar içinde büyür. 10 yıllık toplam bu yüzden iyi çıkabilir. [Y]
+- **Temettü fiyata değil, operasyona bağlıdır.** [Y]
+- **Hiç temettü vermemiş şirket:** Yöntem aynı. Ancak bu şirketlerin temettüye geçme olasılığı düşük; dağıtacaklarına ne kadar güvenilebileceği belirleyici. Kasadaki nakit de ağır iskontoya uğrar. [Y]
+
+## 4. Kalite filtresi ve kırmızı bayraklar [Y]
+
+- **Evren:** Son 5 yılın her birinde kâr etmiş ve temettü vermiş şirketler. Bu filtre binlerce şirketi 70–80'e indirir. Seçim bunların içinden yapılır.
+- **Tercih:** 10 yıldır kârlı, her çeyrekte kâr açıklayan şirketler. Zarar eden şirket ancak nadir bir kırılım durumunda alınabilir.
+
+**Eleme sebepleri**
+- **"Para nerede?":** Ciro var, nakit ya da temettü yok. Ödüller, "çevreci berber" hikâyeleri anlatılıyor. Böyle bir şirket F/K 3–5'te de alınmaz. Düşük F/K tek başına sinyal değildir.
+- **İlişkili taraflara borç:** Önemli olan tutarın şirkete ve kâra göre büyüklüğü. Yıllık kârın ~1,5 katı kadar borç verilmesi kabul edilemez.
+- **Sermayeyi hisse satarak büyütmek:** İşini yaparak para kazanmayan şirket.
+- **Mantıksız imtiyazlar:** %10 payla şirketi yönetmek gibi. Çalışanlara temettü imtiyazı ya da kurucu-yöneticinin %51 oy hakkı gibi mantıklı imtiyazlar kabul edilebilir.
+- **Arka arkaya 3–5 yıl zarar.**
+- **Dürüst olmayan yönetim.**
+
+## 5. Karar kuralları [Y]
+
+- **Alım:** Düzeltilmiş değer ≤ önümüzdeki **10 yılın** temettüsü, dolar bazında. İstisnai durumda 15 yıla kadar esnetilebilir; 3–5 yıl daha da iyi. Fiyat alır almaz yarıya düşse bile rahat olunacak alımlar yapılır.
+- **Satış:** Normal dalgalanmada satılmaz. Yayıncı piyasa ortalamasını en az F/K 10 olarak görüyor; 8'de de 11'de de satmıyor. Fiyat değerin ~2 katına çıkarsa, yani 10 yıllık kira bir anda ödeniyorsa satılır.
+- **Takas:** 40 yıllık kirasına satılan şirket satılıp 10 yıllık kirasına satılan alınabilir. Bu sık al-sat demek değil.
+- **Tez bozulursa çıkış:** "Kentsel dönüşüm" örneği. Temel bozulduğunda biraz zararına da olsa satılır.
+- **Çeşitlendirme:** Bilgi azaldıkça şirket sayısı artmalı. Yeni başlayana ~40 temettü şirketi öneriyor.
+
+---
+
+## 6. Taramaya çeviri (`mental_tarama.py`)
+
+Tarama karar vermez, **aday listesini daraltır**. Gerçek 10 yıllık projeksiyon ve yönetim değerlendirmesi elle yapılmalıdır.
+
+| Adım | Uygulama | Kaynak |
+|---|---|---|
+| **Evren** | 2022–2026 takvim yıllarının her birinde nakit temettü **ve** 2021–2025 her yıl ana ortaklık kârı > 0. Standart şablon; banka, sigorta ve faktoring hariç. | [Y] |
+| **Hisse sayısı** | PD'den geri alınmış payların maliyet değeri düşülür. Maliyet adet vermediği için bu bir alt sınır düzeltmesidir; bayrakla işaretlenir. | [Y] + [V] |
+| **FD** | PD − nakit + Fintables "Toplam Finansal Borçlar". Bu kalem kiralama yükümlülüklerini de içerir, bu yüzden FD biraz yüksek çıkar. | [Y] |
+| **DD: nakit** | Katsayı, nakit temettü / önceki yıl kârı oranına göre: ≥%40 → 0,95; %20–40 → 0,90; <%20 → 0,50 | [V] |
+| **DD: finansal yatırımlar** | Nakit katsayısının %80'i ile düşülür. PD'nin %30'unu aşıyorsa karar, finansal yatırımlar hiç düşülmeden verilir (iştirak payı ya da müşteri varlığı olabilir). | [V] |
+| **DD: borç** | Net borç / TTM kâr > 3 ise ×1,2; > 5 ise ×1,5 | [V] |
+| **DD: konsolidasyon** | Azınlık payları eklenir (konsolide nakit ve borcun azınlığa düşen kısmı) | [V] |
+| **DD: stok ve alacaklar** | Mekanik düzeltme yapılmaz, elle incelenir | – |
+| **Payda** | 2026 temettüsü (USD, ödeme ayının kuruyla), 2022–23 ortalamasından 2025–26 ortalamasına USD büyüme (yıllık −%10…+%15 ile sınırlı), %8 ile indirgenir | [Y] mantık, [V] sayılar |
+| **Geri ödeme yılı** | DD'nin indirgenmiş temettülerle kaç yılda geri ödendiği. ≤10 GEÇTİ, 10–15 SINIRDA, >15 GEÇMEDİ. TTM ana ortaklık kârı ≤ 0 ise ELENDİ. | [Y] |
+| **Bayraklar** | 2026'da zararlı çeyrek; TTM zarar; faaliyet nakit akışı / kâr < 0,5 ("para nerede?"); diğer alacaklar > kâr (ilişkili taraf vekili); net borç / kâr > 3; bedelli sermaye artırımı; geri alınmış pay; holding ya da aracı kurum (elle); dağıtım > kârın 1,2 katı | [Y] mantık, [V] eşikler |
+
+### Bilinen sınırlar
+- **Kiralama yükümlülükleri** standart veride finansal borçtan ayrılamıyor. Kesin hesap için KAP dipnotlarından ayrıştırılmalı.
+- **İlişkili taraf alacakları** standart veride yok. "Diğer alacaklar" yalnızca kaba bir vekil.
+- **İmtiyazlı paylar ve yönetim dürüstlüğü** taranmıyor, elle bakılmalı.
+- **Mevsimsellik** ayrıca ele alınmadı; TTM kâr kullanıldı.
+- **Enflasyon muhasebesi (TMS 29):** TRY kârlar yeniden ifade edilmiş tutarlar. Dağıtım oranında temettü nominal, kâr yeniden ifade edilmiş olduğundan oran yaklaşık.
+- **Geçmiş temettü büyümesi gelecek tahmini değildir.** Yayıncının istediği, iş modelinden kurulan bir 10 yıllık projeksiyon.
+
+### Çalıştırma
+```
+python temel_tarama/mental_tarama.py <veri_klasoru> [cikti_klasoru]
+```
+Veri Fintables'tan çekilir: hisse_senetleri, finansal tablo kalemleri, temettüler, USDTRY ve sermaye artırımları. Ham veri lisans gereği repoya konmaz. Sonuçlar `temel_tarama/sonuc/` altına yazılır.
