@@ -2,12 +2,14 @@
 
 Metodoloji: [METODOLOJI.md](../METODOLOJI.md), bölüm 7. Veri: Fintables (bilanço 2026/9, fiyatlar 12.12.2026).
 
+Temettüler: 12.12.2026'ya kadar ödenenler + Aralık 2026 içinde ödenmek üzere açıklanmış olanlar. 2027 tarihli açıklanmış temettüler (örn. ENKAI 6 milyar TL, Ocak 2027) sonraki döneme ait sayılır, dahil değildir.
+
 Yayıncının ölçüsüne göre bunlar **alım adayı değil**: "Hiç dağıtmamış şirketlerin temettüye geçme oranı yüksek değil; dağıtmazlarsa kurduğun bütün sistem gider." Liste yalnızca takip içindir.
 
 - **Geri ödeme**: Düzeltilmiş değer (USD), taban temettüyle %8 iskontoyla kaç yılda geri ödenir. Yeni düzenlilerde kısa kayıttan büyüme kullanılır; düzensizlerde büyüme yok.
 - **DD/Net kâr**: Kârın tamamı dağıtılsa kaç yıl. Hiç vermemişlerde tek ölçü bu; nakit 10'da 1 sayılır.
 
-## YENİ DÜZENLİ (22)
+## YENİ DÜZENLİ (23)
 
 2024, 2025 ve 2026'da her yıl ödemiş; temettüye yeni başlamış olabilir.
 
@@ -23,12 +25,13 @@ Yayıncının ölçüsüne göre bunlar **alım adayı değil**: "Hiç dağıtma
 | PLTUR | Servis Taşımacılığı ve Araç Kiralama | 4 | **12.5** | %15 | 8.5 | SINIRDA (10-15 yıl) | Borç yükü yüksek |
 | KCAER | Ana Metal | 4 | **>40** | %-10 | 23.0 | - | - |
 | TUPRS | Kimya ve Plastik | 4 | **>40** | %-10 | 3.3 | - | - |
-| EBEBK | Toptan ve Perakende Ticaret | 3 | **31.2** | %15 | 14.2 | - | Dağıtım > kâr (tek seferlik olabilir) |
+| EBEBK | Toptan ve Perakende Ticaret | 3 | **22.5** | %15 | 14.2 | - | Dağıtım > kâr (tek seferlik olabilir) |
 | ASTOR | Enerji Teknolojileri | 4 | **>40** | %10 | 30.9 | - | 2026'da zararlı çeyrek |
 | ENERY | Enerji | 3 | **>40** | %15 | 24.8 | - | Geri alınmış pay var |
 | KBORU | Ana Metal | 3 | **>40** | %6 | 27.7 | - | Para nerede? (FNA/kâr düşük); Borç yükü yüksek |
 | MGROS | Gıda Perakendeciliği | 4 | **>40** | %7 | 13.6 | - | 2026'da zararlı çeyrek; Geri alınmış pay var |
 | EREGL | Ana Metal | 4 | **>40** | %11 | 38.7 | - | Borç yükü yüksek; Geri alınmış pay var; Dağıtım > kâr (tek seferlik olabilir) |
+| BVSAN | İmalat | 3 | **>40** | %9 | 152.7 | - | 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek |
 | PSGYO | Gayrimenkul | 4 | **>40** | %-10 | 18.7 | - | 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var |
 | SDTTR | Savunma | 4 | **>40** | %-10 | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek |
 | GIPTA | İmalat | 3 | **5.5** | %15 | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var |
@@ -36,7 +39,22 @@ Yayıncının ölçüsüne göre bunlar **alım adayı değil**: "Hiç dağıtma
 | SUWEN | Tekstil Giyim ve Deri | 4 | **23.1** | %15 | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var |
 | BIGCH | Gıda ve İçecek | 3 | **>40** | %-10 | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Dağıtım > kâr (tek seferlik olabilir) |
 
-## DÜZENSİZ (43)
+## İLK TEMETTÜ (8)
+
+Yalnızca 2026'da ödemiş ya da açıklamış; temettüye geçiş sinyali, taban = 2026 temettüsü, nakit ×0,5.
+
+| Kod | Sektör | Ödeme yılı (5'te) | Geri ödeme (yıl) | Temettü büyümesi (USD) | DD/Net kâr | Karar | Bayraklar |
+|---|---|---|---|---|---|---|---|
+| VKGYO | Gayrimenkul | 1 | **>40** | - | 9.0 | - | - |
+| AKFGY | Gayrimenkul | 1 | **>40** | - | 6.7 | - | Geri alınmış pay var |
+| MOPAS | Gıda Perakendeciliği | 1 | **>40** | - | 15.2 | - | Finansal yatırımlar büyük (düşülmedi) |
+| SRVGY | Gayrimenkul | 1 | **>40** | - | 5.0 | - | 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Konsolidasyon: elle incele |
+| TAVHL | Ulaştırma | 1 | **>40** | - | 33.1 | - | 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek |
+| YIGIT | Otomotiv Yan Sanayi | 1 | **>40** | - | 66.6 | - | 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Finansal yatırımlar büyük (düşülmedi) |
+| KRGYO | Gayrimenkul | 1 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi) |
+| NTHOL | Holding | 1 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele |
+
+## DÜZENSİZ (35)
 
 2022–2026 arasında bazı yıllar ödemiş; taban = 5 yıllık ortalama, nakit ×0,5.
 
@@ -44,17 +62,13 @@ Yayıncının ölçüsüne göre bunlar **alım adayı değil**: "Hiç dağıtma
 |---|---|---|---|---|---|---|---|
 | INFO | Aracı Kurum | 1 | **7.4** | - | 2.0 | TAKİP (≤10 yıl) | 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
 | FMIZP | Otomotiv Yan Sanayi | 4 | **>40** | - | 14.9 | - | - |
-| VKGYO | Gayrimenkul | 1 | **>40** | - | 9.0 | - | - |
 | YEOTK | Enerji Teknolojileri | 1 | **>40** | - | 11.2 | - | - |
 | AHGAZ | Enerji | 2 | **>40** | - | 24.5 | - | Geri alınmış pay var |
-| AKFGY | Gayrimenkul | 1 | **>40** | - | 6.7 | - | Geri alınmış pay var |
-| ARDYZ | Bilişim ve Yazılım | 4 | **>40** | - | 9.4 | - | Geri alınmış pay var |
 | CMENT | Taş Toprak Çimento | 1 | **>40** | - | 44.3 | - | 2026'da zararlı çeyrek |
 | DESA | Tekstil Giyim ve Deri | 2 | **>40** | - | 6.6 | - | Finansal yatırımlar büyük (düşülmedi) |
 | INDES | Teknolojik Ürün Ticareti | 4 | **>40** | - | 8.6 | - | Geri alınmış pay var |
 | LINK | Bilişim ve Yazılım | 2 | **>40** | - | 5.8 | - | 2026'da zararlı çeyrek |
 | LMKDC | Taş Toprak Çimento | 2 | **>40** | - | 5.4 | - | Geri alınmış pay var |
-| MOPAS | Gıda Perakendeciliği | 1 | **>40** | - | 15.2 | - | Finansal yatırımlar büyük (düşülmedi) |
 | OYAKC | Taş Toprak Çimento | 2 | **>40** | - | 11.2 | - | Geri alınmış pay var |
 | VBTYZ | Bilişim ve Yazılım | 2 | **>40** | - | 9.3 | - | 2026'da zararlı çeyrek |
 | PSDTC | Toptan ve Perakende Ticaret | 3 | **19.5** | - | 13.8 | - | 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?) |
@@ -72,10 +86,7 @@ Yayıncının ölçüsüne göre bunlar **alım adayı değil**: "Hiç dağıtma
 | MARBL | Taş Toprak Çimento | 1 | **>40** | - | 121.9 | - | 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek |
 | OYYAT | Aracı Kurum | 2 | **>40** | - | 3.5 | - | 2026'da zararlı çeyrek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
 | PETUN | Gıda ve İçecek | 4 | **>40** | - | 27.7 | - | Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi) |
-| SRVGY | Gayrimenkul | 1 | **>40** | - | 5.0 | - | 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Konsolidasyon: elle incele |
-| TAVHL | Ulaştırma | 1 | **>40** | - | 33.1 | - | 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek |
 | YATAS | Mobilya ve Dekorasyon | 2 | **>40** | - | 29.6 | - | 2026'da zararlı çeyrek; Borç yükü yüksek; Geri alınmış pay var |
-| BVSAN | İmalat | 2 | **>40** | - | 153.9 | - | 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek |
 | OFSYM | Gıda ve İçecek | 2 | **>40** | - | 30.1 | - | Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var |
 | SANFM | Kimya ve Plastik | 3 | **>40** | - | 659.1 | - | 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var |
 | THYAO | Ulaştırma | 1 | **>40** | - | 16.5 | - | Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var; Finansal yatırımlar büyük (düşülmedi) |
@@ -83,10 +94,9 @@ Yayıncının ölçüsüne göre bunlar **alım adayı değil**: "Hiç dağıtma
 | TTRAK | Otomotiv | 4 | **12.7** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek |
 | DURKN | Gıda ve İçecek | 2 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek |
 | DUNYH | Gıda ve İçecek | 1 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi) |
-| KRGYO | Gayrimenkul | 1 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi) |
 | TLMAN | Ulaştırma | 1 | **>40** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi) |
 
-## HİÇ VERMEMİŞ (49)
+## HİÇ VERMEMİŞ (47)
 
 2022–2026 arasında hiç nakit temettü yok; nakit ×0,1.
 
@@ -122,7 +132,6 @@ Yayıncının ölçüsüne göre bunlar **alım adayı değil**: "Hiç dağıtma
 | AVTUR | Toptan ve Perakende Ticaret | 0 | **-** | - | 24.5 | - | 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?) |
 | GESAN | Enerji Teknolojileri | 0 | **-** | - | 26.8 | - | Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Konsolidasyon: elle incele |
 | AKFIS | İnşaat | 0 | **-** | - | 43.0 | - | 2026'da zararlı çeyrek; Borç yükü yüksek; Geri alınmış pay var |
-| YIGIT | Otomotiv Yan Sanayi | 0 | **-** | - | 66.9 | - | 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Finansal yatırımlar büyük (düşülmedi) |
 | CONSE | Enerji | 0 | **-** | - | 105.4 | - | 2026'da zararlı çeyrek; Borç yükü yüksek; Konsolidasyon: elle incele |
 | ARMGD | Gıda ve İçecek | 0 | **-** | - | 14.1 | - | 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var |
 | SNGYO | Gayrimenkul | 0 | **-** | - | 34.3 | - | 2026'da zararlı çeyrek; Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele |
@@ -140,4 +149,3 @@ Yayıncının ölçüsüne göre bunlar **alım adayı değil**: "Hiç dağıtma
 | YYAPI | İnşaat | 0 | **-** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var |
 | DERHL | Tekstil Giyim ve Deri | 0 | **-** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele |
 | GLRYH | Holding | 0 | **-** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
-| NTHOL | Holding | 0 | **-** | - | >40 | ELENDİ (zarar) | 2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele |

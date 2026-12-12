@@ -236,6 +236,9 @@ def rapor(df: pd.DataFrame, cikti: Path):
         "",
         "Metodoloji: [METODOLOJI.md](../METODOLOJI.md). Veri: Fintables (son bilanço 2026/9, fiyatlar 12.12.2026).",
         "",
+        "Temettüler: 12.12.2026'ya kadar ödenenler + Aralık 2026 içinde ödenmek üzere açıklanmış olanlar. "
+        "2027 tarihli açıklanmış temettüler (örn. ENKAI 6 milyar TL, Ocak 2027) sonraki döneme ait sayılır, dahil değildir.",
+        "",
         "Evren: 2022-2026 her yıl nakit temettü + 2021-2025 her yıl ana ortaklık kârı (standart şablon).",
         "",
         "Karar dağılımı: " + ", ".join(f"{k}: {v}" for k, v in ozet.items()),

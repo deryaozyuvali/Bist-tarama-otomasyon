@@ -97,6 +97,7 @@ Tarama karar vermez, **aday listesini daraltır**. Gerçek 10 yıllık projeksiy
 
 | Adım | Uygulama | Kaynak |
 |---|---|---|
+| **Temettü verisi** | Tarama gününe kadar ödenenler + aynı takvim yılı içinde ödenmek üzere **açıklanmış** olanlar. Sonraki yıla tarihli açıklamalar o yıla aittir, dahil edilmez. | [V] |
 | **Evren** | 2022–2026 takvim yıllarının her birinde nakit temettü **ve** 2021–2025 her yıl ana ortaklık kârı > 0. Standart şablon; banka, sigorta ve faktoring hariç. | [Y] |
 | **Hisse sayısı** | PD'den geri alınmış payların maliyet değeri düşülür. Maliyet adet vermediği için bu bir alt sınır düzeltmesidir; bayrakla işaretlenir. | [Y] + [V] |
 | **FD** | PD − nakit + Fintables "Toplam Finansal Borçlar". Bu kalem kiralama yükümlülüklerini de içerir, bu yüzden FD biraz yüksek çıkar. | [Y] |
@@ -137,6 +138,7 @@ Yayıncının 5 yıl kuralı bu şirketleri ana taramadan çıkarır. Onun ölç
 | Grup | Tanım | Uygulama |
 |---|---|---|
 | **Yeni düzenli** | 2024, 2025 ve 2026'nın her birinde ödemiş | Ana yöntem. Büyüme kısa kayıttan hesaplanır (−%10…+%15 sınırı) [V] |
+| **İlk temettü** | Yalnızca 2026'da ödemiş ya da açıklamış | Taban = 2026 temettüsü, büyüme yok, nakit ×0,5. Tek temettü güven vermez. [V] |
 | **Düzensiz** | Bazı yıllar ödemiş | Taban temettü = 5 yıllık ortalama (sıfırlar dahil), büyüme yok, nakit ×0,5 [V] |
 | **Hiç vermemiş** | 2022–2026 arasında hiç nakit temettü yok | Nakit ×0,1 [Y: "10'u 1 sayarım"]. Geri ödeme hesaplanamaz; DD / net kâr gösterilir (kârın tamamı dağıtılsa kaç yıl) |
 

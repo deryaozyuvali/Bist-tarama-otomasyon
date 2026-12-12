@@ -2,9 +2,11 @@
 
 Metodoloji: [METODOLOJI.md](../METODOLOJI.md). Veri: Fintables (son bilanço 2026/9, fiyatlar 12.12.2026).
 
+Temettüler: 12.12.2026'ya kadar ödenenler + Aralık 2026 içinde ödenmek üzere açıklanmış olanlar. 2027 tarihli açıklanmış temettüler (örn. ENKAI 6 milyar TL, Ocak 2027) sonraki döneme ait sayılır, dahil değildir.
+
 Evren: 2022-2026 her yıl nakit temettü + 2021-2025 her yıl ana ortaklık kârı (standart şablon).
 
-Karar dağılımı: GEÇMEDİ: 31, GEÇTİ (≤10 yıl): 11, ELENDİ (zarar): 7, SINIRDA (10-15 yıl): 5
+Karar dağılımı: GEÇMEDİ: 32, GEÇTİ (≤10 yıl): 11, ELENDİ (zarar): 7, SINIRDA (10-15 yıl): 5
 
 - **Geri ödeme yılı**: Düzeltilmiş değer (USD) kaç yılda, bugünkü temettüden başlayıp geçmiş USD büyümesiyle (%-10…%15 arası sınırlanmış) büyüyen ve %8 ile bugüne indirgenmiş temettülerle geri ödenir.
 - Finansal yatırımları piyasa değerinin %30'unu aşanlarda geri ödeme yılı, finansal yatırımlar hiç düşülmeden (ihtiyatlı) hesaplanır.
@@ -16,8 +18,8 @@ Karar dağılımı: GEÇMEDİ: 31, GEÇTİ (≤10 yıl): 11, ELENDİ (zarar): 7,
 |---|---|---|---|---|---|---|---|---|---|
 | CLEBI | Ulaştırma | **8.7** | %120 | 13.3 | 9.2 | %69 | %32 | GEÇTİ (≤10 yıl) | - |
 | PCILT | Destek ve Hizmet | **4.2** | %290 | 5.0 | 2.7 | %52 | %59 | GEÇTİ (≤10 yıl) | Geri alınmış pay var (pay sayısını elle düzelt) |
+| AYGAZ | Kimya ve Plastik | **7.4** | %146 | 11.7 | 3.1 | %61 | %92 | GEÇTİ (≤10 yıl) | Para nerede? (FNA/kâr düşük) |
 | NTGAZ | Enerji | **8.8** | %112 | 8.6 | 4.8 | %54 | %5 | GEÇTİ (≤10 yıl) | 2026'da zararlı çeyrek |
-| AYGAZ | Kimya ve Plastik | **9.2** | %111 | 16.1 | 3.1 | %44 | %84 | GEÇTİ (≤10 yıl) | Para nerede? (FNA/kâr düşük) |
 | MAVI | Tekstil Giyim ve Deri | **9.6** | %105 | 15.0 | 11.9 | %48 | %23 | GEÇTİ (≤10 yıl) | Geri alınmış pay var (pay sayısını elle düzelt) |
 | AFYON | Taş Toprak Çimento | **3.6** | %341 | 4.7 | 18.3 | %200 | %73 | GEÇTİ (≤10 yıl) | 2026'da zararlı çeyrek; Dağıtım > kâr (sürdürülebilir mi?) |
 | NUHCM | Taş Toprak Çimento | **4.3** | %285 | 5.7 | 28.6 | %364 | %27 | GEÇTİ (≤10 yıl) | 2026'da zararlı çeyrek; Dağıtım > kâr (sürdürülebilir mi?) |
@@ -36,15 +38,16 @@ Karar dağılımı: GEÇMEDİ: 31, GEÇTİ (≤10 yıl): 11, ELENDİ (zarar): 7,
 | EGPRO | Kimya ve Plastik | **>40** | %26 | 22.8 | 7.3 | %50 | %-5 | GEÇMEDİ | - |
 | YUNSA | Tekstil Giyim ve Deri | **>40** | %32 | 14.4 | 7.8 | %37 | %-22 | GEÇMEDİ | - |
 | LKMNH | İlaç ve Sağlık | **17.2** | %45 | 31.9 | 3.7 | %54 | %48 | GEÇMEDİ | Geri alınmış pay var (pay sayısını elle düzelt) |
+| BIMAS | Gıda Perakendeciliği | **23.2** | %26 | 60.1 | 14.5 | %36 | %19 | GEÇMEDİ | Geri alınmış pay var (pay sayısını elle düzelt) |
 | AKCNS | Taş Toprak Çimento | **26.2** | %21 | 82.2 | 31.2 | %40 | %28 | GEÇMEDİ | 2026'da zararlı çeyrek |
 | FROTO | Otomotiv | **31.8** | %48 | 15.7 | 11.4 | %56 | %3 | GEÇMEDİ | Borç yükü yüksek |
 | GRSEL | Servis Taşımacılığı ve Araç Kiralama | **34.2** | %12 | 130.5 | 5.5 | %4 | %80 | GEÇMEDİ | Geri alınmış pay var (pay sayısını elle düzelt) |
-| BIMAS | Gıda Perakendeciliği | **38.3** | %15 | 93.4 | 14.5 | %23 | %12 | GEÇMEDİ | Geri alınmış pay var (pay sayısını elle düzelt) |
 | AKSA | Kimya ve Plastik | **38.8** | %31 | 27.4 | 14.8 | %45 | %7 | GEÇMEDİ | Borç yükü yüksek |
 | CIMSA | Taş Toprak Çimento | **>40** | %5 | 90.1 | 13.4 | %18 | %-3 | GEÇMEDİ | Borç yükü yüksek |
 | KSTUR | Turizm | **>40** | %12 | 78.1 | 110.3 | %68 | %4 | GEÇMEDİ | 2026'da zararlı çeyrek |
 | TOASO | Otomotiv | **>40** | %42 | 18.8 | 10.7 | %96 | %1 | GEÇMEDİ | Para nerede? (FNA/kâr düşük) |
 | ZRGYO | Gayrimenkul | **>40** | %8 | 209.1 | 12.4 | %5 | %111 | GEÇMEDİ | Para nerede? (FNA/kâr düşük) |
+| ARDYZ | Bilişim ve Yazılım | **>40** | %1 | 2103.3 | 9.3 | %1 | %23 | GEÇMEDİ | Geri alınmış pay var (pay sayısını elle düzelt) |
 | TCELL | Haberleşme | **17.9** | %42 | 33.7 | 13.5 | %40 | %35 | GEÇMEDİ | Geri alınmış pay var (pay sayısını elle düzelt); Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre |
 | KLKIM | Kimya ve Plastik | **21.0** | %48 | 21.6 | 8.0 | %21 | %8 | GEÇMEDİ | Para nerede? (FNA/kâr düşük); Geri alınmış pay var (pay sayısını elle düzelt) |
 | AYES | İmalat | **29.7** | %16 | 95.8 | 2.5 | %4 | %45 | GEÇMEDİ | Para nerede? (FNA/kâr düşük); Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre |

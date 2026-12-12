@@ -17,6 +17,8 @@ Gruplar:
                 büyüme kısa kayıttan hesaplanır (ana taramayla aynı −%10…+%15 sınırı).
   DÜZENSİZ      Bazı yıllar ödemiş. Taban temettü = 2022-26 ortalaması (sıfırlar dahil),
                 g = 0, nakit katsayısı 0,5.                                       [V]
+  İLK TEMETTÜ   Yalnızca 2026'da ödemiş/açıklamış. Taban = 2026 temettüsü, g = 0,
+                nakit katsayısı 0,5 (tek temettü güven vermez).                    [V]
   HİÇ VERMEMİŞ  Temettü yok. Nakit katsayısı 0,1 (yayıncı: "10'u 1 sayarım").     [Y]
                 Geri ödeme hesaplanamaz; DD / net kâr gösterilir: kârın TAMAMINI
                 dağıtsa bile şirketin kendini kaç yılda geri ödeyeceği.
@@ -45,6 +47,8 @@ def grup(r) -> str:
         return "HİÇ VERMEMİŞ"
     if all(yillar[-3:]):
         return "YENİ DÜZENLİ"
+    if yillar[-1] and not any(yillar[:-1]):
+        return "İLK TEMETTÜ"
     return "DÜZENSİZ"
 
 
@@ -60,7 +64,7 @@ def hesapla(firma: pd.DataFrame, tem: pd.DataFrame, fx: pd.DataFrame) -> pd.Data
 
     # Taban temettü (USD) ve büyüme
     df["tem_ttm_usd"] = np.where(
-        df["grup"] == "YENİ DÜZENLİ", df[f"tem_usd_{BUGUN_YIL}"], df[usd_kol].mean(axis=1)
+        df["grup"].isin(["YENİ DÜZENLİ", "İLK TEMETTÜ"]), df[f"tem_usd_{BUGUN_YIL}"], df[usd_kol].mean(axis=1)
     )
     # Yeni düzenli: kısa kayıttan büyüme (ana taramayla aynı sınırlar); diğerleri g = 0
     y0, y1, y2 = (f"tem_usd_{BUGUN_YIL - i}" for i in (2, 1, 0))
@@ -73,7 +77,7 @@ def hesapla(firma: pd.DataFrame, tem: pd.DataFrame, fx: pd.DataFrame) -> pd.Data
     df["dagitim_orani"] = np.where(df["t25"] > 0, df[f"tem_try_{BUGUN_YIL}"] / df["t25"], 0)
 
     df["k_nakit"] = np.select(
-        [df["grup"] == "HİÇ VERMEMİŞ", df["grup"] == "DÜZENSİZ"],
+        [df["grup"] == "HİÇ VERMEMİŞ", df["grup"].isin(["DÜZENSİZ", "İLK TEMETTÜ"])],
         [NAKIT_KATSAYI_HIC, NAKIT_KATSAYI_DUZENSIZ],
         df["dagitim_orani"].apply(nakit_katsayisi),
     )
@@ -130,7 +134,7 @@ def hesapla(firma: pd.DataFrame, tem: pd.DataFrame, fx: pd.DataFrame) -> pd.Data
         return "-"
 
     df["karar"] = df.apply(karar, axis=1)
-    gsira = {"YENİ DÜZENLİ": 0, "DÜZENSİZ": 1, "HİÇ VERMEMİŞ": 2}
+    gsira = {"YENİ DÜZENLİ": 0, "İLK TEMETTÜ": 1, "DÜZENSİZ": 2, "HİÇ VERMEMİŞ": 3}
     ksira = {"TAKİP (≤10 yıl)": 0, "TAKİP (DD/kâr ≤10)": 0, "SINIRDA (10-15 yıl)": 1, "-": 2, "ELENDİ (zarar)": 3}
     df["_g"], df["_k"] = df["grup"].map(gsira), df["karar"].map(ksira)
     df["_y"] = df["geri_odeme_yili"].fillna(df["dd_netkar"])
@@ -151,6 +155,9 @@ def rapor(df: pd.DataFrame, cikti: Path):
         "",
         "Metodoloji: [METODOLOJI.md](../METODOLOJI.md), bölüm 7. Veri: Fintables (bilanço 2026/9, fiyatlar 12.12.2026).",
         "",
+        "Temettüler: 12.12.2026'ya kadar ödenenler + Aralık 2026 içinde ödenmek üzere açıklanmış olanlar. "
+        "2027 tarihli açıklanmış temettüler (örn. ENKAI 6 milyar TL, Ocak 2027) sonraki döneme ait sayılır, dahil değildir.",
+        "",
         "Yayıncının ölçüsüne göre bunlar **alım adayı değil**: \"Hiç dağıtmamış şirketlerin temettüye geçme oranı yüksek değil; "
         "dağıtmazlarsa kurduğun bütün sistem gider.\" Liste yalnızca takip içindir.",
         "",
@@ -161,6 +168,7 @@ def rapor(df: pd.DataFrame, cikti: Path):
     ]
     for g, aciklama in [
         ("YENİ DÜZENLİ", "2024, 2025 ve 2026'da her yıl ödemiş; temettüye yeni başlamış olabilir"),
+        ("İLK TEMETTÜ", "Yalnızca 2026'da ödemiş ya da açıklamış; temettüye geçiş sinyali, taban = 2026 temettüsü, nakit ×0,5"),
         ("DÜZENSİZ", "2022–2026 arasında bazı yıllar ödemiş; taban = 5 yıllık ortalama, nakit ×0,5"),
         ("HİÇ VERMEMİŞ", "2022–2026 arasında hiç nakit temettü yok; nakit ×0,1"),
     ]:
