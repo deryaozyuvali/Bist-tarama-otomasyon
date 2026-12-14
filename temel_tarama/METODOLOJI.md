@@ -9,6 +9,7 @@ Bu doküman, Mental Yatırım kanalının üç videosundan **yalnızca yayıncı
 İşaretler:
 - **[Y]** Yayıncının doğrudan söylediği kural
 - **[V]** Yayıncının sayısını vermediği, taramayı mekanikleştirmek için seçilmiş varsayım. Bu parametreler `mental_tarama.py` içinden değiştirilebilir.
+- **[K]** Yayıncının yönteminde olmayan, kullanıcının eklediği katman. Kararı değiştirmez.
 
 ---
 
@@ -170,3 +171,21 @@ Gruplar sabit yıl aralıklarına göre değil, **2026'da biten kesintisiz ödem
 - 2021–2024'te 3 ya da daha fazla zarar yılı olan şirket en fazla **SINIRDA** alır.
 
 **Uyarı:** 2022–2023 zararlarının bir kısmı enflasyon muhasebesine (TMS 29) geçişten kaynaklanıyor olabilir; bu, faaliyet zararıyla aynı şey değildir. Zarar yıllarını tek tek incelemek gerekir.
+
+## 9. ATL katmanı (`atl_katmani.py`) [K]
+
+**[K] = kullanıcının eklemesi.** Bu katman yayıncının yönteminde yoktur. Yayıncı fiyat grafiğine bakmaz: "Varsayımlar doğruysa fiyat hareketi önemsizleşir", "alır almaz yarıya düşse bile rahat olunacak alımlar yapılır." Bu yüzden katman **kararı değiştirmez**; yalnızca yöntemden geçen (GEÇTİ / SINIRDA / TAKİP) şirketler arasında sıralama ve zamanlama bilgisi verir.
+
+**Veri:** Hisse fiyatının altına (XAU) bölünmüş, temettü düzeltmeli günlük seri. ATL = en düşük fitil, ATH = en yüksek fitil. Kullanıcı Excel olarak sağlar; repoya konmaz.
+
+**Katmanlar:**
+| Katman | Tanım |
+|---|---|
+| **DİPTE** | ATL'ye uzaklık ≤ %15 |
+| **YAKIN** | ≤ %50 |
+| **UZAK** | > %50 |
+| **Kısa geçmiş** | Veri 2019'dan sonra başlıyor; "tüm zamanların dibi" kısa bir dönemin dibidir |
+
+**Uyarı:** Altının güçlü yükseldiği dönemlerde hisselerin çoğu aynı anda dibe yaklaşır (14.12.2026'da 623 hissenin 397'si dibini 2026'da yapmış, medyan uzaklık %29). Dibe yakınlık bu yüzden piyasa geneline göre okunmalıdır.
+
+**Çalıştırma sırası:** Önce `mental_tarama.py`, `izleme_listesi.py` ve `toparlanan.py`; sonra `atl_katmani.py <atl_excel>`.

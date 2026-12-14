@@ -1,0 +1,252 @@
+k,liste,grup,sektor,karar,olcu,olcu_tipi,bayraklar,atl_tarihi,atl_uzaklik,ath_uzaklik,veri_baslangici,atl_katmani,kisa_gecmis,olumlu
+HLGYO,ANA,-,Gayrimenkul,GEÇTİ (≤10 yıl),9.346,geri ödeme,Para nerede? (FNA/kâr düşük); Bedelli sermaye artırımı; Geri alınmış pay var (pay sayısını elle düzelt),2026-12-09,0.048,-0.868,2013,DİPTE,False,True
+SISE,ANA,-,Cam Seramik Porselen,GEÇMEDİ,inf,geri ödeme,2026'da zararlı çeyrek; Borç yükü yüksek; Geri alınmış pay var (pay sayısını elle düzelt),2026-12-10,0.049,-0.944,1997,DİPTE,False,False
+AYEN,ANA,-,Enerji,GEÇMEDİ,inf,geri ödeme,Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek,2026-03-02,0.058,-0.957,2000,DİPTE,False,False
+KLKIM,ANA,-,Kimya ve Plastik,GEÇMEDİ,21.015,geri ödeme,Para nerede? (FNA/kâr düşük); Geri alınmış pay var (pay sayısını elle düzelt),2026-10-30,0.061,-0.866,2021,DİPTE,True,False
+ARASE,ANA,-,Enerji,SINIRDA (10-15 yıl),14.935,geri ödeme,,2026-12-09,0.071,-0.863,2021,DİPTE,True,True
+MTRKS,ANA,-,Bilişim ve Yazılım,GEÇMEDİ,inf,geri ödeme,Geri alınmış pay var (pay sayısını elle düzelt); Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,2026-12-08,0.081,-0.923,2021,DİPTE,True,False
+TCELL,ANA,-,Haberleşme,GEÇMEDİ,15.38,geri ödeme,Geri alınmış pay var (pay sayısını elle düzelt); Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,2026-12-10,0.088,-0.968,2000,DİPTE,False,False
+AFYON,ANA,-,Taş Toprak Çimento,GEÇTİ (≤10 yıl),3.623,geri ödeme,2026'da zararlı çeyrek; Dağıtım > kâr (sürdürülebilir mi?),2026-12-09,0.107,-0.99,1997,DİPTE,False,True
+SUNTK,ANA,-,Tekstil Giyim ve Deri,GEÇMEDİ,12.756,geri ödeme,2026'da zararlı çeyrek; Geri alınmış pay var (pay sayısını elle düzelt); Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,2026-12-11,0.165,-0.883,2022,YAKIN,True,False
+LKMNH,ANA,-,İlaç ve Sağlık,GEÇMEDİ,17.163,geri ödeme,Geri alınmış pay var (pay sayısını elle düzelt),2019-08-26,0.199,-0.812,2011,YAKIN,False,False
+PNLSN,ANA,-,İnşaat,GEÇMEDİ,inf,geri ödeme,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var (pay sayısını elle düzelt),2026-11-03,0.213,-0.899,2022,YAKIN,True,False
+MSGYO,ANA,-,Gayrimenkul,ELENDİ (zarar),6.171,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var (pay sayısını elle düzelt); Dağıtım > kâr (sürdürülebilir mi?),2026-10-23,0.219,-0.859,2017,YAKIN,False,False
+AEFES,ANA,-,Gıda ve İçecek,GEÇMEDİ,inf,geri ödeme,Borç yükü yüksek; Konsolidasyon: elle incele; Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,2022-03-08,0.268,-0.923,1997,YAKIN,False,False
+ZRGYO,ANA,-,Gayrimenkul,GEÇMEDİ,inf,geri ödeme,Para nerede? (FNA/kâr düşük),2024-08-27,0.278,-0.617,2021,YAKIN,True,False
+AGHOL,ANA,-,Holding,GEÇMEDİ,inf,geri ödeme,Borç yükü yüksek; Konsolidasyon: elle incele; Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,2003-03-24,0.305,-0.893,2000,YAKIN,False,False
+LIDER,ANA,-,Servis Taşımacılığı ve Araç Kiralama,ELENDİ (zarar),25.73,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var (pay sayısını elle düzelt),2026-12-08,0.371,-0.951,2022,YAKIN,True,False
+MAVI,ANA,-,Tekstil Giyim ve Deri,GEÇTİ (≤10 yıl),9.603,geri ödeme,Geri alınmış pay var (pay sayısını elle düzelt),2022-03-07,0.384,-0.817,2017,YAKIN,False,True
+GENIL,ANA,-,İlaç ve Sağlık,GEÇMEDİ,inf,geri ödeme,Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var (pay sayısını elle düzelt),2026-11-02,0.421,-0.779,2021,YAKIN,True,False
+KCHOL,ANA,-,Holding,GEÇMEDİ,34.189,geri ödeme,Borç yükü yüksek; Geri alınmış pay var (pay sayısını elle düzelt); Konsolidasyon: elle incele; Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,2009-03-09,0.518,-0.911,1997,UZAK,False,False
+NTGAZ,ANA,-,Enerji,GEÇTİ (≤10 yıl),8.762,geri ödeme,2026'da zararlı çeyrek,2022-03-08,0.62,-0.798,2021,UZAK,True,True
+ASUZU,ANA,-,Otomotiv,ELENDİ (zarar),23.558,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek,2001-10-19,0.722,-0.943,1997,UZAK,False,False
+NUHCM,ANA,-,Taş Toprak Çimento,GEÇTİ (≤10 yıl),4.253,geri ödeme,2026'da zararlı çeyrek; Dağıtım > kâr (sürdürülebilir mi?),2019-08-26,0.766,-0.881,2000,UZAK,False,True
+PCILT,ANA,-,Destek ve Hizmet,GEÇTİ (≤10 yıl),4.184,geri ödeme,Geri alınmış pay var (pay sayısını elle düzelt),2025-06-02,0.792,-0.645,2021,UZAK,True,True
+VAKKO,ANA,-,Tekstil Giyim ve Deri,ELENDİ (zarar),10.616,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Dağıtım > kâr (sürdürülebilir mi?),2009-02-18,0.863,-0.887,1998,UZAK,False,False
+AKCNS,ANA,-,Taş Toprak Çimento,GEÇMEDİ,26.179,geri ödeme,2026'da zararlı çeyrek,2009-02-20,0.885,-0.86,1997,UZAK,False,False
+CCOLA,ANA,-,Gıda ve İçecek,GEÇMEDİ,23.426,geri ödeme,,2020-08-07,1.114,-0.755,2006,UZAK,False,False
+PAGYO,ANA,-,Gayrimenkul,SINIRDA (10-15 yıl),10.129,geri ödeme,Para nerede? (FNA/kâr düşük),2021-12-20,1.226,-0.422,2013,UZAK,False,True
+TGSAS,ANA,-,Toptan ve Perakende Ticaret,GEÇMEDİ,inf,geri ödeme,Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Geri alınmış pay var (pay sayısını elle düzelt),2020-03-23,1.28,-0.831,2012,UZAK,False,False
+YUNSA,ANA,-,Tekstil Giyim ve Deri,GEÇMEDİ,inf,geri ödeme,,2008-11-20,1.405,-0.859,1997,UZAK,False,False
+ARDYZ,ANA,-,Bilişim ve Yazılım,GEÇMEDİ,inf,geri ödeme,Geri alınmış pay var (pay sayısını elle düzelt),2020-02-06,1.513,-0.77,2020,UZAK,True,False
+GEDIK,ANA,-,Aracı Kurum,SINIRDA (10-15 yıl),7.279,geri ödeme,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Bedelli sermaye artırımı; Geri alınmış pay var (pay sayısını elle düzelt); Konsolidasyon: elle incele; Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,2011-08-09,1.797,-0.807,2010,UZAK,False,True
+ECILC,ANA,-,İlaç ve Sağlık,ELENDİ (zarar),2.135,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,2001-10-19,2.238,-0.77,1997,UZAK,False,False
+SARKY,ANA,-,Ana Metal,GEÇMEDİ,inf,geri ödeme,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var (pay sayısını elle düzelt),2009-03-09,2.318,-0.84,1997,UZAK,False,False
+AYGAZ,ANA,-,Kimya ve Plastik,GEÇTİ (≤10 yıl),7.442,geri ödeme,Para nerede? (FNA/kâr düşük),2009-03-06,2.333,-0.731,1997,UZAK,False,True
+OSMEN,ANA,-,Aracı Kurum,GEÇMEDİ,7.308,geri ödeme,Geri alınmış pay var (pay sayısını elle düzelt); Konsolidasyon: elle incele; Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,2019-06-21,2.534,-0.922,2012,UZAK,False,False
+ECZYT,ANA,-,Holding,ELENDİ (zarar),7.217,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Konsolidasyon: elle incele; Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,1998-10-16,2.88,-0.868,1997,UZAK,False,False
+BIMAS,ANA,-,Gıda Perakendeciliği,GEÇMEDİ,23.222,geri ödeme,Geri alınmış pay var (pay sayısını elle düzelt),2006-01-19,3.175,-0.455,2005,UZAK,False,False
+CIMSA,ANA,-,Taş Toprak Çimento,GEÇMEDİ,inf,geri ödeme,Borç yükü yüksek,1999-01-25,3.487,-0.768,1997,UZAK,False,False
+ENKAI,ANA,-,İnşaat,SINIRDA (10-15 yıl),8.574,geri ödeme,Geri alınmış pay var (pay sayısını elle düzelt); Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,1998-09-18,3.574,-0.789,1997,UZAK,False,True
+GRSEL,ANA,-,Servis Taşımacılığı ve Araç Kiralama,GEÇMEDİ,34.249,geri ödeme,Geri alınmış pay var (pay sayısını elle düzelt),2022-06-16,3.697,-0.57,2022,UZAK,True,False
+DOAS,ANA,-,Otomotiv,ELENDİ (zarar),inf,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Dağıtım > kâr (sürdürülebilir mi?),2009-03-06,3.716,-0.855,2004,UZAK,False,False
+EGGUB,ANA,-,Kimya ve Plastik,GEÇMEDİ,15.02,geri ödeme,,2003-03-24,3.866,-0.778,1997,UZAK,False,False
+AKSA,ANA,-,Kimya ve Plastik,GEÇMEDİ,38.76,geri ödeme,Borç yükü yüksek,2009-02-20,5.367,-0.732,1997,UZAK,False,False
+TOASO,ANA,-,Otomotiv,GEÇMEDİ,inf,geri ödeme,Para nerede? (FNA/kâr düşük),2009-02-18,5.665,-0.707,1997,UZAK,False,False
+KSTUR,ANA,-,Turizm,GEÇMEDİ,inf,geri ödeme,2026'da zararlı çeyrek,2018-08-13,5.995,-0.949,2014,UZAK,False,False
+AYES,ANA,-,İmalat,GEÇMEDİ,27.946,geri ödeme,Para nerede? (FNA/kâr düşük); Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,2020-04-16,6.391,-0.798,2013,UZAK,False,False
+LOGO,ANA,-,Bilişim ve Yazılım,SINIRDA (10-15 yıl),10.911,geri ödeme,Geri alınmış pay var (pay sayısını elle düzelt),2011-08-19,6.457,-0.825,2000,UZAK,False,True
+YAPRK,ANA,-,Tarım Hayvancılık Balıkçılık,GEÇMEDİ,inf,geri ödeme,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük),2018-08-13,6.49,-0.927,2011,UZAK,False,False
+MERIT,ANA,-,Turizm,GEÇTİ (≤10 yıl),6.744,geri ödeme,Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?),2018-08-13,7.05,-0.849,2012,UZAK,False,True
+BRYAT,ANA,-,Holding,GEÇTİ (≤10 yıl),3.411,geri ödeme,Para nerede? (FNA/kâr düşük); Geri alınmış pay var (pay sayısını elle düzelt); Konsolidasyon: elle incele; Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,1998-11-12,7.557,-0.901,1997,UZAK,False,True
+FROTO,ANA,-,Otomotiv,GEÇMEDİ,31.846,geri ödeme,Borç yükü yüksek,1998-11-12,8.231,-0.779,1997,UZAK,False,False
+EGPRO,ANA,-,Kimya ve Plastik,GEÇMEDİ,inf,geri ödeme,,1998-11-13,9.028,-0.663,1997,UZAK,False,False
+ISMEN,ANA,-,Aracı Kurum,GEÇTİ (≤10 yıl),4.775,geri ödeme,Diğer alacak > kâr (ilişkili taraf?); Konsolidasyon: elle incele; Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre,2009-03-06,12.311,-0.795,2007,UZAK,False,True
+CLEBI,ANA,-,Ulaştırma,GEÇTİ (≤10 yıl),8.714,geri ödeme,,1999-10-05,14.046,-0.801,1997,UZAK,False,True
+ASELS,ANA,-,Savunma,GEÇMEDİ,inf,geri ödeme,,2001-09-21,60.878,-0.169,1997,UZAK,False,False
+ALVES,İZLEME,HİÇ VERMEMİŞ,İmalat,ELENDİ (zarar),inf,DD/kâr,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek,2026-12-14,0.0,-0.982,2024,DİPTE,True,False
+DERHL,İZLEME,HİÇ VERMEMİŞ,Tekstil Giyim ve Deri,ELENDİ (zarar),inf,DD/kâr,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele,2026-12-14,0.004,-0.983,2019,DİPTE,False,False
+TNZTP,İZLEME,DÜZENSİZ,İlaç ve Sağlık,-,inf,geri ödeme,Para nerede? (FNA/kâr düşük); Geri alınmış pay var,2026-12-08,0.008,-0.776,2023,DİPTE,True,False
+BIGCH,İZLEME,YENİ DÜZENLİ,Gıda ve İçecek,ELENDİ (zarar),inf,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Dağıtım > kâr (tek seferlik olabilir),2026-12-11,0.015,-0.939,2023,DİPTE,True,False
+AKFGY,İZLEME,İLK TEMETTÜ,Gayrimenkul,-,inf,geri ödeme,Geri alınmış pay var,2026-12-09,0.029,-0.947,2011,DİPTE,False,False
+DURKN,İZLEME,YENİ BAŞLAYAN,Gıda ve İçecek,ELENDİ (zarar),inf,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek,2026-12-11,0.03,-0.883,2024,DİPTE,True,False
+OFSYM,İZLEME,YENİ BAŞLAYAN,Gıda ve İçecek,-,inf,geri ödeme,Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var,2026-11-02,0.035,-0.909,2023,DİPTE,True,False
+HTTBT,İZLEME,HİÇ VERMEMİŞ,Bilişim ve Yazılım,-,17.319,DD/kâr,,2026-12-09,0.038,-0.782,2022,DİPTE,True,False
+TUREX,İZLEME,HİÇ VERMEMİŞ,Servis Taşımacılığı ve Araç Kiralama,-,12.768,DD/kâr,Geri alınmış pay var,2026-12-08,0.042,-0.946,2021,DİPTE,True,False
+TTKOM,İZLEME,DÜZENSİZ,Haberleşme,-,inf,geri ödeme,Borç yükü yüksek; Geri alınmış pay var,2026-12-10,0.058,-0.903,2008,DİPTE,False,False
+GESAN,İZLEME,HİÇ VERMEMİŞ,Enerji Teknolojileri,-,26.787,DD/kâr,Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Konsolidasyon: elle incele,2021-12-20,0.062,-0.937,2021,DİPTE,True,False
+MRGYO,İZLEME,HİÇ VERMEMİŞ,Gayrimenkul,TAKİP (DD/kâr ≤10),1.384,DD/kâr,Para nerede? (FNA/kâr düşük); Geri alınmış pay var,2026-12-11,0.063,-0.958,2010,DİPTE,False,True
+MOPAS,İZLEME,İLK TEMETTÜ,Gıda Perakendeciliği,-,inf,geri ödeme,Finansal yatırımlar büyük (düşülmedi),2026-11-02,0.067,-0.831,2025,DİPTE,True,False
+VKGYO,İZLEME,İLK TEMETTÜ,Gayrimenkul,-,inf,geri ödeme,,2026-11-02,0.069,-0.981,1997,DİPTE,False,False
+YYAPI,İZLEME,HİÇ VERMEMİŞ,İnşaat,ELENDİ (zarar),inf,DD/kâr,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var,2026-12-09,0.071,-1.0,1997,DİPTE,False,False
+SDTTR,İZLEME,YENİ DÜZENLİ,Savunma,ELENDİ (zarar),inf,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek,2026-12-10,0.072,-0.939,2023,DİPTE,True,False
+TLMAN,İZLEME,DÜZENSİZ,Ulaştırma,ELENDİ (zarar),inf,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi),2026-12-09,0.076,-0.923,2018,DİPTE,False,False
+TEZOL,İZLEME,YENİ DÜZENLİ,Kağıt ve Kağıt Ürünleri,ELENDİ (zarar),5.554,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var,2026-11-02,0.079,-0.922,2021,DİPTE,True,False
+YYLGD,İZLEME,DÜZENSİZ,Gıda ve İçecek,-,inf,geri ödeme,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var,2026-11-02,0.088,-0.949,2022,DİPTE,True,False
+EUREN,İZLEME,HİÇ VERMEMİŞ,Enerji,ELENDİ (zarar),inf,DD/kâr,TTM zarar; Borç yükü yüksek,2026-10-23,0.103,-0.946,2022,DİPTE,True,False
+OYYAT,İZLEME,DÜZENSİZ,Aracı Kurum,-,inf,geri ödeme,2026'da zararlı çeyrek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi),2026-11-02,0.104,-0.914,2021,DİPTE,True,False
+YIGIT,İZLEME,İLK TEMETTÜ,Otomotiv Yan Sanayi,-,inf,geri ödeme,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Finansal yatırımlar büyük (düşülmedi),2026-11-02,0.104,-0.915,2024,DİPTE,True,False
+ZEDUR,İZLEME,HİÇ VERMEMİŞ,Enerji,ELENDİ (zarar),inf,DD/kâr,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek,2026-11-02,0.104,-0.96,2011,DİPTE,False,False
+MAKIM,İZLEME,DÜZENSİZ,Metal Eşya ve Makine,-,inf,geri ödeme,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek,2026-12-11,0.109,-0.903,2022,DİPTE,True,False
+A1YEN,İZLEME,HİÇ VERMEMİŞ,Enerji,TAKİP (DD/kâr ≤10),9.063,DD/kâr,Para nerede? (FNA/kâr düşük); Finansal yatırımlar büyük (düşülmedi),2026-11-02,0.11,-0.949,2021,DİPTE,True,True
+CONSE,İZLEME,HİÇ VERMEMİŞ,Enerji,-,105.421,DD/kâr,2026'da zararlı çeyrek; Borç yükü yüksek; Konsolidasyon: elle incele,2026-11-02,0.11,-0.975,2022,DİPTE,True,False
+ADESE,İZLEME,HİÇ VERMEMİŞ,Gayrimenkul,ELENDİ (zarar),inf,DD/kâr,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Konsolidasyon: elle incele,2026-10-28,0.114,-0.994,2011,DİPTE,False,False
+PLTUR,İZLEME,YENİ DÜZENLİ,Servis Taşımacılığı ve Araç Kiralama,SINIRDA (10-15 yıl),12.547,geri ödeme,Borç yükü yüksek,2026-11-02,0.116,-0.878,2022,DİPTE,True,True
+LMKDC,İZLEME,YENİ BAŞLAYAN,Taş Toprak Çimento,SINIRDA (10-15 yıl),13.278,geri ödeme,Geri alınmış pay var,2026-11-02,0.126,-0.816,2024,DİPTE,True,True
+ALTNY,İZLEME,HİÇ VERMEMİŞ,Savunma,-,64.291,DD/kâr,2026'da zararlı çeyrek; Borç yükü yüksek,2026-11-02,0.131,-0.854,2024,DİPTE,True,False
+GWIND,İZLEME,DÜZENSİZ,Enerji,-,inf,geri ödeme,Para nerede? (FNA/kâr düşük); Geri alınmış pay var,2026-10-23,0.134,-0.887,2021,DİPTE,True,False
+OSTIM,İZLEME,HİÇ VERMEMİŞ,Holding,ELENDİ (zarar),inf,DD/kâr,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Konsolidasyon: elle incele,2026-12-08,0.138,-0.997,2012,DİPTE,False,False
+ARMGD,İZLEME,HİÇ VERMEMİŞ,Gıda ve İçecek,-,14.102,DD/kâr,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var,2025-10-17,0.156,-0.794,2025,YAKIN,True,False
+SUWEN,İZLEME,YENİ DÜZENLİ,Tekstil Giyim ve Deri,ELENDİ (zarar),23.087,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var,2026-10-22,0.157,-0.893,2022,YAKIN,True,False
+GLRYH,İZLEME,HİÇ VERMEMİŞ,Holding,ELENDİ (zarar),inf,DD/kâr,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi),2026-12-08,0.165,-0.961,2006,YAKIN,False,False
+GLRMK,İZLEME,HİÇ VERMEMİŞ,İnşaat,-,18.383,DD/kâr,Para nerede? (FNA/kâr düşük),2026-11-02,0.17,-0.622,2025,YAKIN,True,False
+EUPWR,İZLEME,HİÇ VERMEMİŞ,Enerji Teknolojileri,-,31.801,DD/kâr,Borç yükü yüksek,2026-03-02,0.171,-0.902,2023,YAKIN,True,False
+VBTYZ,İZLEME,DÜZENSİZ,Bilişim ve Yazılım,-,inf,geri ödeme,2026'da zararlı çeyrek,2026-01-29,0.177,-0.889,2021,YAKIN,True,False
+LILAK,İZLEME,YENİ DÜZENLİ,Kağıt ve Kağıt Ürünleri,TAKİP (≤10 yıl),5.531,geri ödeme,2026'da zararlı çeyrek,2026-11-02,0.178,-0.809,2024,YAKIN,True,True
+BLCYT,İZLEME,DÜZENSİZ,Holding,-,inf,geri ödeme,2026'da zararlı çeyrek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi),2018-08-13,0.183,-0.937,2011,YAKIN,False,False
+BNTAS,İZLEME,HİÇ VERMEMİŞ,Ambalaj,TAKİP (DD/kâr ≤10),3.353,DD/kâr,2026'da zararlı çeyrek,2026-10-23,0.186,-0.929,2015,YAKIN,False,True
+TUKAS,İZLEME,HİÇ VERMEMİŞ,Gıda ve İçecek,ELENDİ (zarar),inf,DD/kâr,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var,2026-09-21,0.187,-0.982,1997,YAKIN,False,False
+TURGG,İZLEME,HİÇ VERMEMİŞ,İnşaat,-,16.763,DD/kâr,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük),2026-12-08,0.188,-0.867,2013,YAKIN,False,False
+MARBL,İZLEME,DÜZENSİZ,Taş Toprak Çimento,-,inf,geri ödeme,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek,2026-11-02,0.191,-0.914,2023,YAKIN,True,False
+ARTMS,İZLEME,HİÇ VERMEMİŞ,Tekstil Giyim ve Deri,-,25.219,DD/kâr,2026'da zararlı çeyrek; Borç yükü yüksek,2026-11-23,0.192,-0.856,2024,YAKIN,True,False
+ULAS,İZLEME,HİÇ VERMEMİŞ,Turizm,ELENDİ (zarar),inf,DD/kâr,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi),2020-03-23,0.197,-0.91,2012,YAKIN,False,False
+KCAER,İZLEME,YENİ DÜZENLİ,Ana Metal,-,inf,geri ödeme,,2026-11-02,0.217,-0.861,2022,YAKIN,True,False
+SNGYO,İZLEME,HİÇ VERMEMİŞ,Gayrimenkul,-,34.338,DD/kâr,2026'da zararlı çeyrek; Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele,2018-12-04,0.224,-0.964,2007,YAKIN,False,False
+GRTHO,İZLEME,DÜZENSİZ,Gıda ve İçecek,-,inf,geri ödeme,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Geri alınmış pay var,2026-10-21,0.227,-0.917,2023,YAKIN,True,False
+KLRHO,İZLEME,HİÇ VERMEMİŞ,Holding,-,43.313,DD/kâr,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi),2026-11-02,0.228,-0.971,2022,YAKIN,True,False
+MACKO,İZLEME,YENİ DÜZENLİ,Destek ve Hizmet,TAKİP (≤10 yıl),3.769,geri ödeme,Diğer alacak > kâr (ilişkili taraf?); Geri alınmış pay var,2026-01-29,0.233,-0.747,2023,YAKIN,True,True
+MEGMT,İZLEME,HİÇ VERMEMİŞ,Ana Metal,-,15.142,DD/kâr,Borç yükü yüksek; Geri alınmış pay var,2026-10-23,0.235,-0.855,2023,YAKIN,True,False
+PSDTC,İZLEME,DÜZENSİZ,Toptan ve Perakende Ticaret,-,19.531,geri ödeme,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?),2026-11-02,0.242,-0.866,2014,YAKIN,False,False
+BVSAN,İZLEME,YENİ DÜZENLİ,İmalat,-,inf,geri ödeme,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek,2026-11-02,0.265,-0.881,2023,YAKIN,True,False
+KBORU,İZLEME,YENİ DÜZENLİ,Ana Metal,-,inf,geri ödeme,Para nerede? (FNA/kâr düşük); Borç yükü yüksek,2026-10-23,0.266,-0.896,2023,YAKIN,True,False
+PSGYO,İZLEME,YENİ DÜZENLİ,Gayrimenkul,-,inf,geri ödeme,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var,2026-11-02,0.293,-0.9,2021,YAKIN,True,False
+DAPGM,İZLEME,HİÇ VERMEMİŞ,Gayrimenkul,-,92.968,DD/kâr,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var,2026-11-03,0.324,-0.946,2022,YAKIN,True,False
+PASEU,İZLEME,HİÇ VERMEMİŞ,Ulaştırma,-,14.592,DD/kâr,Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?),2026-11-03,0.324,-0.884,2023,YAKIN,True,False
+AVPGY,İZLEME,YENİ DÜZENLİ,Gayrimenkul,TAKİP (≤10 yıl),6.14,geri ödeme,Geri alınmış pay var,2026-03-02,0.348,-0.658,2023,YAKIN,True,True
+CWENE,İZLEME,DÜZENSİZ,Enerji Teknolojileri,-,inf,geri ödeme,Para nerede? (FNA/kâr düşük); Borç yükü yüksek,2026-11-02,0.364,-0.906,2023,YAKIN,True,False
+EBEBK,İZLEME,YENİ DÜZENLİ,Toptan ve Perakende Ticaret,-,22.484,geri ödeme,Dağıtım > kâr (tek seferlik olabilir),2026-01-29,0.382,-0.776,2023,YAKIN,True,False
+GIPTA,İZLEME,YENİ DÜZENLİ,İmalat,ELENDİ (zarar),5.54,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var,2026-11-02,0.39,-0.885,2023,YAKIN,True,False
+NTHOL,İZLEME,İLK TEMETTÜ,Holding,ELENDİ (zarar),inf,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele,2020-03-19,0.39,-0.986,1997,YAKIN,False,False
+CGCAM,İZLEME,HİÇ VERMEMİŞ,Cam Seramik Porselen,-,64.087,DD/kâr,2026'da zararlı çeyrek,2026-11-02,0.403,-0.755,2024,YAKIN,True,False
+YATAS,İZLEME,DÜZENSİZ,Mobilya ve Dekorasyon,-,inf,geri ödeme,2026'da zararlı çeyrek; Borç yükü yüksek; Geri alınmış pay var,2014-03-14,0.404,-0.973,1997,YAKIN,False,False
+SEGMN,İZLEME,DÜZENSİZ,Gıda ve İçecek,-,inf,geri ödeme,2026'da zararlı çeyrek; Geri alınmış pay var,2026-11-03,0.444,-0.8,2024,YAKIN,True,False
+DUNYH,İZLEME,DÜZENSİZ,Gıda ve İçecek,ELENDİ (zarar),inf,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi),2026-11-03,0.499,-0.998,1998,YAKIN,False,False
+ODINE,İZLEME,HİÇ VERMEMİŞ,Bilişim ve Yazılım,ELENDİ (zarar),inf,DD/kâr,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek,2026-11-03,0.501,-0.977,2024,UZAK,True,False
+MHRGY,İZLEME,YENİ BAŞLAYAN,Gayrimenkul,-,inf,geri ödeme,2026'da zararlı çeyrek; Geri alınmış pay var,2026-11-02,0.507,-0.825,2023,UZAK,True,False
+CMENT,İZLEME,DÜZENSİZ,Taş Toprak Çimento,-,inf,geri ödeme,2026'da zararlı çeyrek,2022-06-20,0.555,-0.901,1997,UZAK,False,False
+MOBTL,İZLEME,HİÇ VERMEMİŞ,Teknolojik Ürün Ticareti,-,13.944,DD/kâr,Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?),2025-03-21,0.603,-0.68,2021,UZAK,True,False
+ISDMR,İZLEME,YENİ DÜZENLİ,Ana Metal,TAKİP (≤10 yıl),7.829,geri ödeme,Dağıtım > kâr (tek seferlik olabilir),2026-01-29,0.667,-0.809,2016,UZAK,False,True
+KRGYO,İZLEME,İLK TEMETTÜ,Gayrimenkul,ELENDİ (zarar),inf,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi),2020-03-18,0.73,-0.799,2014,UZAK,False,False
+TAVHL,İZLEME,İLK TEMETTÜ,Ulaştırma,-,inf,geri ödeme,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek,2020-10-30,0.794,-0.806,2007,UZAK,False,False
+MGROS,İZLEME,YENİ DÜZENLİ,Gıda Perakendeciliği,-,inf,geri ödeme,2026'da zararlı çeyrek; Geri alınmış pay var,2022-02-24,0.85,-0.916,1997,UZAK,False,False
+LINK,İZLEME,DÜZENSİZ,Bilişim ve Yazılım,-,inf,geri ödeme,2026'da zararlı çeyrek,2008-11-20,0.994,-0.966,2000,UZAK,False,False
+SRVGY,İZLEME,İLK TEMETTÜ,Gayrimenkul,-,inf,geri ödeme,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Konsolidasyon: elle incele,2018-08-13,1.05,-0.95,2013,UZAK,False,False
+CVKMD,İZLEME,HİÇ VERMEMİŞ,Madencilik,-,32.068,DD/kâr,,2025-03-24,1.099,-0.504,2023,UZAK,True,False
+SAFKR,İZLEME,HİÇ VERMEMİŞ,Metal Eşya ve Makine,-,15.244,DD/kâr,2026'da zararlı çeyrek,2019-08-28,1.141,-0.746,2018,UZAK,False,False
+FMIZP,İZLEME,DÜZENSİZ,Otomotiv Yan Sanayi,-,inf,geri ödeme,,2001-02-22,1.246,-0.933,1997,UZAK,False,False
+ASTOR,İZLEME,YENİ DÜZENLİ,Enerji Teknolojileri,-,inf,geri ödeme,2026'da zararlı çeyrek,2023-01-18,1.33,-0.699,2023,UZAK,True,False
+FONET,İZLEME,HİÇ VERMEMİŞ,Bilişim ve Yazılım,-,10.048,DD/kâr,,2019-01-03,1.346,-0.852,2017,UZAK,False,False
+PKENT,İZLEME,HİÇ VERMEMİŞ,Turizm,TAKİP (DD/kâr ≤10),8.639,DD/kâr,2026'da zararlı çeyrek,2018-08-13,1.401,-0.983,1997,UZAK,False,True
+AKSGY,İZLEME,YENİ DÜZENLİ,Gayrimenkul,TAKİP (≤10 yıl),9.894,geri ödeme,Geri alınmış pay var,2021-12-20,1.519,-0.676,2013,UZAK,False,True
+AHGAZ,İZLEME,DÜZENSİZ,Enerji,-,inf,geri ödeme,Geri alınmış pay var,2026-03-17,1.56,-0.146,2022,UZAK,True,False
+TCKRC,İZLEME,HİÇ VERMEMİŞ,İmalat,TAKİP (DD/kâr ≤10),7.492,DD/kâr,Para nerede? (FNA/kâr düşük); Geri alınmış pay var,2025-10-17,1.562,-0.325,2024,UZAK,True,True
+MPARK,İZLEME,HİÇ VERMEMİŞ,İlaç ve Sağlık,-,15.408,DD/kâr,Geri alınmış pay var,2020-08-07,1.602,-0.516,2018,UZAK,False,False
+AKSEN,İZLEME,DÜZENSİZ,Enerji,-,inf,geri ödeme,Borç yükü yüksek; Geri alınmış pay var,2019-10-14,1.703,-0.791,2010,UZAK,False,False
+INDES,İZLEME,DÜZENSİZ,Teknolojik Ürün Ticareti,-,inf,geri ödeme,Geri alınmış pay var,2009-02-24,1.715,-0.774,2004,UZAK,False,False
+EFOR,İZLEME,DÜZENSİZ,Gıda ve İçecek,-,inf,geri ödeme,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek,2026-04-13,1.753,-0.647,2024,UZAK,True,False
+RALYH,İZLEME,HİÇ VERMEMİŞ,Holding,TAKİP (DD/kâr ≤10),2.605,DD/kâr,2026'da zararlı çeyrek; Geri alınmış pay var; Konsolidasyon: elle incele,2016-12-05,1.787,-0.994,1997,UZAK,False,True
+DESA,İZLEME,YENİ BAŞLAYAN,Tekstil Giyim ve Deri,-,inf,geri ödeme,Finansal yatırımlar büyük (düşülmedi),2018-08-13,2.004,-0.872,2004,UZAK,False,False
+YEOTK,İZLEME,DÜZENSİZ,Enerji Teknolojileri,-,inf,geri ödeme,,2021-09-03,2.012,-0.809,2021,UZAK,True,False
+PETUN,İZLEME,DÜZENSİZ,Gıda ve İçecek,-,inf,geri ödeme,Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi),2003-01-07,2.083,-0.854,2000,UZAK,False,False
+ENERY,İZLEME,YENİ DÜZENLİ,Enerji,-,inf,geri ödeme,Geri alınmış pay var,2023-12-27,2.164,0.0,2023,UZAK,True,False
+DZGYO,İZLEME,HİÇ VERMEMİŞ,Gayrimenkul,TAKİP (DD/kâr ≤10),9.96,DD/kâr,2026'da zararlı çeyrek,2002-12-27,2.185,-0.951,1997,UZAK,False,True
+TBORG,İZLEME,YENİ DÜZENLİ,Gıda ve İçecek,TAKİP (≤10 yıl),7.491,geri ödeme,2026'da zararlı çeyrek,2009-02-18,2.401,-0.842,1997,UZAK,False,True
+TRGYO,İZLEME,YENİ DÜZENLİ,Gayrimenkul,TAKİP (≤10 yıl),8.034,geri ödeme,Geri alınmış pay var,2021-12-20,2.954,-0.338,2010,UZAK,False,True
+ORGE,İZLEME,HİÇ VERMEMİŞ,Enerji Teknolojileri,TAKİP (DD/kâr ≤10),6.756,DD/kâr,Geri alınmış pay var,2015-06-08,3.338,-0.678,2012,UZAK,False,True
+TEHOL,İZLEME,HİÇ VERMEMİŞ,Holding,TAKİP (DD/kâr ≤10),1.875,DD/kâr,Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi),2022-03-08,3.603,-0.951,2007,UZAK,False,True
+TTRAK,İZLEME,DÜZENSİZ,Otomotiv,ELENDİ (zarar),12.712,geri ödeme,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek,2009-03-06,3.622,-0.905,2004,UZAK,False,False
+EREGL,İZLEME,YENİ DÜZENLİ,Ana Metal,-,inf,geri ödeme,Borç yükü yüksek; Geri alınmış pay var; Dağıtım > kâr (tek seferlik olabilir),1999-01-21,3.786,-0.784,1997,UZAK,False,False
+BOSSA,İZLEME,HİÇ VERMEMİŞ,Tekstil Giyim ve Deri,ELENDİ (zarar),inf,DD/kâr,2026'da zararlı çeyrek; TTM zarar; Borç yükü yüksek; Geri alınmış pay var,2001-02-22,3.862,-0.819,1997,UZAK,False,False
+INFO,İZLEME,DÜZENSİZ,Aracı Kurum,TAKİP (≤10 yıl),7.406,geri ödeme,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi),2018-08-13,3.935,-0.884,2011,UZAK,False,True
+AKFIS,İZLEME,HİÇ VERMEMİŞ,İnşaat,-,42.992,DD/kâr,2026'da zararlı çeyrek; Borç yükü yüksek; Geri alınmış pay var,2026-01-29,3.995,-0.161,2025,UZAK,True,False
+THYAO,İZLEME,DÜZENSİZ,Ulaştırma,-,inf,geri ödeme,Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var; Finansal yatırımlar büyük (düşülmedi),2008-10-24,4.038,-0.885,1997,UZAK,False,False
+SANFM,İZLEME,DÜZENSİZ,Kimya ve Plastik,-,inf,geri ödeme,2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var,2018-08-13,4.755,-0.879,2012,UZAK,False,False
+OYAKC,İZLEME,YENİ BAŞLAYAN,Taş Toprak Çimento,-,inf,geri ödeme,Geri alınmış pay var,1998-02-10,4.813,-0.804,1997,UZAK,False,False
+SAYAS,İZLEME,HİÇ VERMEMİŞ,Enerji Teknolojileri,-,12.176,DD/kâr,Geri alınmış pay var,2019-07-02,5.433,-0.926,2013,UZAK,False,False
+TUPRS,İZLEME,YENİ DÜZENLİ,Kimya ve Plastik,-,inf,geri ödeme,,2002-06-26,6.79,-0.317,1997,UZAK,False,False
+RYGYO,İZLEME,HİÇ VERMEMİŞ,Gayrimenkul,TAKİP (DD/kâr ≤10),4.088,DD/kâr,Para nerede? (FNA/kâr düşük); Geri alınmış pay var,2018-11-20,18.693,-0.188,2010,UZAK,False,True
+ISGSY,İZLEME,HİÇ VERMEMİŞ,Girişim Sermayesi,TAKİP (DD/kâr ≤10),2.592,DD/kâr,Finansal yatırımlar büyük (düşülmedi),,,,,VERİ YOK,False,True
+AVTUR,İZLEME,HİÇ VERMEMİŞ,Toptan ve Perakende Ticaret,-,24.45,DD/kâr,2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?),,,,,VERİ YOK,False,False
+GENTS,TOPARLANAN,DÜZENLİ (5/5),Mobilya ve Dekorasyon,SINIRDA (10-15 yıl),11.063,geri ödeme,1 zarar yılı (2022); 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Finansal yatırımlar büyük (düşülmedi),2026-12-14,0.02,-0.891,1997,DİPTE,False,True
+ULKER,TOPARLANAN,YENİ BAŞLAYAN,Gıda ve İçecek,-,inf,geri ödeme,1 zarar yılı (2021); 2026'da zararlı çeyrek; Borç yükü yüksek,2026-12-11,0.026,-0.96,2004,DİPTE,False,False
+BESLR,TOPARLANAN,HİÇ VERMEMİŞ,Gıda ve İçecek,-,13.539,DD/kâr,1 zarar yılı (2021); Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek,2026-12-09,0.044,-0.971,2007,DİPTE,False,False
+SAHOL,TOPARLANAN,DÜZENLİ (5/5),Holding,-,inf,geri ödeme,1 zarar yılı (2024); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi),2026-12-10,0.044,-0.96,1997,DİPTE,False,False
+FADE,TOPARLANAN,HİÇ VERMEMİŞ,Gıda ve İçecek,-,13.054,DD/kâr,1 zarar yılı (2024); 2026'da zararlı çeyrek; Geri alınmış pay var,2026-12-11,0.047,-0.968,2020,DİPTE,True,False
+GOKNR,TOPARLANAN,YENİ DÜZENLİ,Gıda ve İçecek,-,19.292,geri ödeme,1 zarar yılı (2022); Borç yükü yüksek; Geri alınmış pay var,2026-12-08,0.048,-0.915,2023,DİPTE,True,False
+BASGZ,TOPARLANAN,DÜZENLİ (5/5),Enerji Üretim ve Dağıtım,-,inf,geri ödeme,1 zarar yılı (2022); 2026'da zararlı çeyrek,2026-12-11,0.05,-0.896,2021,DİPTE,True,False
+ASGYO,TOPARLANAN,DÜZENSİZ,Gayrimenkul,-,inf,geri ödeme,"2 zarar yılı (2022, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var",2026-10-19,0.05,-0.919,2023,DİPTE,True,False
+MNDRS,TOPARLANAN,HİÇ VERMEMİŞ,"Tekstil, Giyim ve Deri",-,98.046,DD/kâr,"2 zarar yılı (2021, 2024); 2026'da zararlı çeyrek; Borç yükü yüksek",2026-10-23,0.051,-0.993,2000,DİPTE,False,False
+EUHOL,TOPARLANAN,HİÇ VERMEMİŞ,Holding,TAKİP (DD/kâr ≤10),0.516,DD/kâr,"2 zarar yılı (2022, 2024); Bedelli artırım (2022); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi)",2026-10-26,0.052,-0.985,2010,DİPTE,False,True
+TABGD,TOPARLANAN,YENİ DÜZENLİ,Gıda ve İçecek,-,17.41,geri ödeme,1 zarar yılı (2021); Geri alınmış pay var,2026-12-11,0.055,-0.74,2023,DİPTE,True,False
+TSGYO,TOPARLANAN,HİÇ VERMEMİŞ,Gayrimenkul,-,24.79,DD/kâr,1 zarar yılı (2024); 2026'da zararlı çeyrek,2026-11-02,0.066,-0.954,2010,DİPTE,False,False
+ATEKS,TOPARLANAN,HİÇ VERMEMİŞ,"Tekstil, Giyim ve Deri",SINIRDA (çok zarar yılı),1.017,DD/kâr,"3 zarar yılı (2022, 2023, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük)",2026-12-14,0.066,-0.983,1997,DİPTE,False,True
+DERIM,TOPARLANAN,HİÇ VERMEMİŞ,"Tekstil, Giyim ve Deri",TAKİP (DD/kâr ≤10),5.834,DD/kâr,1 zarar yılı (2022); Bedelli artırım (2022),2026-12-08,0.082,-0.981,1997,DİPTE,False,True
+GSRAY,TOPARLANAN,HİÇ VERMEMİŞ,Spor,-,24.067,DD/kâr,"3 zarar yılı (2021, 2022, 2024); Bedelli artırım (2023, 2024, 2025); Son bilanço eski (2026/3); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek",2026-10-23,0.084,-0.995,2002,DİPTE,False,False
+BASCM,TOPARLANAN,İLK TEMETTÜ,"Taş, Toprak, Çimento",-,16.394,geri ödeme,"3 zarar yılı (2021, 2022, 2024); Bedelli artırım (2022); Son bilanço eski (2026/6); 2026'da zararlı çeyrek; Dağıtım > kâr (tek seferlik olabilir)",2026-11-02,0.085,-0.908,2012,DİPTE,False,False
+KFEIN,TOPARLANAN,DÜZENLİ (5/5),Bilişim ve Yazılım,-,inf,geri ödeme,1 zarar yılı (2022); 2026'da zararlı çeyrek; Geri alınmış pay var,2026-12-10,0.087,-0.925,2018,DİPTE,False,False
+KRSTL,TOPARLANAN,HİÇ VERMEMİŞ,Gıda ve İçecek,TAKİP (DD/kâr ≤10),4.493,DD/kâr,"2 zarar yılı (2022, 2023); Geri alınmış pay var",2026-12-10,0.09,-0.999,1997,DİPTE,False,True
+KZBGY,TOPARLANAN,HİÇ VERMEMİŞ,Gayrimenkul,TAKİP (DD/kâr ≤10),6.87,DD/kâr,1 zarar yılı (2023); 2026'da zararlı çeyrek; Borç yükü yüksek,2026-11-02,0.093,-0.976,2021,DİPTE,True,True
+KARSN,TOPARLANAN,HİÇ VERMEMİŞ,Otomotiv,-,33.703,DD/kâr,1 zarar yılı (2022); 2026'da zararlı çeyrek; Borç yükü yüksek,2026-11-02,0.096,-0.998,2000,DİPTE,False,False
+SAMAT,TOPARLANAN,HİÇ VERMEMİŞ,Kağıt ve Kağıt Ürünleri,TAKİP (DD/kâr ≤10),1.669,DD/kâr,1 zarar yılı (2021),2026-11-03,0.1,-0.972,2011,DİPTE,False,True
+DOHOL,TOPARLANAN,DÜZENSİZ,Holding,-,inf,geri ödeme,1 zarar yılı (2023); Geri alınmış pay var; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi),2026-12-10,0.101,-0.989,1997,DİPTE,False,False
+BRKSN,TOPARLANAN,DÜZENSİZ,İnşaat,-,inf,geri ödeme,"2 zarar yılı (2022, 2024); 2026'da zararlı çeyrek",2026-11-02,0.101,-0.966,2011,DİPTE,False,False
+GEDZA,TOPARLANAN,HİÇ VERMEMİŞ,Ambalaj,-,36.494,DD/kâr,1 zarar yılı (2022); Para nerede? (FNA/kâr düşük); Geri alınmış pay var,2026-12-08,0.106,-0.897,2014,DİPTE,False,False
+AKMGY,TOPARLANAN,DÜZENLİ (5/5),Gayrimenkul,TAKİP (≤10 yıl),6.765,geri ödeme,1 zarar yılı (2022),2026-03-02,0.126,-0.848,2005,DİPTE,False,True
+ELITE,TOPARLANAN,DÜZENLİ (5/5),Gıda ve İçecek,-,inf,geri ödeme,1 zarar yılı (2022); Diğer alacak > kâr (ilişkili taraf?),2026-11-02,0.151,-0.932,2021,YAKIN,True,False
+AKFYE,TOPARLANAN,HİÇ VERMEMİŞ,Enerji Üretim ve Dağıtım,-,11.905,DD/kâr,1 zarar yılı (2022); Borç yükü yüksek; Geri alınmış pay var,2026-03-02,0.159,-0.868,2023,YAKIN,True,False
+A1CAP,TOPARLANAN,HİÇ VERMEMİŞ,Aracı Kurum,TAKİP (DD/kâr ≤10),5.814,DD/kâr,1 zarar yılı (2023); 2026'da zararlı çeyrek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi),2026-11-02,0.161,-0.928,2023,YAKIN,True,True
+MERCN,TOPARLANAN,DÜZENLİ (5/5),Kimya ve Plastik,-,inf,geri ödeme,1 zarar yılı (2024); Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var,2026-11-02,0.171,-0.9,2021,YAKIN,True,False
+GSDDE,TOPARLANAN,HİÇ VERMEMİŞ,Ulaştırma,TAKİP (DD/kâr ≤10),3.855,DD/kâr,"2 zarar yılı (2023, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var; Finansal yatırımlar büyük (düşülmedi)",2026-03-02,0.181,-0.976,1997,YAKIN,False,True
+PENTA,TOPARLANAN,HİÇ VERMEMİŞ,Teknolojik Ürün Ticareti,-,31.879,DD/kâr,1 zarar yılı (2021); Borç yükü yüksek,2026-11-02,0.184,-0.984,2021,YAKIN,True,False
+GSDHO,TOPARLANAN,DÜZENSİZ,Ulaştırma,-,inf,geri ödeme,"2 zarar yılı (2022, 2023); 2026'da zararlı çeyrek; Geri alınmış pay var; Finansal yatırımlar büyük (düşülmedi)",2026-10-23,0.191,-0.994,1999,YAKIN,False,False
+PINSU,TOPARLANAN,HİÇ VERMEMİŞ,Gıda ve İçecek,-,17.542,DD/kâr,1 zarar yılı (2021); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek,2019-08-27,0.204,-0.952,1997,YAKIN,False,False
+OZGYO,TOPARLANAN,İLK TEMETTÜ,Gayrimenkul,-,inf,geri ödeme,"2 zarar yılı (2023, 2024); 2026'da zararlı çeyrek; Geri alınmış pay var",2026-11-02,0.205,-0.986,1997,YAKIN,False,False
+GOLTS,TOPARLANAN,DÜZENLİ (5/5),"Taş, Toprak, Çimento",-,inf,geri ödeme,1 zarar yılı (2021); Borç yükü yüksek,2020-03-23,0.225,-0.961,1997,YAKIN,False,False
+IHGZT,TOPARLANAN,HİÇ VERMEMİŞ,Kağıt ve Kağıt Ürünleri,TAKİP (DD/kâr ≤10),3.055,DD/kâr,"2 zarar yılı (2022, 2023); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?)",2026-11-02,0.227,-0.994,2010,YAKIN,False,True
+KATMR,TOPARLANAN,HİÇ VERMEMİŞ,Metal Eşya ve Makine,-,14.639,DD/kâr,"3 zarar yılı (2021, 2022, 2023); Bedelli artırım (2023, 2025); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek",2026-11-02,0.243,-0.976,2010,YAKIN,False,False
+DGATE,TOPARLANAN,HİÇ VERMEMİŞ,Teknolojik Ürün Ticareti,SINIRDA (çok zarar yılı),7.694,DD/kâr,"3 zarar yılı (2022, 2023, 2024); Para nerede? (FNA/kâr düşük); Geri alınmış pay var",2009-02-20,0.249,-0.949,2006,YAKIN,False,True
+DNISI,TOPARLANAN,HİÇ VERMEMİŞ,Kimya ve Plastik,-,19.612,DD/kâr,1 zarar yılı (2024); 2026'da zararlı çeyrek,2020-09-03,0.252,-0.817,2020,YAKIN,True,False
+RGYAS,TOPARLANAN,YENİ BAŞLAYAN,Gayrimenkul,-,inf,geri ödeme,1 zarar yılı (2021); Para nerede? (FNA/kâr düşük),2026-03-09,0.262,-0.567,2024,YAKIN,True,False
+CATES,TOPARLANAN,HİÇ VERMEMİŞ,Enerji Üretim ve Dağıtım,TAKİP (DD/kâr ≤10),2.413,DD/kâr,"2 zarar yılı (2021, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var",2026-11-02,0.277,-0.921,2023,YAKIN,True,True
+MEPET,TOPARLANAN,HİÇ VERMEMİŞ,Kimya ve Plastik,TAKİP (DD/kâr ≤10),5.35,DD/kâr,1 zarar yılı (2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var,2025-06-02,0.279,-0.982,2011,YAKIN,False,True
+SANEL,TOPARLANAN,HİÇ VERMEMİŞ,İnşaat,SINIRDA (çok zarar yılı),4.538,DD/kâr,"3 zarar yılı (2021, 2022, 2023); 2026'da zararlı çeyrek; Finansal yatırımlar büyük (düşülmedi)",2018-08-13,0.292,-0.891,2013,YAKIN,False,True
+ISKPL,TOPARLANAN,DÜZENSİZ,Kimya ve Plastik,-,inf,geri ödeme,1 zarar yılı (2022); Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var,2026-11-06,0.295,-0.885,2021,YAKIN,True,False
+KIMMR,TOPARLANAN,İLK TEMETTÜ,Gıda Perakendeciliği,-,inf,geri ödeme,1 zarar yılı (2022); Geri alınmış pay var,2026-10-27,0.299,-0.874,2021,YAKIN,True,False
+TATGD,TOPARLANAN,DÜZENSİZ,Gıda ve İçecek,-,inf,geri ödeme,"3 zarar yılı (2022, 2023, 2024); Bedelli artırım (2024); Borç yükü yüksek",2026-01-29,0.366,-0.987,1997,YAKIN,False,False
+ONCSM,TOPARLANAN,DÜZENSİZ,İlaç ve Sağlık,-,inf,geri ödeme,"3 zarar yılı (2022, 2023, 2024)",2026-09-30,0.387,-0.906,2023,YAKIN,True,False
+BRKO,TOPARLANAN,HİÇ VERMEMİŞ,"Tekstil, Giyim ve Deri",-,11.035,DD/kâr,"2 zarar yılı (2022, 2023); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Konsolidasyon: elle incele",2020-04-15,0.408,-0.974,2009,YAKIN,False,False
+FORTE,TOPARLANAN,DÜZENSİZ,Bilişim ve Yazılım,-,inf,geri ödeme,1 zarar yılı (2024),2023-06-14,0.451,-0.832,2023,YAKIN,True,False
+PEKGY,TOPARLANAN,HİÇ VERMEMİŞ,Gayrimenkul,-,12.887,DD/kâr,1 zarar yılı (2022); Bedelli artırım (2025); Son bilanço eski (2026/6); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi),2026-11-03,0.475,-0.961,2018,YAKIN,False,False
+TRCAS,TOPARLANAN,YENİ DÜZENLİ,Kimya ve Plastik,TAKİP (≤10 yıl),8.178,geri ödeme,1 zarar yılı (2021); Para nerede? (FNA/kâr düşük); Geri alınmış pay var,2021-12-20,0.498,-0.974,1999,YAKIN,False,True
+EDIP,TOPARLANAN,HİÇ VERMEMİŞ,Gayrimenkul,TAKİP (DD/kâr ≤10),5.282,DD/kâr,1 zarar yılı (2021),2019-05-23,0.549,-0.976,1997,UZAK,False,True
+AHSGY,TOPARLANAN,İLK TEMETTÜ,Gayrimenkul,-,inf,geri ödeme,1 zarar yılı (2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük),2026-11-02,0.617,-0.705,2024,UZAK,True,False
+ENJSA,TOPARLANAN,DÜZENLİ (5/5),Enerji Üretim ve Dağıtım,-,inf,geri ödeme,1 zarar yılı (2024); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var; Dağıtım > kâr (tek seferlik olabilir),2021-12-20,0.628,-0.435,2018,UZAK,False,False
+PKART,TOPARLANAN,DÜZENSİZ,Bilişim ve Yazılım,-,inf,geri ödeme,"2 zarar yılı (2022, 2023); 2026'da zararlı çeyrek",2018-08-13,0.634,-0.952,2004,UZAK,False,False
+IHLGM,TOPARLANAN,HİÇ VERMEMİŞ,Gayrimenkul,SINIRDA (çok zarar yılı),1.273,DD/kâr,"3 zarar yılı (2022, 2023, 2024); Para nerede? (FNA/kâr düşük)",2026-11-02,0.668,-0.999,1997,UZAK,False,True
+EGEGY,TOPARLANAN,İLK TEMETTÜ,Gayrimenkul,-,inf,geri ödeme,"2 zarar yılı (2023, 2024); Para nerede? (FNA/kâr düşük); Geri alınmış pay var",2026-09-22,0.68,-0.468,2025,UZAK,True,False
+LUKSK,TOPARLANAN,DÜZENSİZ,"Tekstil, Giyim ve Deri",-,inf,geri ödeme,1 zarar yılı (2024); 2026'da zararlı çeyrek,2001-02-22,0.726,-0.94,1997,UZAK,False,False
+HDFGS,TOPARLANAN,HİÇ VERMEMİŞ,Girişim Sermayesi Yat. Ort.,TAKİP (DD/kâr ≤10),6.3,DD/kâr,"2 zarar yılı (2023, 2024); Bedelli artırım (2025); 2026'da zararlı çeyrek; Finansal yatırımlar büyük (düşülmedi)",2026-09-30,0.879,-0.958,2015,UZAK,False,True
+BFREN,TOPARLANAN,DÜZENSİZ,Otomotiv Yan Sanayi,-,inf,geri ödeme,1 zarar yılı (2023); Bedelli artırım (2025),2001-02-22,0.913,-0.971,1997,UZAK,False,False
+OZSUB,TOPARLANAN,DÜZENSİZ,"Tarım, Hayvancılık, Balıkçılık",-,inf,geri ödeme,"2 zarar yılı (2023, 2024); Para nerede? (FNA/kâr düşük); Borç yükü yüksek",2026-03-03,0.955,-0.649,2022,UZAK,True,False
+TRALT,TOPARLANAN,DÜZENSİZ,Madencilik ve Taş Ocakçılığı,-,inf,geri ödeme,1 zarar yılı (2022); Geri alınmış pay var,2016-07-19,1.065,-0.802,2010,UZAK,False,False
+GEREL,TOPARLANAN,HİÇ VERMEMİŞ,Metal Eşya ve Makine,-,24.989,DD/kâr,"2 zarar yılı (2022, 2023); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var",2022-03-10,1.167,-0.943,2003,UZAK,False,False
+KONYA,TOPARLANAN,HİÇ VERMEMİŞ,"Taş, Toprak, Çimento",-,35.412,DD/kâr,1 zarar yılı (2024); 2026'da zararlı çeyrek,2001-02-22,1.174,-0.919,1997,UZAK,False,False
+TRENJ,TOPARLANAN,HİÇ VERMEMİŞ,Madencilik ve Taş Ocakçılığı,-,35.659,DD/kâr,"2 zarar yılı (2022, 2024); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi)",2016-07-21,1.472,-0.954,2000,UZAK,False,False
+HEDEF,TOPARLANAN,HİÇ VERMEMİŞ,Holding,-,99.787,DD/kâr,"2 zarar yılı (2023, 2024); 2026'da zararlı çeyrek; Borç yükü yüksek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi)",2021-10-22,1.608,-0.983,2021,UZAK,True,False
+VANGD,TOPARLANAN,HİÇ VERMEMİŞ,Gıda ve İçecek,TAKİP (DD/kâr ≤10),3.789,DD/kâr,"2 zarar yılı (2023, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük)",2020-03-19,1.647,-0.925,2011,UZAK,False,True
+ATATP,TOPARLANAN,DÜZENLİ (5/5),Bilişim ve Yazılım,-,inf,geri ödeme,1 zarar yılı (2022); Geri alınmış pay var; Finansal yatırımlar büyük (düşülmedi),2023-05-03,1.726,-0.639,2021,UZAK,True,False
+YGGYO,TOPARLANAN,DÜZENLİ (5/5),Gayrimenkul,TAKİP (≤10 yıl),9.405,geri ödeme,1 zarar yılı (2024); Geri alınmış pay var,2021-12-20,1.975,-0.332,2013,UZAK,False,True
+DMRGD,TOPARLANAN,HİÇ VERMEMİŞ,Gıda ve İçecek,-,57.956,DD/kâr,1 zarar yılı (2022); Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?),2025-03-21,2.173,-0.44,2023,UZAK,True,False
+GATEG,TOPARLANAN,HİÇ VERMEMİŞ,Destek ve Hizmet,-,42.258,DD/kâr,"2 zarar yılı (2023, 2024); 2026'da zararlı çeyrek",2020-03-23,2.361,-0.861,2015,UZAK,False,False
+ESCOM,TOPARLANAN,HİÇ VERMEMİŞ,Bilişim ve Yazılım,TAKİP (DD/kâr ≤10),1.1,DD/kâr,1 zarar yılı (2024); Para nerede? (FNA/kâr düşük); Finansal yatırımlar büyük (düşülmedi),2018-08-13,2.361,-0.981,2000,UZAK,False,True
+GLYHO,TOPARLANAN,YENİ DÜZENLİ,Holding,-,inf,geri ödeme,1 zarar yılı (2021); Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele,2021-12-20,2.431,-0.987,1997,UZAK,False,False
+KRONT,TOPARLANAN,HİÇ VERMEMİŞ,Haberleşme,-,18.177,DD/kâr,"2 zarar yılı (2022, 2024); Bedelli artırım (2023, 2025)",2013-08-28,2.46,-0.838,2011,UZAK,False,False
+TRMET,TOPARLANAN,HİÇ VERMEMİŞ,Madencilik ve Taş Ocakçılığı,-,59.363,DD/kâr,"2 zarar yılı (2022, 2024); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi)",2016-07-21,2.542,-0.868,2003,UZAK,False,False
+USHOL,TOPARLANAN,HİÇ VERMEMİŞ,Holding,-,57.681,DD/kâr,"2 zarar yılı (2021, 2023); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Konsolidasyon: elle incele",2019-05-24,3.485,-0.881,2005,UZAK,False,False
+UFUK,TOPARLANAN,HİÇ VERMEMİŞ,Holding,-,50.963,DD/kâr,"3 zarar yılı (2022, 2023, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var; Konsolidasyon: elle incele",2019-05-22,3.616,-0.958,2006,UZAK,False,False
+BRSAN,TOPARLANAN,HİÇ VERMEMİŞ,Ana Metal,-,29.447,DD/kâr,1 zarar yılı (2024),1998-09-17,13.617,-0.818,1997,UZAK,False,False
+GUBRF,TOPARLANAN,İLK TEMETTÜ,Kimya ve Plastik,-,inf,geri ödeme,"2 zarar yılı (2023, 2024); Geri alınmış pay var",2003-02-04,15.747,-0.864,1997,UZAK,False,False
+RYSAS,TOPARLANAN,HİÇ VERMEMİŞ,Ulaştırma,-,20.067,DD/kâr,1 zarar yılı (2021); Bedelli artırım (2023); Para nerede? (FNA/kâr düşük); Geri alınmış pay var,2019-05-23,21.274,-0.518,2006,UZAK,False,False
+ISYAT,TOPARLANAN,DÜZENSİZ,Menkul Kıymet Yat. Ort.,SINIRDA (10-15 yıl),13.168,geri ödeme,"3 zarar yılı (2022, 2023, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük)",,,,,VERİ YOK,False,True
+TERA,TOPARLANAN,HİÇ VERMEMİŞ,Aracı Kurum,TAKİP (DD/kâr ≤10),0.422,DD/kâr,1 zarar yılı (2022); Son bilanço eski (2026/6); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi),,,,,VERİ YOK,False,True
+TRHOL,TOPARLANAN,HİÇ VERMEMİŞ,Holding,TAKİP (DD/kâr ≤10),0.423,DD/kâr,"2 zarar yılı (2022, 2023); Son bilanço eski (2026/6); Para nerede? (FNA/kâr düşük); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi)",,,,,VERİ YOK,False,True
