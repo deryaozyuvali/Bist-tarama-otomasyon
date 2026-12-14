@@ -1,4 +1,5 @@
--- Buffett v3.2 — ATL katmanı ("Bay Piyasa" katmanı). Filtre değil, sıralama katmanı.
+-- YARDIMCI ÖLÇÜ (ana ölçü değil). ATL katmanının ana ölçüsü TÜM ZAMANLAR dibidir: buffett/atl_katmani.py.
+-- Bu sorgu yalnızca 5 yıllık pencere ve TÜFE-reel dip uzaklığını yan bilgi olarak üretir.
 -- F1–F9 + U1–U3'ten geçen / sınırda kalan kodlara uygulanır; elenmiş hisseyi geri almaz.
 --   A1: XAU 5 yıllık dibe uzaklık  = (hisse/GRAMALTIN)_son ÷ min_5y − 1   (kullanıcının ATL dosyasıyla uyumlu ölçü)
 --   A2: Reel 5 yıllık dibe uzaklık = (hisse/TUFE)_son ÷ min_5y − 1         (asıl engel TÜFE; son TÜFE ayına kadar)
