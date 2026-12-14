@@ -39,6 +39,43 @@ Dikkat edilecek iki bozulma kaynağı:
 - **Kısa geçmiş, Funnel ≥75:** HTTBT 3,8 (86), FRMPL 7,9 (77), OYYAT 10,4 (81, TIER 0,5), PLTUR 11,6 (79), LMKDC 12,6 (75), VBTYZ 17,7 (80).
 - Bunların bir kısmı v3'ün sektör dışlamasına (holding, finans, GYO) ve 7 yıllık veri şartına takılabilir. Sektörler EVO ile doğrulanmalı.
 
-## 5. Takip listesi (Listem)
-- ALFAS, GOKNR, BASGZ, ARASE ve FRMPL'nin hepsi son 10 gün içinde yeni dip yaptı ve dibe %8'den yakın duruyor. Düşüş henüz durmamış.
-- BNTAS (%18,6), RGYAS (%26) ve TATGD (%37) dipten biraz uzaklaşmış durumda.
+## 5. Buffett yöntemine ATL katmanı (v3.2)
+
+### Neden tüm zaman ATL değil, 5 yıllık pencere
+Altın bazında 5 yıllık dibe uzaklık (EVO, GRAMALTIN, kapanış) dosyadaki tüm zaman dibine uzaklıkla çok farklı:
+
+| Kod | Dosya (tüm zaman) | XAU 5 yıl | Reel (TÜFE) 5 yıl* | U2 / U3 |
+|---|---|---|---|---|
+| KLKIM | 6,1 | 4,5 | 20,8 | U3 |
+| MTRKS | 8,1 | 6,5 | 0 | U2 + U3 |
+| LOGO | **645,7** | **9,6** | **0** | yok (sınırda, F8 %9) |
+| SUWEN | 15,7 | 11,9 | 0 | U3 |
+| CLEBI | **1.404,6** | **31,9** | 63,5 | yok |
+| MAVI | 38,4 | 35,9 | 126,7 | U2 |
+| NTGAZ | 62,0 | 61,7 | 154,7 | U2 |
+
+\* Son TÜFE ayı Eylül 2026; reel ölçü o ayın kapanışıyla.
+
+Tüm zaman ATL'ye göre LOGO ve CLEBI "çok pahalı" görünüyordu. 5 yıllık pencerede LOGO altın karşısında dibinin %10 yakınında, reel olarak da 5 yıllık dibinde. Pencere, F3/F4 ile aynı 5 yıl ve TMS29 dönemiyle uyumlu.
+
+### Altın tek başına yetmez, TÜFE ile birlikte bakılmalı
+Gram altın / TÜFE: Ara.2016 0,44 → Ara.2021 1,02 → Ara.2025 1,62 (2026'da Eylül'e kadar ~%17 geri geldi). Altın, TL'nin satın alma gücüne göre tarihi olarak pahalı; altın bazındaki diplerin bir kısmı "BİST ucuz" değil "altın pahalı" demek. Bizim engelimiz TÜFE olduğu için reel ölçü yan ölçü olarak tutuldu.
+
+### Kural
+Katman **sıralama** katmanıdır, filtre değildir; F1–F9'dan elenmiş hisseyi geri almaz (tüm BİST zaten tarandı).
+- XAU 5 yıllık dibe ≤ %25 ve U2/U3 yok → **FIRSAT**: fiyat düştü, değer düşmedi (Bay Piyasa karamsar).
+- XAU 5 yıllık dibe ≤ %25 ve U2/U3 var → **HAKLI DÜŞÜŞ**: fiyat değeri izliyor.
+- > %25 → **DİPTEN UZAK**: kaliteyse F7 değerlemesiyle adil fiyat aranır.
+
+Not: kendi 5 yıllık çarpan geçmişi (FD/FAVÖK, PD/DD yüzdeliği) ayırt etmiyor; 10 adayın 10'u da %0–10 yüzdelikte. Bu yüzden katmana alınmadı.
+
+### Sonuç
+| Sınıf | Kodlar |
+|---|---|
+| FIRSAT | LOGO |
+| HAKLI DÜŞÜŞ | KLKIM, MTRKS, SUWEN |
+| DİPTEN UZAK | CLEBI, MAVI, NTGAZ |
+
+Kalite sırası (CLEBI → MAVI → LOGO → NTGAZ) değişmiyor. Fiyat ile kalitenin çakıştığı tek isim LOGO. LOGO'nun tek açığı F8'deki sınır değeri (artımsal net kâr getirisi %9; eşik %10). Bu yüzden LOGO "şimdi bakılacak", CLEBI ve MAVI "kaliteli ama fiyat bekle" konumunda. KLKIM, MTRKS ve SUWEN'de ucuzluk, temel bozulmayı yansıtıyor; ayrı bir fırsat sinyali yok.
+
+Sorgu: `buffett/buffett_atl_katmani.sql`.
