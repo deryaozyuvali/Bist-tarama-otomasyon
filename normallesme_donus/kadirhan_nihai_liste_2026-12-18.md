@@ -150,7 +150,7 @@ Benim iki turum ve Astra'nın birleşik taraması bağımsız yöntemlerle şu i
 
 **BRISA, NUHCM, EGPRO, GENIL, EGEEN, EREGL, KIMMR**
 
-Nihai listenin 9 isminin 7'si bunlar. TBORG'u Astra'nın taraması ortam ve likidite görmediği için ve marj tanımı farklı olduğu için öne çıkarmadı.
+Nihai listenin 8 isminin 7'si bunlar. TBORG'u Astra'nın taraması ortam ve likidite görmediği için ve marj tanımı farklı olduğu için öne çıkarmadı.
 
 ## 5. Ortak risk ve takvim
 
