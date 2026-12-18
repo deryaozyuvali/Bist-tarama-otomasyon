@@ -2,14 +2,15 @@
 -- NORMALLEŞME VE DÖNÜŞ TARAMASI  (v2 — 2026-12-18)
 -- Kaynak: Fintables / EVO MCP (veri_sorgula, salt okunur SQL)
 -- Yöntem ve eşikler: normallesme_donus/README.md
+-- Not: likidite CTE'sindeki başlangıç tarihini de güncelle.
 -- Not: kira TTM'i 2026/9 dönemine göre kurulu; yeni dönemde
 --      'kira' CTE'sindeki üç dönemi ve pd_son tarihini güncelle.
 -- ============================================================
 WITH evren AS (
-  SELECT h.hisse_senedi_kodu kod, h.piyasa_degeri pd, s.baslik sektor
+  SELECT h.hisse_senedi_kodu kod, h.piyasa_degeri pd, s.baslik sektor, h.fiili_dolasim_orani fdo
   FROM hisse_senetleri h JOIN sektorler s ON s.id = h.sektor_id
   WHERE h.sektor_id NOT IN (3,4,6,23,24,25,26,27,33,35,36,39,49)
-    AND h.piyasa_degeri >= 2000000000
+    AND h.piyasa_degeri > 0      -- büyüklük alt sınırı yok; küçükler likidite bayrağıyla işaretlenir
 ),
 g AS (
   SELECT k.hisse_senedi_kodu kod, k.yil, k.ay,
@@ -100,8 +101,14 @@ pd_son AS (
   WHERE tarih_europe_istanbul >= '2026-12-01' AND pddd IS NOT NULL
   ORDER BY hisse_senedi_kodu, tarih_europe_istanbul DESC
 ),
+likidite AS (  -- son 3 ayın medyan günlük işlem hacmi (hacim kolonu zaten TL)
+  SELECT m.kod, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.hacim_15_dk_gecikmeli) hacim
+  FROM mumlar_gunluk_gh m JOIN evren e ON e.kod = m.kod
+  WHERE m.zaman_utc >= TIMESTAMP '2026-09-18 00:00:00'
+  GROUP BY m.kod
+),
 b AS (
-  SELECT e.kod, e.sektor, e.pd, s.yil, s.ay, s.satis_try, s.guncel_marj, s.son_q, s.gy_q,
+  SELECT e.kod, e.sektor, e.pd, e.fdo, li.hacim, s.yil, s.ay, s.satis_try, s.guncel_marj, s.son_q, s.gy_q,
     t.med_marj, t.n_donem, t.pozitif_oran,
     CASE WHEN x.n_eski >= 4 THEN LEAST(t.med_marj, x.med_marj_1820) ELSE t.med_marj END normal_marj,
     s.satis_usd / NULLIF(t.med_satis_usd,0) usd_oran,
@@ -112,6 +119,7 @@ b AS (
   LEFT JOIN eski x ON x.kod = e.kod LEFT JOIN borc bo ON bo.kod = e.kod
   LEFT JOIN nakit n ON n.kod = e.kod LEFT JOIN kira k ON k.kod = e.kod
   LEFT JOIN pd_son ps ON ps.kod = e.kod LEFT JOIN pd_gecmis pg ON pg.kod = e.kod
+  LEFT JOIN likidite li ON li.kod = e.kod
   WHERE t.n_donem >= 12 AND s.yil = 2026 AND t.pozitif_oran >= 0.8
 ),
 c AS (
@@ -150,7 +158,8 @@ SELECT
        ELSE CASE WHEN (pd+net_borc)/(satis_try*normal_marj) > 10 THEN 1 ELSE 0 END END e_pahali,
   CASE WHEN grup = 'C Yapısal büyüme' THEN
          CASE WHEN fcf IS NULL OR fcf <= 0 THEN 1 ELSE 0 END
-       ELSE CASE WHEN pddd > 1.1*med_pddd THEN 1 ELSE 0 END END e_ek
+       ELSE CASE WHEN pddd > 1.1*med_pddd THEN 1 ELSE 0 END END e_ek,
+  ROUND(hacim/1e6,1) hacim_mn, ROUND(fdo,1) fdo
 FROM c
 WHERE grup IS NOT NULL
 ORDER BY grup, (pd+net_borc)/(satis_try*GREATEST(normal_marj,guncel_marj))

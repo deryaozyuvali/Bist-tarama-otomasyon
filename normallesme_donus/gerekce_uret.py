@@ -11,17 +11,28 @@ A=ap.parse_args()
 base="grup kod sektor pd_mlr normal_marj med_marj_6y ttm_marj son_q gy_q doluluk usd_oran fd_ebit_ttm fd_ebit_normal nb_ebit fcf_mn fcf_isyok_mn kira_mn fcf_verim pddd med_pddd".split()
 flags=['e_borc','e_pahali','e_ek']
 cols=base
-rows={}
+rows={}; ek={}
+num=set(base[3:]+flags+['hacim_mn','fdo'])
 for path in A.ham:
+    hdr=None
     for line in open(path,encoding='utf-8'):
         p=[x.strip() for x in line.strip().strip('|').split('|')]
-        if len(p) not in (len(base),len(base)+3) or p[0] in ('grup','---'): continue
-        if not p[0][:1] in 'ABCD': continue
-        r=dict(zip(base+flags,p))
-        for c in base[3:]+flags:
-            v=r.get(c,'0'); r[c]=float(v) if v not in ('',None) else None
+        if not line.strip().startswith('|') or set(p)<={'---',''}: continue
+        if 'kod' in p and not p[0][:1] in 'ABCD' and p[0]!=p[1]:   # başlık satırı
+            hdr=p; continue
+        cols_=hdr or (base+flags if len(p)==len(base)+3 else base)
+        if len(p)!=len(cols_): continue
+        r=dict(zip(cols_,p))
+        for c in list(r):
+            if c in num: r[c]=float(r[c]) if r[c]!='' else None
+        if 'grup' not in r: ek[r['kod']]=r; continue          # ek sütun dosyası (ör. likidite)
+        for c in flags: r.setdefault(c,0.0)
         if r['kira_mn'] is not None and r['kira_mn']>0: r['kira_mn']=None   # işaret hatası: güvenilmez
         rows[r['kod']]=r   # aynı kod iki dosyada varsa sonuncusu geçerli
+for k,r in rows.items():
+    for c,v in ek.get(k,{}).items():
+        if c!='kod' and r.get(c) is None: r[c]=v
+    r.setdefault('hacim_mn',None); r.setdefault('fdo',None)
 rows=list(rows.values())
 # Eleme nedenleri (bayrak → metin)
 for r in rows:
@@ -78,6 +89,12 @@ for r in rows:
     if r['pddd'] and r['med_pddd']:
         q=r['pddd']/r['med_pddd']
         if q<=0.7: why.append(f"Fiyatlanmamış: PD/DD {f(r['pddd'],2)}, 2024 ortasından beri medyanı {f(r['med_pddd'],2)}"); s+=1
+    if r['pddd'] is not None and r['pddd']<0: risk.append("Özkaynak negatif (PD/DD eksi): bilanço riski yüksek"); s-=1
+    h,fd=r.get('hacim_mn'),r.get('fdo')
+    if h is not None:
+        if h<5: risk.append(f"Çok sığ: medyan günlük hacim {f(h)} mn TL, pozisyon girip çıkmak zor"); s-=0.5
+        elif h<20: risk.append(f"Sığ: medyan günlük hacim {f(h)} mn TL")
+    if fd is not None and fd<10: risk.append(f"Fiili dolaşım %{f(fd)}: hakim ortak kararları (alım teklifi, borsadan çıkış) fiyatı belirler")
     r['skor']=round(s,1); r['gerekce']=' | '.join(why); r['riskler']=' | '.join(risk)
 # Ortam katmanı: hisse görüşü sektör görüşünü ezer; karar alanı her şeyi ezer.
 for r in rows:
@@ -99,7 +116,7 @@ for r in rows:
 disarida=[o for k,o in ortam.items() if k.isupper() and k.isalnum() and k not in {r['kod'] for r in rows}]
 order={'A':1,'B':0,'C':2,'D':3}
 rows.sort(key=lambda r:(order[r['grup'][0]],-r['toplam'],r['fd_ebit_normal'] if r['grup'][0]!='C' else r['fd_ebit_ttm']))
-out=base+['elenme','skor','ortam','toplam','karar','ortam_gerekce','gerekce','riskler']
+out=base+['hacim_mn','fdo','elenme','skor','ortam','toplam','karar','ortam_gerekce','gerekce','riskler']
 for path in (A.csv,A.latest):
     with open(path,'w',newline='',encoding='utf-8') as fh:
         w=csv.DictWriter(fh,fieldnames=out); w.writeheader()
@@ -107,7 +124,7 @@ for path in (A.csv,A.latest):
 # markdown
 L=[]
 def kart(r,neden=True):
-    L.append(f"**{r['kod']}** · {r['sektor']} · {r['grup']} · PD {f(r['pd_mlr'])} mlr TL · tarama skoru {f(r['skor'])}"
+    L.append(f"**{r['kod']}** · {r['sektor']} · {r['grup']} · PD {f(r['pd_mlr'])} mlr TL" + (f" · hacim {f(r['hacim_mn'])} mn TL/gün" if r['hacim_mn'] is not None else '') + f" · tarama skoru {f(r['skor'])}"
              + (f" · ortam {r['ortam']:+d} ({r['ortam_kaynak']}) · toplam {f(r['toplam'])}" if r['ortam_kaynak'] else '') + "\n")
     if r['ortam_gerekce']: L.append(f"- 🧭 Ortam: {r['ortam_gerekce']}")
     if r['elenme']: L.append(f"- ✖ Taramada elenme nedeni: {r['elenme']}")
@@ -130,10 +147,10 @@ for g in 'BACD':
 el=[r for r in rows if r['karar']=='Elendi']
 if el:
     L.append(f"### Bilanço veya değerleme nedeniyle elenenler ({len(el)} şirket)\n\n_Marj kriterini geçtiler, filtreye takıldılar. Ortamı lehte görüyorsan ortam.csv'ye +1 yaz, \"Ortam fırsatı\" bölümüne taşınırlar._\n")
-    L.append("| Kod | Sektör | Grup | Elenme nedeni | TTM / normal marj | Son çeyrek / geçen yıl | Net borç/EBIT | FD/normal EBIT | FCF verimi |")
-    L.append("|---|---|---|---|---|---|---|---|---|")
+    L.append("| Kod | Sektör | Grup | PD (mlr TL) | Elenme nedeni | TTM / normal marj | Son çeyrek / geçen yıl | Net borç/EBIT | FD/normal EBIT | FCF verimi |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|")
     for r in el:
-        L.append(f"| {r['kod']} | {r['sektor']} | {r['grup'][0]} | {r['elenme']} | {pc(r['ttm_marj'])} / {pc(r['normal_marj'])} | {pc(r['son_q'])} / {pc(r['gy_q'])} | {f(r['nb_ebit'])} | {f(r['fd_ebit_normal'])} | {pc(r['fcf_verim']) if r['fcf_verim'] is not None else '-'} |")
+        L.append(f"| {r['kod']} | {r['sektor']} | {r['grup'][0]} | {f(r['pd_mlr'])} | {r['elenme']} | {pc(r['ttm_marj'])} / {pc(r['normal_marj'])} | {pc(r['son_q'])} / {pc(r['gy_q'])} | {f(r['nb_ebit'])} | {f(r['fd_ebit_normal'])} | {pc(r['fcf_verim']) if r['fcf_verim'] is not None else '-'} |")
     L.append("")
 if disarida:
     L.append(f"### Taramada olmayan ama ortam görüşü yazdığın hisseler ({len(disarida)})\n")

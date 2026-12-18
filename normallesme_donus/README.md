@@ -11,7 +11,8 @@ tablolar cevaplayamaz; bunlar her aday için elle sorulur (aşağıda 4. adım).
 
 - Finansal olmayan BIST şirketleri (banka, sigorta, GYO, holding, aracı kurum, leasing,
   faktoring, spor, emeklilik, MKYO, GSYO, varlık yönetimi, tasarruf finansman hariç)
-- Piyasa değeri ≥ 2 milyar TL
+- Büyüklük alt sınırı yok (18.12.2026'ya kadar ≥ 2 milyar TL idi). Küçük şirketler elenmez; likidite bayrağı alır:
+  son 3 ayın medyan günlük işlem hacmi (`hacim_mn`) ve fiili dolaşım oranı (`fdo`) raporda görünür
 - En az 12 çeyreklik geçmiş, 2026 bilançosu yayınlanmış
 - Geçmiş çeyreklerin en az %80'inde çekirdek faaliyet kârı pozitif
 
@@ -56,6 +57,10 @@ Grup sırası: önce B kontrol edilir; dönüş sinyali yoksa A; marjı yükseks
 | +0,5 | A grubunda son çeyrek son 12 ayın üstünde (dönüşe yakın) |
 | −0,5 | USD ciro medyanın 0,75–0,90 katı |
 | −1 | Serbest nakit verimi −%20'den kötü |
+| −1 | Özkaynak negatif (PD/DD eksi) |
+| −0,5 | Medyan günlük işlem hacmi 5 mn TL'nin altında (çok sığ) |
+
+Risk olarak ayrıca yazılır (puan etkisi yok): günlük hacim 5–20 mn TL (sığ), fiili dolaşım %10'un altında (hakim ortak riski).
 
 Skor 4 ve üstü "öncelikli araştırma" listesidir.
 
@@ -104,7 +109,7 @@ Yeni çeyrekte güncellenecekler: `nakit` ve `kira` CTE'lerindeki dönemler, `pd
 Gerekçe metinleri, skor ve ortam katmanı sorgu çıktısından üretilir; sonuçlar `results/normallesme_donus/`:
 
 ```
-python3 gerekce_uret.py ham_cikti.md --csv ../results/normallesme_donus/YYYY-MM-DD.csv \
+python3 gerekce_uret.py ham_cikti.md [likidite.md] --csv ../results/normallesme_donus/YYYY-MM-DD.csv \
   --latest ../results/normallesme_donus/latest.csv --md adaylar.md --ortam ortam.csv --tarih YYYY-MM-DD
 ```
 
