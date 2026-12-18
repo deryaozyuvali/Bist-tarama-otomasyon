@@ -1,16 +1,42 @@
-# Tarama çıktısından (EVO veri_sorgula markdown tablosu) skor, gerekçe, CSV ve rapor gövdesi üretir.
-# Kullanım: python3 gerekce_uret.py ham_cikti.md sonuc.csv latest.csv adaylar.md
-import csv, sys
-cols="grup kod sektor pd_mlr normal_marj med_marj_6y ttm_marj son_q gy_q doluluk usd_oran fd_ebit_ttm fd_ebit_normal nb_ebit fcf_mn fcf_isyok_mn kira_mn fcf_verim pddd med_pddd".split()
-rows=[]
-for line in open(sys.argv[1],encoding='utf-8'):
-    p=[x.strip() for x in line.strip().strip('|').split('|')]
-    if len(p)!=len(cols): continue
-    r=dict(zip(cols,p))
-    for c in cols[3:]:
-        r[c]=float(r[c]) if r[c] not in ('',) else None
-    if r['kira_mn'] is not None and r['kira_mn']>0: r['kira_mn']=None   # işaret hatası: güvenilmez
-    rows.append(r)
+# Tarama çıktısından (EVO veri_sorgula markdown tablosu) skor, gerekçe, ortam katmanı, CSV ve rapor gövdesi üretir.
+# Kullanım:
+#   python3 gerekce_uret.py ham_cikti.md [ham2.md ...] --csv sonuc.csv --latest latest.csv --md adaylar.md [--ortam ortam.csv] [--tarih 2026-12-18]
+# Ham çıktıda e_borc/e_pahali/e_ek bayrak sütunları varsa (tarama.sql'in güncel hali) elenenler de işlenir;
+# 20 sütunlu eski çıktıda bayraklar 0 sayılır (hepsi geçmiş kabul edilir).
+import argparse, csv, datetime
+ap=argparse.ArgumentParser()
+ap.add_argument('ham',nargs='+'); ap.add_argument('--csv',required=True); ap.add_argument('--latest',required=True)
+ap.add_argument('--md',required=True); ap.add_argument('--ortam'); ap.add_argument('--tarih',default=str(datetime.date.today()))
+A=ap.parse_args()
+base="grup kod sektor pd_mlr normal_marj med_marj_6y ttm_marj son_q gy_q doluluk usd_oran fd_ebit_ttm fd_ebit_normal nb_ebit fcf_mn fcf_isyok_mn kira_mn fcf_verim pddd med_pddd".split()
+flags=['e_borc','e_pahali','e_ek']
+cols=base
+rows={}
+for path in A.ham:
+    for line in open(path,encoding='utf-8'):
+        p=[x.strip() for x in line.strip().strip('|').split('|')]
+        if len(p) not in (len(base),len(base)+3) or p[0] in ('grup','---'): continue
+        if not p[0][:1] in 'ABCD': continue
+        r=dict(zip(base+flags,p))
+        for c in base[3:]+flags:
+            v=r.get(c,'0'); r[c]=float(v) if v not in ('',None) else None
+        if r['kira_mn'] is not None and r['kira_mn']>0: r['kira_mn']=None   # işaret hatası: güvenilmez
+        rows[r['kod']]=r   # aynı kod iki dosyada varsa sonuncusu geçerli
+rows=list(rows.values())
+# Eleme nedenleri (bayrak → metin)
+for r in rows:
+    c=r['grup'][0]=='C'; e=[]
+    if r['e_borc']: e.append('borç yüksek')
+    if r['e_pahali']: e.append('pahalı' if c else 'normal kârla bile pahalı')
+    if r['e_ek']: e.append('serbest nakit negatif' if c else 'PD/DD tarihinin üstünde')
+    r['elenme']=', '.join(e)
+# Ortam görüşleri
+ortam={}
+if A.ortam:
+    lines=[l for l in open(A.ortam,encoding='utf-8') if l.strip() and not l.lstrip().startswith('#')]
+    for o in csv.DictReader(lines):
+        o={k:(v or '').strip() for k,v in o.items()}
+        if o.get('hedef'): ortam[o['hedef']]=o
 def f(x,d=1):
     s=f"{x:,.{d}f}"
     return s.replace(',','X').replace('.',',').replace('X','.')
@@ -26,11 +52,11 @@ for r in rows:
         else:
             if sq<gq: risk.append(f"Dip görülmedi: son çeyrek {pc(sq)}, geçen yılın aynı çeyreği {pc(gq)}")
             elif sq>tm: why.append(f"Son çeyrek ({pc(sq)}) son 12 ayın üstünde, ama geçen yılın aynı çeyreğini ({pc(gq)}) geçemedi"); s+=0.5
-        why.append(f"Ucuz: marj normale dönerse FD/FVÖK {f(r['fd_ebit_normal'])} (bugünkü kârla {'hesaplanamaz, kâr yok' if r['fd_ebit_ttm']<0 else f(r['fd_ebit_ttm'])})")
+        why.append(f"{'Ucuz' if r['fd_ebit_normal']<=10 else 'Pahalı'}: marj normale dönerse FD/FVÖK {f(r['fd_ebit_normal'])} (bugünkü kârla {'hesaplanamaz, kâr yok' if r['fd_ebit_ttm']<0 else f(r['fd_ebit_ttm'])})")
         if r['fd_ebit_normal']<=5: s+=1
     else:
         why.append(f"Marj genişlemiş: çekirdek marj {pc(tm)}, 6 yıllık medyan {pc(r['med_marj_6y'])} ({f(tm/r['med_marj_6y'],1)} kat)"); why.append(f"Yavaşlama yok: son çeyrek {pc(sq)}, geçen yılın aynı çeyreği {pc(gq)}")
-        why.append(f"Ucuz: bugünkü kârla FD/FVÖK {f(r['fd_ebit_ttm'])}")
+        why.append(f"{'Ucuz' if r['fd_ebit_ttm']<=8 else 'Pahalı'}: bugünkü kârla FD/FVÖK {f(r['fd_ebit_ttm'])}")
         risk.append("Döngüsel zirve olabilir: yüksek marjın kalıcı olduğunu gösteren yapısal neden bulunmalı")
         if r['fd_ebit_ttm']<=5: s+=1
     u=r['usd_oran']
@@ -53,22 +79,66 @@ for r in rows:
         q=r['pddd']/r['med_pddd']
         if q<=0.7: why.append(f"Fiyatlanmamış: PD/DD {f(r['pddd'],2)}, 2024 ortasından beri medyanı {f(r['med_pddd'],2)}"); s+=1
     r['skor']=round(s,1); r['gerekce']=' | '.join(why); r['riskler']=' | '.join(risk)
+# Ortam katmanı: hisse görüşü sektör görüşünü ezer; karar alanı her şeyi ezer.
+for r in rows:
+    o=ortam.get(r['kod']) or ortam.get(r['sektor'])
+    r['ortam']=int(o['yon']) if o and o.get('yon') else 0
+    r['ortam_kaynak']=('hisse' if o is ortam.get(r['kod']) else 'sektör') if o else ''
+    r['ortam_gerekce']=o.get('gerekce','') if o else ''
+    if o and o.get('gozden_gecir') and o['gozden_gecir']<A.tarih: r['ortam_gerekce']+=' (görüşün süresi geçti, gözden geçir)'
+    r['toplam']=round(r['skor']+r['ortam'],1)
+    zorla=(o.get('karar','') if o else '').lower()
+    gecti=not r['elenme']; d=r['grup'][0]=='D'
+    if zorla: r['karar']={'al':'Aday (senin kararın)','izle':'İzle (senin kararın)','sat':'Sat (senin kararın)','kaçın':'Kaçın (senin kararın)'}.get(zorla,zorla)
+    elif gecti and not d and r['ortam']<=-1: r['karar']='Ortam uyarısı'
+    elif gecti and not d: r['karar']='Aday'
+    elif not gecti and r['ortam']>=1: r['karar']='Ortam fırsatı'
+    elif d: r['karar']='Değer tuzağı'
+    else: r['karar']='Elendi'
+# Taramaya hiç girmeyen ama ortam görüşü yazılmış hisseler (ör. elindeki bir hisse için sat görüşü)
+disarida=[o for k,o in ortam.items() if k.isupper() and k.isalnum() and k not in {r['kod'] for r in rows}]
 order={'A':1,'B':0,'C':2,'D':3}
-rows.sort(key=lambda r:(order[r['grup'][0]],-r['skor'],r['fd_ebit_normal'] if r['grup'][0]!='C' else r['fd_ebit_ttm']))
-out=cols+['skor','gerekce','riskler']
-for path in sys.argv[2:4]:
+rows.sort(key=lambda r:(order[r['grup'][0]],-r['toplam'],r['fd_ebit_normal'] if r['grup'][0]!='C' else r['fd_ebit_ttm']))
+out=base+['elenme','skor','ortam','toplam','karar','ortam_gerekce','gerekce','riskler']
+for path in (A.csv,A.latest):
     with open(path,'w',newline='',encoding='utf-8') as fh:
         w=csv.DictWriter(fh,fieldnames=out); w.writeheader()
         for r in rows: w.writerow({k:('' if r[k] is None else r[k]) for k in out})
 # markdown
 L=[]
+def kart(r,neden=True):
+    L.append(f"**{r['kod']}** · {r['sektor']} · {r['grup']} · PD {f(r['pd_mlr'])} mlr TL · tarama skoru {f(r['skor'])}"
+             + (f" · ortam {r['ortam']:+d} ({r['ortam_kaynak']}) · toplam {f(r['toplam'])}" if r['ortam_kaynak'] else '') + "\n")
+    if r['ortam_gerekce']: L.append(f"- 🧭 Ortam: {r['ortam_gerekce']}")
+    if r['elenme']: L.append(f"- ✖ Taramada elenme nedeni: {r['elenme']}")
+    for x in r['gerekce'].split(' | '): L.append(f"- {x}")
+    for x in [y for y in r['riskler'].split(' | ') if y]: L.append(f"- ⚠ {x}")
+    L.append("")
+bol=[('Senin kararın',lambda r:'senin kararın' in r['karar'],'ortam.csv\'de karar alanını doldurduğun hisseler; tarama sonucu ne olursa olsun bu karar geçerli.'),
+     ('Ortam uyarısı: rakamlar iyi, ortam kötü',lambda r:r['karar']=='Ortam uyarısı','Taramayı geçti ama ortam görüşün aleyhte. Elindeyse satış, değilse kaçınma adayı (TTRAK tipi durum).'),
+     ('Ortam fırsatı: bilanço ya da değerleme zayıf, ortam lehte',lambda r:r['karar']=='Ortam fırsatı','Taramanın bilanço veya değerleme filtresine takıldı, ama ortam görüşün lehte. Rakamlar değil tez taşıyacak: elenme nedenini bilerek, manuel inceleme.')]
+for ad,fn,acik in bol:
+    grp=[r for r in rows if fn(r)]
+    if not grp: continue
+    L.append(f"### {ad} ({len(grp)} şirket)\n\n_{acik}_\n")
+    for r in grp: kart(r)
 names={'B':'B. Teyitli normalleşme: kâr baskı altında, dönüş başlamış','A':'A. Erken normalleşme: kâr baskı altında, dönüş henüz yok','C':'C. Yapısal büyüme: marj normalin belirgin üstünde, hâlâ ucuz','D':'D. Değer tuzağı adayı: ucuz görünüyor ama iş küçülüyor'}
 for g in 'BACD':
-    grp=[r for r in rows if r['grup'][0]==g]
+    grp=[r for r in rows if r['grup'][0]==g and r['karar'] in ('Aday','Değer tuzağı')]
     L.append(f"### {names[g]} ({len(grp)} şirket)\n")
-    for r in grp:
-        L.append(f"**{r['kod']}** · {r['sektor']} · PD {f(r['pd_mlr'])} mlr TL · skor {f(r['skor'])}\n")
-        for x in r['gerekce'].split(' | '): L.append(f"- {x}")
-        for x in [y for y in r['riskler'].split(' | ') if y]: L.append(f"- ⚠ {x}")
-        L.append("")
-open(sys.argv[4],'w',encoding='utf-8').write('\n'.join(L))
+    for r in grp: kart(r)
+el=[r for r in rows if r['karar']=='Elendi']
+if el:
+    L.append(f"### Bilanço veya değerleme nedeniyle elenenler ({len(el)} şirket)\n\n_Marj kriterini geçtiler, filtreye takıldılar. Ortamı lehte görüyorsan ortam.csv'ye +1 yaz, \"Ortam fırsatı\" bölümüne taşınırlar._\n")
+    L.append("| Kod | Sektör | Grup | Elenme nedeni | TTM / normal marj | Son çeyrek / geçen yıl | Net borç/EBIT | FD/normal EBIT | FCF verimi |")
+    L.append("|---|---|---|---|---|---|---|---|---|")
+    for r in el:
+        L.append(f"| {r['kod']} | {r['sektor']} | {r['grup'][0]} | {r['elenme']} | {pc(r['ttm_marj'])} / {pc(r['normal_marj'])} | {pc(r['son_q'])} / {pc(r['gy_q'])} | {f(r['nb_ebit'])} | {f(r['fd_ebit_normal'])} | {pc(r['fcf_verim']) if r['fcf_verim'] is not None else '-'} |")
+    L.append("")
+if disarida:
+    L.append(f"### Taramada olmayan ama ortam görüşü yazdığın hisseler ({len(disarida)})\n")
+    for o in disarida: L.append(f"- **{o['hedef']}** · ortam {o.get('yon','')} · karar {o.get('karar','') or '-'} · {o.get('gerekce','')}")
+    L.append("")
+open(A.md,'w',encoding='utf-8').write('\n'.join(L))
+from collections import Counter
+print(Counter(r['karar'] for r in rows), 'dışarıda:', [o['hedef'] for o in disarida])

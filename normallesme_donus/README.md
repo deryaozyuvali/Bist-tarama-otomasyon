@@ -40,6 +40,10 @@ tablolar cevaplayamaz; bunlar her aday için elle sorulur (aşağıda 4. adım).
 
 Grup sırası: önce B kontrol edilir; dönüş sinyali yoksa A; marjı yüksekse C.
 
+**Ek filtreler satırı silmez.** Sorgu, marj koşulunu geçen her şirketi döndürür ve hangi ek filtreye takıldığını
+`e_borc`, `e_pahali`, `e_ek` bayraklarıyla yazar. Böylece bilançosu ya da değerlemesi zayıf ama ortamı lehte bir
+şirket gözden kaybolmaz; ortam katmanı (bölüm 5) onu geri çağırabilir.
+
 ## 4. Skor (grup içi öncelik)
 
 | Puan | Koşul |
@@ -55,7 +59,36 @@ Grup sırası: önce B kontrol edilir; dönüş sinyali yoksa A; marjı yükseks
 
 Skor 4 ve üstü "öncelikli araştırma" listesidir.
 
-## 5. Elle yapılacak kontrol (her öncelikli aday için)
+## 5. Ortam katmanı (`ortam.csv`): senin alanın
+
+Tarama rakam okur, ortam okumaz. Kadirhan'ın TTRAK satışı tam bu boşluktadır: finansallar iyiydi, ortamı okuyup sattı.
+Aynı mantıkla zayıf bir bilançoyu da ortam lehteyse alabilir. `ortam.csv` bu kararı sisteme sokmanın yeridir.
+
+| Sütun | Anlamı |
+|---|---|
+| `hedef` | Hisse kodu (`BRISA`) ya da taramadaki sektör adı (`Ana Metal`). Hisse satırı sektör satırını ezer. |
+| `yon` | −2 … +2. Skora eklenir (`toplam = skor + yon`). |
+| `karar` | Boş ya da `al` / `izle` / `sat` / `kaçın`. Doluysa tarama sonucunu tamamen ezer. |
+| `gerekce` | Ortamı neden böyle okuduğun; raporda aynen görünür. |
+| `gozden_gecir` | Bu tarihten sonra görüş "süresi geçti" diye işaretlenir. |
+
+Sonuç sınıfları (`karar` sütunu):
+
+| Sınıf | Koşul | Ne demek |
+|---|---|---|
+| **Senin kararın** | `karar` dolu | Tarama ne derse desin geçerli olan senin kararın |
+| **Ortam uyarısı** | Taramayı geçti, ortam ≤ −1 | Rakamlar iyi, ortam kötü: elindeyse satış, değilse kaçınma adayı (TTRAK tipi) |
+| **Ortam fırsatı** | Ek filtreye takıldı, ortam ≥ +1 | Bilanço/değerleme zayıf, ortam lehte: tez taşıyacak, manuel inceleme |
+| **Aday** | Taramayı geçti, ortam ≥ 0 | Normal aday listesi, `toplam` ile sıralı |
+| **Elendi** | Ek filtreye takıldı, ortam ≤ 0 | Raporun sonunda nedeniyle birlikte tablo halinde durur |
+| **Değer tuzağı** | D grubu | — |
+
+Taramaya hiç girmeyen bir hisse için de (ör. elindeki bir hisse için `sat`) satır yazabilirsin; raporda ayrı bölümde görünür.
+
+Ortamı okurken sorulacaklar: kredi koşulları ve faiz (talebi kim finanse ediyor?), kanal/bayi stokları (talep öne mi çekildi?),
+sübvansiyon ve regülasyon, fiyatlama gücü, reel kur, rakiplerin davranışı, hakim ortak ve likidite.
+
+## 6. Elle yapılacak kontrol (her öncelikli aday için)
 
 1. **Ekonomik değişim:** Kârı ne bastırdı, normalleşmeyi ne tetikleyecek?
 2. **Yapısal bozulma:** Kalıcı rekabet (Çin), müşteri kaybı, kapasite fazlası, teknoloji değişimi var mı?
@@ -64,13 +97,20 @@ Skor 4 ve üstü "öncelikli araştırma" listesidir.
 5. **Tezin iptali:** Hangi gelişme fikri geçersiz kılar?
 6. **Makro / kredi:** Faiz ve kredi koşulları bu şirketin talebini nasıl etkiliyor? (TTRAK dersi)
 
-## 6. Çalıştırma
+## 7. Çalıştırma
 
 `tarama.sql` sorgusu Fintables EVO `veri_sorgula` aracında çalıştırılır (GitHub Actions'ta değil).
 Yeni çeyrekte güncellenecekler: `nakit` ve `kira` CTE'lerindeki dönemler, `pd_son` tarihi.
-Gerekçe metinleri ve skor, sorgu çıktısından üretilir; sonuçlar `results/normallesme_donus/`.
+Gerekçe metinleri, skor ve ortam katmanı sorgu çıktısından üretilir; sonuçlar `results/normallesme_donus/`:
 
-## 7. Bilinen sınırlar
+```
+python3 gerekce_uret.py ham_cikti.md --csv ../results/normallesme_donus/YYYY-MM-DD.csv \
+  --latest ../results/normallesme_donus/latest.csv --md adaylar.md --ortam ortam.csv --tarih YYYY-MM-DD
+```
+
+Ortam görüşünü değiştirdiğinde sorguyu yeniden çalıştırmak gerekmez; aynı ham çıktıyla betiği yeniden çalıştırmak yeter.
+
+## 8. Bilinen sınırlar
 
 - Kira ödemesi satırı bazı şirketlerde boş ya da tutarsız (ör. TOASO, TEZOL'de pozitif). O
   şirketlerde serbest nakit kira öncesidir; raporda işaretlenir.

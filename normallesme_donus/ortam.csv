@@ -1,0 +1,21 @@
+hedef,yon,karar,gerekce,tarih,gozden_gecir,kaynak
+# Ortam görüşü dosyası: taramanın göremediği şeyi buraya sen yazarsın.
+# hedef  : hisse kodu (BRISA) ya da taramadaki sektör adı (Ana Metal). Hisse satırı sektör satırını ezer.
+# yon    : -2 çok aleyhte, -1 aleyhte, 0 nötr, +1 lehte, +2 çok lehte.
+# karar  : boş bırakılabilir. Doluysa (al / izle / sat / kaçın) taramanın sonucunu tamamen ezer.
+# gerekce: ortamı neden böyle okuduğun; raporda aynen görünür.
+# gozden_gecir: bu tarihten sonra görüş "süresi geçti" diye işaretlenir.
+# "#" ile başlayan satırlar okunmaz.
+#
+# Örnek (TTRAK tipi durum: rakamlar iyi, ortam kötü):
+# TTRAK,-2,sat,"Tarım kredisi sıkılaştı, bayi stokları şişti, talep öne çekildi",2026-12-18,2027-03-31,kendi görüşüm
+#
+# Aşağıdakiler 18.12.2026 araştırmasından başlangıç görüşleri. Değiştir, sil, ekle.
+"Tekstil, Giyim ve Deri",-1,,"Reel TL değerlenmesi ve zayıf Avrupa talebi; toparlanmada en sınırlı kazanan sektörlerden",2026-12-18,2027-03-31,Fintables sanayi marjları yazısı
+Mobilya ve Dekorasyon,-1,,"İç talep zayıf, ihracatta reel kur baskısı; toparlanmada kazancı sınırlı",2026-12-18,2027-03-31,Fintables sanayi marjları yazısı
+Ana Metal,1,,"Döngü dibinden çıkış (ton başı FAVÖK 7 çeyrektir artıyor), ilave koruma önlemleri gündemde",2026-12-18,2027-03-31,EREGL 3Ç26 analist notları
+BRISA,1,,"Yenileme kanalında her segmentte pay kazanımı, fiyat artışları sürüyor",2026-12-18,2027-03-31,BRISA 3Ç26 analist notları
+TBORG,1,,"Pazar %14 küçülürken marj genişledi: rakipten pay alıyor",2026-12-18,2027-03-31,Rakip 3Ç26 notları
+ULKER,-1,izle,"2026 FAVÖK rehberi düşürüldü, promosyon yoğunluğu artıyor; dip görülmedi",2026-12-18,2027-03-31,ULKER 3Ç26 analist notları
+AKCNS,-2,kaçın,"Heidelberg payı %90; fiili dolaşım ~%5. Hikâye normalleşme değil, borsadan çıkış ihtimali",2026-12-18,2027-06-30,KAP
+ISDMR,-1,,"Fiili dolaşım ~%5; çelik tezi EREGL üzerinden daha likit",2026-12-18,2027-06-30,Fiili dolaşım verisi

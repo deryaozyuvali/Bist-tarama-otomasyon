@@ -138,19 +138,20 @@ SELECT
   ROUND(net_borc/(satis_try*GREATEST(normal_marj,guncel_marj)),1) nb_ebit,
   ROUND(fcf/1e6) fcf_mn, ROUND((fcf - GREATEST(COALESCE(isl_serm,0),0))/1e6) fcf_isyok_mn,
   ROUND(kira/1e6) kira_mn,
-  ROUND(fcf/pd*100,1) fcf_verim, ROUND(pddd,2) pddd, ROUND(med_pddd,2) med_pddd
+  ROUND(fcf/pd*100,1) fcf_verim, ROUND(pddd,2) pddd, ROUND(med_pddd,2) med_pddd,
+  -- Eleme filtreleri artık satırı silmiyor; hangi filtreye takıldığını 1/0 bayrak olarak yazıyor
+  -- (EVO'da metin birleştirme fonksiyonu yok). Hepsi 0 = geçti. Biri 1 = bilanço/değerleme nedeniyle
+  -- elendi, ama ortam görüşüyle (ortam.csv) geri çağrılabilir. gerekce_uret.py bayrakları metne çevirir.
+  CASE WHEN grup = 'C Yapısal büyüme' THEN
+         CASE WHEN net_borc > 2*satis_try*guncel_marj THEN 1 ELSE 0 END
+       ELSE CASE WHEN net_borc > 3*satis_try*normal_marj THEN 1 ELSE 0 END END e_borc,
+  CASE WHEN grup = 'C Yapısal büyüme' THEN
+         CASE WHEN (pd+net_borc)/(satis_try*guncel_marj) > 8 THEN 1 ELSE 0 END
+       ELSE CASE WHEN (pd+net_borc)/(satis_try*normal_marj) > 10 THEN 1 ELSE 0 END END e_pahali,
+  CASE WHEN grup = 'C Yapısal büyüme' THEN
+         CASE WHEN fcf IS NULL OR fcf <= 0 THEN 1 ELSE 0 END
+       ELSE CASE WHEN pddd > 1.1*med_pddd THEN 1 ELSE 0 END END e_ek
 FROM c
 WHERE grup IS NOT NULL
-  AND (
-    (grup IN ('A Erken normalleşme','B Teyitli normalleşme')
-      AND net_borc <= 3*satis_try*normal_marj
-      AND (pd+net_borc)/(satis_try*normal_marj) <= 10
-      AND (pddd IS NULL OR med_pddd IS NULL OR pddd <= 1.1*med_pddd))
-    OR
-    (grup = 'C Yapısal büyüme'
-      AND net_borc <= 2*satis_try*guncel_marj
-      AND (pd+net_borc)/(satis_try*guncel_marj) <= 8
-      AND fcf > 0)
-  )
 ORDER BY grup, (pd+net_borc)/(satis_try*GREATEST(normal_marj,guncel_marj))
 LIMIT 300;
