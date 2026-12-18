@@ -71,6 +71,7 @@ Bir workflow'un zamanlamasını beklemeden hemen çalıştırmak için:
 - `results/gunluk/latest_*.csv` → en güncel günlük tarama sonucu
 - `results/mum/<TARİH>/` → o hafta/ay sonu mum tarama çıktıları
 - `results/mum/latest.csv` → en güncel mum tarama sonucu
+- `results/kar_normallesmesi/latest.csv` → en güncel Kâr Normalleşmesi taraması (elle çalıştırılır, bkz. `kar_normallesmesi/README.md`)
 
 Bu dosyalar repo geçmişinde kalıcı olarak birikir, yani istediğin zaman
 geçmiş tarihli bir taramaya da bakabilirsin.
