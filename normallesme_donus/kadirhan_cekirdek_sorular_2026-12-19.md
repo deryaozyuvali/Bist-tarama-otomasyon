@@ -323,5 +323,42 @@ Bu ne anlama geliyor?
 - Astra'nın NUHCM, BRISA, EGEEN, EREGL ve ACSEL rakamlarını tek tek dipnotta kontrol etmedim. GENIL'i kontrol ettim ve doğru çıktı.
 - Abidin Gülmüş'ün 30.09 sonrasında şirketten ek nakit çekip çekmediğini bilmiyorum. Bu, 4Ç26 bilançosunda görülecek.
 
+---
+
+## 13. Astra'nın ikinci turu: NUHCM düzeltmesi (19.12.2026)
+
+**GENIL:** Astra iki bulgu ekledi.
+- Ticari alacak artışının %79,9'u ilişkili taraflardan geliyor.
+- Gmr Pharma'ya 9 ayda 608 mn TL satış yapılmış, ama bu şirketten alacak 1.294 mn TL.
+
+Astra haklı olarak 2,45 mrd TL'nin tamamının nakit çekimi olduğunun kişi bazında kanıtlanamadığını söylüyor. Nakit akış tablosunda diğer alacaklardan 2,47 mrd TL çıkış var. Bu nedenle bölüm 12'deki "nakit çekmiş" ifadem, "ortağa borç olarak yazılmış ve büyük olasılıkla nakit olarak çıkmış" diye okunmalı. Karar değişmiyor: GENIL listede yok.
+
+**NUHCM, Astra haklı:** "Kâr artışı daha kârlı iç pazara kayıştan geliyor" demiştim; bu erken bir sonuçtu. Çeyreklik veri:
+
+| Çeyrek | Satış | Satış maliyeti | Brüt kâr | Brüt marj | EFK |
+|---|---|---|---|---|---|
+| 1Ç25 | 4.817 | 3.808 | 1.009 | %20,9 | 273 |
+| 2Ç25 | 5.855 | 4.248 | 1.608 | %27,5 | 915 |
+| 3Ç25 | 5.808 | 4.432 | 1.377 | %23,7 | 822 |
+| 4Ç25 | 5.453 | 3.981 | 1.472 | %27,0 | 954 |
+| 1Ç26 | 4.525 | 4.120 | **405** | **%9,0** | **−298** |
+| 2Ç26 | 5.817 | 4.370 | 1.447 | %24,9 | 844 |
+| 3Ç26 | 5.712 | 3.919 | 1.793 | %31,4 | 1.150 |
+
+Ek gözlemlerim:
+1. Astra'nın 6A karşılaştırması büyük ölçüde **1Ç26'daki çöküşten** etkileniyor (brüt marj %9, EFK −298 mn TL). 2Ç26'da da iç pazar payı yüksekti ama marj geçen yılın altındaydı (%24,9'a karşı %27,5). Yani Astra'nın vardığı sonuç geçerli: iç pazara kayış tek başına açıklama değil.
+2. 3Ç26'da satılan mamul maliyeti **%11,2 düştü** (3.838'den 3.408 mn TL'ye), satış ise yalnızca %1,7 geriledi. Amortisman sabit kaldı (413'e karşı 385). Klinker kapasite kullanımı %97'den %90'a indi, yani üretim de azaldı. Düşük üretimde birim maliyetin düşmesi, sabit maliyetlerin değil **değişken maliyetlerin (yakıt, elektrik, navlun)** düştüğünü gösteriyor. Bu bir hipotez; dipnotta maliyet türü kırılımı yok.
+3. 1Ç26'daki çöküşün nedeni açıklanmamış. Kış duruşu ve bakım, ya da enerji maliyetindeki sıçrama olabilir. 2027 için "normal" kârı belirleyecek asıl soru bu.
+4. 9A26 EFK hâlâ geçen yılın altında (1.696'ya karşı 2.010 mn TL). Yani normalleşme henüz yalnızca tek bir çeyrekte görülüyor.
+5. Net nakit, Mart 2026'daki 3,8 mrd TL'lik temettüden sonraki rakam. Şirket kârının büyük kısmını dağıtıyor; bu olumlu.
+
+**Güncellenmiş çekirdek soru (Astra ile ortak):** 3Ç26'da birim değişken maliyeti düşüren şey neydi (petrokok, elektrik, navlun ya da ürün karması)? 1Ç26'daki çöküş tekrarlanır mı? Bu iki sorunun cevabı finansal tablolarda değil, emtia ve sektör verisinde.
+
+**Sonraki aşama:** Astra'nın önerisine katılıyorum. Tarama ve puanlama bitti; ilk dört şirketin çekirdek sorusu bilanço dışı verilerle cevaplanmalı:
+- **NUHCM:** Petrokok ve kömür fiyatları, elektrik tarifesi, ihracat navlunu, Marmara bölgesinde çimento fiyatı ve arz.
+- **EGPRO:** Avrupa ve Asya PVC fiyatları, ithalat maliyeti, anti-damping, rakip marjları.
+- **BRISA:** Doğal ve sentetik kauçuk, Çin lastik ithalatı, AB ticaret önlemleri, sukuk yenileme maliyeti.
+- **TBORG:** Bira hacmi (TAPDK), Efes hacmi, ÖTV ve fiyat geçişkenliği.
+
 *Yatırım tavsiyesi değildir.*
 
