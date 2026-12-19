@@ -22,11 +22,11 @@ Tutarlar mn TL'dir. "EFK 3Ç" sütunu 3Ç26 / 3Ç25 olarak okunur.
 | BRISA | 5.071 | 5.161 | 1.409 / 1.450 | −20% | −33% | ~5,5 | Orta-güçlü (beklemede) |
 | NUHCM | 2.650 | 2.976 | 1.150 / 822 | −23% | −49% | ~7,4 | Güçlü |
 | EGPRO | 3.633 | 1.983 | 997 / 541 | +25% | −33% | ~4,4 | Güçlü |
-| GENIL | 3.535 | 2.073 | 1.003 / 692 | −67% | −69% | ~6,7 | Güçlü ama ikili risk |
+| GENIL | 3.535 | 2.073 | 1.003 / 692 | −67% | −69% | ~6,7 → ~8 (Seleda sonrası) | **Yönetişim sorunu: izlemeye düştü** |
 | EGEEN | 445 | 867 | 427 / 263 | −46% | −50% | ~28 (TTM) / ~7 (normal) | Erken dönüş |
 | EREGL | 13.529 | 11.127 | 4.266 / 2.188 | +25% | −32% | ~19 | Döngüsel, teyitli |
 | TBORG | 8.705 | 9.770 | 3.988 / 3.109 | −31% | −38% | ~3,6 | Ucuz, katalizör zayıf |
-| FONET | 429 | 144 | 135 / 82 | +19% | −45% | ~7,1 | Büyüme, kalite sorusu |
+| FONET | 429 | 144 | 135 / 82 | +19% | −45% | ~7,1 → ~15 (aktifleştirme düzeltmeli) | **Kâr kalitesi zayıf** |
 | ACSEL | 102 | 17 | 32 / −13 | −23% | −55% | ~9,4 | Küçük, erken |
 | KIMMR | 142 | −568 | 121 / 7 | −26% | −48% | ~21,6 | Koşullu |
 
@@ -163,35 +163,97 @@ Tablo için notlar:
 
 ---
 
-## Sonuç: altı soru sonrası sıralama
+## Sonuç: altı soru sonrası sıralama (bölüm 11'deki araştırmayla güncellendi)
 
 | Sıra | Kod | Neden |
 |---|---|---|
 | 1 | NUHCM | Net nakit, teyitli 3Ç dönüşü, fiyat dipte, katalizör açık (faiz) |
 | 2 | EGPRO | En düşük çarpan, teyitli kâr; tek soru stok etkisi |
-| 3 | GENIL | En büyük asimetri, ama 3Ç ciro düşüşü cevaplanmalı |
-| 4 | BRISA | Ucuz, tez mantıklı, zamanlama 2Ç27 |
-| 5 | EREGL | En teyitli döngü, ucuzluk payı az |
-| 6 | TBORG | Değer hissesi, katalizör yok, sığ |
-| 7 | FONET | Büyüme güçlü, aktifleştirme kontrolü bekliyor |
-| 8 | EGEEN | Tek güçlü çeyrek; 4Ç'te teyit edilmeli |
-| 9 | ACSEL | Tek dönüş çeyreği; 4Ç'te teyit edilmeli |
-| 10 | KIMMR | Normalleşme değil, defter değeri hikâyesi |
+| 3 | BRISA | Ucuz, tez mantıklı, zamanlama 2Ç27 |
+| 4 | EREGL | En teyitli döngü, ucuzluk payı az |
+| 5 | TBORG | Değer hissesi, katalizör yok, sığ |
+| 6 | EGEEN | Tek güçlü çeyrek; 4Ç'te teyit edilmeli |
+| 7 | ACSEL | Tek dönüş çeyreği; 4Ç'te teyit edilmeli |
+| 8 | FONET | Düzeltilmiş çarpan ~15; büyümenin önemli kısmı aktifleştirme |
+| — | GENIL | **İzlemeye alındı:** hâkim ortaktan 5 mrd TL'lik ilişkili taraf alımı |
+| — | KIMMR | Normalleşme değil, defter değeri hikâyesi |
 
 **Önümüzdeki 2–3 ay için yapılacaklar:**
-1. GENIL: 3Ç ciro düşüşünün ve son 3 aydaki çöküşün nedenini KAP'ta araştır.
-2. FONET: dipnotta aktifleştirilen geliştirme giderini kontrol et.
-3. 4Ç26 sonuçları (Şubat–Mart 2027) şu dört veriyi teyit etmeli:
+1. 4Ç26 sonuçları (Şubat–Mart 2027) şu dört veriyi teyit etmeli:
    - EGPRO brüt marjı
    - EGEEN ve ACSEL'de ikinci güçlü çeyrek
    - BRISA'da kauçuk etkisi
-4. Ocak 2027'de TBORG için ÖTV, KIMMR için asgari ücret, GENIL için euro kuru güncellemesi kararlarını izle.
+2. GENIL: 4Ç26 bilançosunda Seleda'nın konsolidasyonuna, ortağa borcun (5 mrd TL) nasıl ödeneceğine ve 2027'de yeni ilişkili taraf işlemi olup olmadığına bak.
+3. FONET: 4Ç26'da aktifleştirilen tutarın dönemlik artışı. Bu tutar EFK artışından hızlı büyürse kalite sorunu derinleşir.
+4. Ocak 2027'de TBORG için ÖTV, KIMMR için asgari ücret kararlarını izle.
 
 **Yedekler (ISDMR, MEDTR, ENJSA, KONKA):** Bu analize alınmadı. EFK'sı artan MEDTR ve KONKA, 4Ç26 sonrasında aynı sorularla tekrar değerlendirilmeli.
 
+---
+
+## 11. Açık soruların araştırması (19.12.2026)
+
+### GENIL: düşüşün nedeni bulundu, tez zayıfladı
+
+**3Ç ciro düşüşü büyük ölçüde baz etkisi.** Çeyreklik satışlar (mn TL):
+
+| | 1Ç | 2Ç | 3Ç | 4Ç |
+|---|---|---|---|---|
+| 2025 | 5.704 | 5.982 | **6.942** | 5.218 |
+| 2026 | 7.483 | 7.354 | 5.705 | – |
+
+- 3Ç25, yılın en yüksek çeyreğiydi. 9A26'da ciro hâlâ 20,5 mrd TL ve geçen yılın üzerinde.
+- 3Ç26'da EFK yine de arttı (1.003'e karşı 692).
+- Ciro dalgalı, çünkü bir kısmı üç aylık Devlet Malzeme Ofisi (DMO) ihalelerine bağlı. Aralık 2026 ihalesinden 376 mn TL katkı açıklandı; bu satış da ilişkili taraf Salutem Ecza Deposu üzerinden geçiyor.
+- Sonuç: operasyonda çöküş yok.
+
+**Fiyattaki %58'lik düşüşün nedeni şirket dışı ve yönetişimle ilgili.** KAP'ta sırayla şunlar var:
+
+1. **21.09:** Şirket, SPK'nın yatırım fonlarına yönelik düzenlemeleri üzerine bir açıklama yaptı. Hiçbir fonun %3'ün üzerinde GENIL payı olmadığını söyledi. Tasfiye edilen fonlardaki paylar 12.11'de şirketçe geri alındı (4,61 TL'den). Yani payda fon kaynaklı zorunlu satış baskısı vardı.
+2. **2.10:** Yönetim kurulu üyesi Ali Göl'ün şahsi mal varlığına tedbir kararı konduğu açıklandı. 5.10'da istifa etti.
+3. **Eylül–Ekim:** Çok sayıda içeriden pay alım-satım bildirimi var. Ekim–Aralık arasında 10'dan fazla devre kesici bildirimi yapıldı.
+4. **13.11, kritik:** GENIL, hâkim ortak Abidin Gülmüş'ten Seleda Biyogaz'ın %81,4'ünü **5,03 mrd TL**'ye aldı.
+   - Seleda Kırklareli'nde. 4,27 MWe biyogaz ve güneş santrali ile yıllık 100 bin ton organik gübre kapasitesi var.
+   - Değerleme raporu 123 mn $ buldu. Bu, 4 MWe'lik bir santral ve gübre tesisi için çok yüksek görünüyor; bu benim yorumum, kıyaslama yapmadım.
+   - Ödeme nakit değil: bedel, ortağın şirketteki cari hesabına alacak yazılıyor. Yani GENIL artık hâkim ortağa 5 mrd TL borçlu.
+   - Tutar, şirketin piyasa değerinin yaklaşık %27'si (yaklaşık 4,5 mrd pay × 4,17 TL ≈ 18,8 mrd TL). Ana faaliyet olan ilaçla ilgisi yok.
+5. **Eylül:** Neo Auvra (dijital sağlık) payı %35'ten %77'ye çıkarıldı. Bu da ilişkili taraftan, değerleme raporu olmadan yapıldı.
+
+**Altı soru açısından:**
+- Kadirhan'ın 6. sorusu ("tezi ne bozar?") burada cevaplandı. İlaç operasyonu iyi, ama nakdin hâkim ortağa aktarılma riski somutlaştı.
+- Piyasa kâra değil, sermaye tahsisine ve yönetişime iskonto uyguluyor. Bu iskonto haklı.
+- Seleda'nın borcu eklenince FD/EFK yaklaşık 6,7'den yaklaşık 8'e çıkıyor.
+
+**Karar:** GENIL çekirdekten çıkarıldı, izlemeye alındı. Geri dönüş koşulu: 2027'de ilişkili taraf işlemlerinin durması ve ortağa olan 5 mrd TL borcun nakit yerine sermayeye çevrilmesi.
+
+### FONET: kârın önemli kısmı aktifleştirme
+
+Dipnot 2026/9'a göre şirket "Java tabanlı bulut HBYS" geliştirme harcamalarını aktifleştiriyor; bunlar personel maliyetleri. Aktifleştirilen tutarlar:
+
+| Dönem | Aktifleştirilen personel maliyeti | Yıllıklandırılmış |
+|---|---|---|
+| 2025 (12 ay) | 262 mn TL | 262 |
+| 9A26 | 315 mn TL | ~420 (+%60) |
+
+**Hesap** (dipnottaki net defter değerinden):
+- Bu varlığın 9A26 itfası yaklaşık 108 mn TL: 1.220 + 315 − 1.427.
+- Yani 9 ayda kâra net katkı yaklaşık +207 mn TL.
+- TTM'de net katkı kabaca 230–250 mn TL. Bu, 429 mn TL'lik EFK'nın **yarıdan fazlası**.
+- Aktifleştirme olmasaydı EFK yaklaşık 180–200 mn TL olurdu. FD/EFK 7'den yaklaşık 15'e çıkar.
+- Bu bir tahmin: 4Ç25 aktifleştirme ve itfa tutarları dipnotta ayrıca verilmiyor.
+
+**Değerlendirme:** Aktifleştirme muhasebe olarak meşru, VBTYZ ile aynı yöntem. Ama büyümenin bir kısmı muhasebe kaynaklı: aktifleştirme yılda %60 artarken itfa geride kalıyor. Gerçek test, yeni HBYS'nin satış getirmesi. Ciro 3Ç'de +%20 büyüdü, bu olumlu.
+
+**Karar:** FONET listede kalıyor, ama 7. sıradan 8. sıraya indi. "Ucuz büyüme" değil, "makul fiyatlı, yazılıma yatırım yapan şirket".
+
+### Not: düzeltilmesi gereken bir değerlendirmem
+
+İlk listede GENIL'i "en büyük asimetri" diye 3. sıraya koymuştum. Yalnızca finansallara bakarak böyle bir sonuca varmak, Kadirhan'ın TTRAK örneğindeki "ortamı okuma" adımını atlamaktı. KAP okununca tablo değişti. Bu, `ortam.csv` katmanının neden gerekli olduğunu gösteren bir örnek. GENIL'e −2 ve "izle" yazılması önerilir.
+
 **Doğrulanmamış noktalar:**
-- FONET'teki yatırım harcamasının aktifleştirilmiş yazılım olduğu bir çıkarım; dipnotta teyit edilmedi.
+- Seleda değerlemesinin "çok yüksek" olduğu, benim kurulu güce dayalı kaba yorumum. Değerleme raporunun eki okunmadı.
+- Abidin Gülmüş'ün Eylül–Ekim pay işlemlerinin yönü (alım mı satım mı) ekte; okunmadı.
+- FONET'in TTM net aktifleştirme etkisi tahmindir.
 - Efes'in −%14,3'lük rakamı Efes'in kendi hacmidir, toplam pazar değildir.
-- GENIL'in 3Ç ciro düşüşünün nedeni araştırılmadı.
 
 *Yatırım tavsiyesi değildir.*
