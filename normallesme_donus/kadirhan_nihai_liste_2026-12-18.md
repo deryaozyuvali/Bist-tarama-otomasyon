@@ -163,3 +163,48 @@ Nihai listenin 8 isminin 7'si bunlar. TBORG'u Astra'nın taraması ortam ve liki
   - TBORG: pay kazanımı kalıcı mı?
 - **1Ç27:** KIMMR asgari ücret testi.
 - **Görüşün değişirse:** `ortam.csv` dosyasına yaz, betiği tekrar çalıştır; liste senin görüşünle yeniden sıralanır.
+
+---
+
+## 6. Ek (19.12.2026): Astra'nın düzeltmeleri ve ortak çalışma listesi
+
+**Kâr tanımı düzeltmesi (Astra haklı).** Yukarıdaki FD/FVÖK çarpanlarında "finansman öncesi faaliyet kârı" kullanıldı. Bu ölçü yatırım faaliyetlerini ve iştirak sonuçlarını da içeriyor (sabit kıymet satış kârı, iştirak kâr/zararı, bazı şirketlerde fon getirisi). Şirketin asıl işi için doğru ölçü **esas faaliyet kârı (EFK)**:
+
+> EFK = çekirdek kâr + esas faaliyetlerden diğer gelir/giderler
+
+Bundan sonra üç ölçü birlikte okunacak.
+
+**Şirket bazında sonuçlar:**
+
+- **KIMMR (nihai listeden izlemeye):**
+  - 2026/9 dipnotunda "esas faaliyetlerden diğer giderler" içinde komisyon gideri var: 9A26'da 383,5 mn TL, 9A25'te 385,1 mn TL, 3Ç26'da 126,7 mn TL. Claude bu dipnotu doğruladı.
+  - Her yıl aynı büyüklükte tekrarlanan bu gider, bir perakendeci için büyük olasılıkla tahsilat ve kart komisyonu, yani işin olağan maliyeti.
+  - Astra'nın hesabıyla EFK ile FD/EFK ~21,6. "Ucuz dönüş" tezi bu haliyle geçerli değil.
+- **VBTYZ (elendi):** 3Ç26'da 141,9 mn TL geliştirme maliyeti aktifleştirilmiş (Astra dipnottan buldu). Şüphe teyit edildi.
+- **KONKA ve MEDTR (elenmiş → izleme):**
+  - KONKA: EFK artıyor. Finansman öncesi kârı düşüren, iştirak zararı.
+  - MEDTR: EFK artıyor. Finansman öncesi kârı düşüren, geçen yılın tek seferlik yatırım geliri.
+  - İkisinde de asıl iş iyileşiyor; elenme gerekçem yanlış ölçüye dayanıyordu.
+  - MEDTR'nin nakit kalitesi ve likidite sorunu ise duruyor.
+- **TBORG:**
+  - EFK ile FD/EFK 3,6, hâlâ ucuz.
+  - Düzeltme: "pazar %14,3 küçüldü" verisi, rakibin (Anadolu Efes) kendi Türkiye bira hacmi; pazarın tamamı için değil. Pay kazanımı tezi yön olarak geçerli ama sektör verisiyle teyit edilmeli.
+- **ACSEL:** Pozitif dönem oranı %80,95, yani %80 şartını geçiyor. Taramamızda çıkmamasının tek nedeni eski 2 milyar TL alt sınırıydı.
+- **AKCNS:** Astra'ya göre teklif sonrası Heidelberg payı %94,8 (bizim yazdığımız %90,17 teklif öncesi oranmış). Sonuç değişmiyor: özel durum.
+
+**İki modelin ortak Kadirhan çalışma listesi (10 şirket).** Bu bir yatırım listesi değil, araştırma listesi.
+
+| Şirket | Araştırılacak ana hipotez | Not |
+|---|---|---|
+| BRISA | Yenileme kanalında pay kazanımı ve finansman yükünün azalması | 4Ç'de EFK artmalı |
+| NUHCM | İnşaat talebi ve faiz döngüsü | |
+| EGPRO | Rekabet avantajı; marjın stok etkisi sonrası korunması | |
+| GENIL | Ürün karmasının kalıcı iyileşmesi | Lisans yoğunlaşması |
+| EGEEN | Yeni OEM sözleşmeleri, Avrupa ticari araç döngüsü | |
+| EREGL | Çelik fiyat-maliyet makası | Döngüsel |
+| TBORG | Pazar payı ve fiyatlama gücü | Fiili dolaşım %4,5 |
+| FONET | Yazılım birikiminin ölçeklenebilir kâra dönüşmesi | Normalleşme değil büyüme |
+| ACSEL | Zarardan kâra dönüşün kalıcılığı | "Dipten Dönüş" tipi |
+| KIMMR | Gerçek mağaza kârlılığı (komisyonlar dahil) | **Koşullu** |
+
+Koşullu yedekler: ISDMR, MEDTR, ENJSA, KONKA.
