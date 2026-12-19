@@ -215,7 +215,7 @@ Tablo için notlar:
 4. **13.11, kritik:** GENIL, hâkim ortak Abidin Gülmüş'ten Seleda Biyogaz'ın %81,4'ünü **5,03 mrd TL**'ye aldı.
    - Seleda Kırklareli'nde. 4,27 MWe biyogaz ve güneş santrali ile yıllık 100 bin ton organik gübre kapasitesi var.
    - Değerleme raporu 123 mn $ buldu. Bu, 4 MWe'lik bir santral ve gübre tesisi için çok yüksek görünüyor; bu benim yorumum, kıyaslama yapmadım.
-   - Ödeme nakit değil: bedel, ortağın şirketteki cari hesabına alacak yazılıyor. Yani GENIL artık hâkim ortağa 5 mrd TL borçlu.
+   - Ödeme nakit değil: bedel, ortağın şirketteki cari hesabıyla mahsup ediliyor. **Düzeltme (bölüm 12):** Ortak, şirkete zaten 3,11 mrd TL borçluydu. İşlem bu borcu kapatıyor; GENIL ortağa 5 mrd TL değil, kabaca 1,9 mrd TL borçlu kalıyor.
    - Tutar, şirketin piyasa değerinin yaklaşık %27'si (yaklaşık 4,5 mrd pay × 4,17 TL ≈ 18,8 mrd TL). Ana faaliyet olan ilaçla ilgisi yok.
 5. **Eylül:** Neo Auvra (dijital sağlık) payı %35'ten %77'ye çıkarıldı. Bu da ilişkili taraftan, değerleme raporu olmadan yapıldı.
 
@@ -256,4 +256,72 @@ Dipnot 2026/9'a göre şirket "Java tabanlı bulut HBYS" geliştirme harcamalar�
 - FONET'in TTM net aktifleştirme etkisi tahmindir.
 - Efes'in −%14,3'lük rakamı Efes'in kendi hacmidir, toplam pazar değildir.
 
+---
+
+## 12. Astra'nın çekirdek soru raporuyla karşılaştırma (19.12.2026)
+
+İki çalışma birbirinden bağımsız yapıldı ve ilk iki sırada aynı sonuca vardı: **NUHCM ve EGPRO**. Ayrıca ikimiz de şu üç noktada aynı yere vardık:
+- GENIL ilişkili taraf işlemi nedeniyle aşağı indi.
+- FONET aktifleştirme nedeniyle aşağı indi.
+- ACSEL teyit gerektiriyor.
+
+### Astra'nın eklediği ve kabul ettiğim bulgular
+
+| Kod | Bulgu | Etkisi |
+|---|---|---|
+| NUHCM | 3Ç'de ihracat −%47, yurt içi +%36; klinker kapasite kullanımı %97'den %90'a indi | Kâr artışının mekanizması belli oldu: daha kârlı iç pazara kayış. Tez güçlendi. |
+| BRISA | Banka faizi 635 mn TL düştü, ama sukuk ve tahvil gideri 405'ten 638 mn TL'ye çıktı. Net azalma 379 mn TL. | Benim tezim faaliyet marjına dayanıyordu. Astra'nınki ikinci bir kaldıraç ekliyor: finansman gideri düştükçe net kâr artar. |
+| EGEEN | Kontratlarda adet garantisi yok. 9A işletme nakdi −80 mn TL, yatırım sonrası −328 mn TL. | Aşağı indirdim. |
+| EREGL | Kapasite kullanımı %96. Kalan hacim artışı en fazla yaklaşık %4. 10x çarpan için marjın normalin %77'sine dönmesi gerekiyor. | Aşağı indirdim. |
+| ACSEL | Brüt kâr artışının yaklaşık %79'u mamul stok değişiminden geliyor. | Teyit gerekliliği daha da güçlendi. |
+| FONET | Son 9 ay bazında, yazılım harcaması gider yazılırsa EFK 266'dan yaklaşık 57 mn TL'ye iniyor. | Benim TTM tahminim (180–200) 4Ç25'in güçlü çeyreğini içeriyor. En son 9 ay bazında yıllık ekonomik EFK yaklaşık 75 mn TL, FD/ekonomik EFK yaklaşık 40. Benim "~15" rakamım iyimserdi. |
+
+### GENIL: Astra'nın uyarısını dipnotta doğruladım, tablo daha kötü çıktı
+
+GENIL 2026/9 dipnotu, ilişkili taraflar bölümü:
+
+| Kalem | 31.12.2025 | 30.09.2026 |
+|---|---|---|
+| Abidin Gülmüş'ten diğer alacak | 656 mn TL | **3.110 mn TL** |
+| İlişkili taraflardan ticari alacak (toplam) | 658 mn TL | **2.110 mn TL** |
+| – Gmr Pharma | 172 mn TL | 1.294 mn TL |
+| – Salutem Ecza Deposu | 455 mn TL | 594 mn TL |
+| Abidin Gülmüş'ün payı | %72,45 | **%61,79** |
+
+Bu ne anlama geliyor?
+1. **Hâkim ortak şirketten 9 ayda yaklaşık 2,45 mrd TL nakit çekmiş.** Seleda işlemi bu borcu, ortağın kendi şirketiyle kapatıyor. Yani akış şöyle: önce nakit çıkıyor, sonra ortağın şirketi ilişkili taraf değerlemesiyle nakit yerine geçiyor. Benim önceki "GENIL ortağa 5 mrd TL borçlu" ifadem yanlıştı. Doğrusu: ortağın 3,11 mrd TL'lik borcu kapanıyor, kalan ~1,9 mrd TL için GENIL borçlu.
+2. **Ortak 9 ayda yaklaşık 10,7 puan pay sattı.** Dipnotta bir satış "kısa vadeli nakit ihtiyacı" gerekçesiyle anılıyor.
+3. **İlişkili taraflara satışların alacağı 3 katına çıktı.** Gmr Pharma alacağı 7,5 katına çıktı. Yani büyümenin bir kısmı ilişkili dağıtım kanallarından geçiyor ve henüz tahsil edilmemiş.
+   - Bu, **ciro kalitesi sorusunu** da açıyor. Daha önce "operasyonda çöküş yok" demiştim; artık operasyonun kendisi de sorgulanmalı.
+4. **Seleda değerlemesi:** Daha önce, yalnızca 4 MWe kurulu güce bakarak "çok yüksek görünüyor" demiştim. Astra raporun ekini okumuş: değerin ana kaynağı gübre işi (2026'da 28 mn $, 2027'de 39 mn $ gelir tahmini) ve 2027 için +%51 gelir büyümesi varsayılıyor. Bu yüzden itiraz noktası "pahalı santral" değil, **iddialı büyüme varsayımı ve işlemin ilişkili tarafla yapılması**.
+
+**Karar:** GENIL `ortam.csv`'de −2 / izle olarak kalıyor. Bence bu artık "teyit gerekli" düzeyinde değil, **"kaçın"a yakın**. Astra 10. sırada tutuyor; ben listeden çıkarıyorum.
+
+### Astra'dan ayrıldığım noktalar
+
+1. **KIMMR (Astra 5., ben izleme):** Astra FD/çekirdek kâr 5,09 hesaplıyor. Ancak çekirdek kâr 383,5 mn TL'lik komisyon giderini dışarıda bırakıyor, oysa Astra bu giderin tekrarlayan bir gider olduğunu kendisi söylüyor. Tekrarlayan bir gideri dışlayan çarpan, sıralama için kullanılmamalı. EFK bazında çarpan 21,6.
+   - Astra'nın nakit akışı hesabı (kira anaparası sonrası 461 mn TL) olumlu ve doğru. Ama bunun 439 mn TL'lik gayrimenkul alımından önce mi sonra mı olduğu önemli; Astra'nın tablosunda sonra. Kabul ediyorum, KIMMR'yi "koşullu" düzeyine çıkarıyorum.
+2. **TBORG (Astra 3., ben 5.):** EFK marjı 3Ç'de %20,2'den %24,9'a çıktı; bu, fiyatlama gücüne dair iyi bir veri. Benim çekincem iki şey: Ocak ÖTV kararı ve %4,5 fiili dolaşım. Fark küçük, 4.'e çıkarıyorum.
+3. **EREGL:** Astra 8. sıraya koyuyor. Kapasite sınırı argümanını kabul ediyorum, ama EREGL listenin tek gerçekten likit hissesi. 6.'ya indiriyorum.
+
+### Ortak nihai sıralama (iki çalışmanın uzlaşısı)
+
+| Sıra | Kod | Mekanizma | Takip edilecek veri (4Ç26) |
+|---|---|---|---|
+| 1 | NUHCM | Satış büyümeden kâr artışı (iç pazara kayış) | Yurt içi pay, ton başına EFK |
+| 2 | EGPRO | Kâr düşse bile değerleme makul | Brüt marj ≥ %38, stok devir hızı |
+| 3 | BRISA | Pay kazanımı + finansman giderinin düşmesi | Kauçuk etkisi, sukuk/tahvil gideri |
+| 4 | TBORG | Zayıf tüketimde fiyatlama gücü | Ocak ÖTV, EFK marjı ≥ %22 |
+| 5 | KIMMR | Perakende dönüşü (koşullu) | 1Ç27 asgari ücret sonrası EFK |
+| 6 | EREGL | Çelik fiyatı ile hammadde maliyeti arasındaki makas | Ton başına FAVÖK, koruma önlemleri |
+| 7 | EGEEN | Yeni kontratlar (garantisiz) | İşletme nakdi, seri sipariş |
+| 8 | FONET | Yazılım yatırımının nakde dönmesi | Aktifleştirme / EFK oranı |
+| 9 | ACSEL | Stok dışı kâr | Stok değişimi hariç brüt kâr |
+| — | GENIL | Çıkarıldı | Ortağın şirketten nakit çekmesi, ilişkili kanaldan satışlar |
+
+**Doğrulanmamış noktalar:**
+- Astra'nın NUHCM, BRISA, EGEEN, EREGL ve ACSEL rakamlarını tek tek dipnotta kontrol etmedim. GENIL'i kontrol ettim ve doğru çıktı.
+- Abidin Gülmüş'ün 30.09 sonrasında şirketten ek nakit çekip çekmediğini bilmiyorum. Bu, 4Ç26 bilançosunda görülecek.
+
 *Yatırım tavsiyesi değildir.*
+
