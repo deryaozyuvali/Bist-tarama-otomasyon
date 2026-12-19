@@ -1,0 +1,197 @@
+# Kadirhan'ın altı çekirdek sorusu: ortak 10 şirketlik çalışma listesi
+
+**Tarih:** 19.12.2026. Fiyatlar 18.12.2026 kapanışıdır, finansallar 2026/9 dönemine aittir.
+**Kâr ölçüsü:** Ana ölçü esas faaliyet kârıdır (EFK, "Faaliyet Karı"). Finansman öncesi kâr yalnızca karşılaştırma için verilir.
+**Yatırım tavsiyesi değildir.**
+
+## Altı soru
+
+1. Piyasa bugün neden kötümser?
+2. Piyasa nerede yanılıyor olabilir?
+3. Hangi değişim kârı katlayabilir?
+4. Bu değişimin başladığını gösteren somut veri var mı?
+5. Normalleşmenin ne kadarı bugünkü fiyata dahil?
+6. Hangi gelişme tezi bozar?
+
+## Özet tablo
+
+Tutarlar mn TL'dir. "EFK 3Ç" sütunu 3Ç26 / 3Ç25 olarak okunur.
+
+| Kod | EFK TTM 26 | EFK TTM 25 | EFK 3Ç | 1y getiri | Zirveden | FD/EFK | Tez gücü |
+|---|---|---|---|---|---|---|---|
+| BRISA | 5.071 | 5.161 | 1.409 / 1.450 | −20% | −33% | ~5,5 | Orta-güçlü (beklemede) |
+| NUHCM | 2.650 | 2.976 | 1.150 / 822 | −23% | −49% | ~7,4 | Güçlü |
+| EGPRO | 3.633 | 1.983 | 997 / 541 | +25% | −33% | ~4,4 | Güçlü |
+| GENIL | 3.535 | 2.073 | 1.003 / 692 | −67% | −69% | ~6,7 | Güçlü ama ikili risk |
+| EGEEN | 445 | 867 | 427 / 263 | −46% | −50% | ~28 (TTM) / ~7 (normal) | Erken dönüş |
+| EREGL | 13.529 | 11.127 | 4.266 / 2.188 | +25% | −32% | ~19 | Döngüsel, teyitli |
+| TBORG | 8.705 | 9.770 | 3.988 / 3.109 | −31% | −38% | ~3,6 | Ucuz, katalizör zayıf |
+| FONET | 429 | 144 | 135 / 82 | +19% | −45% | ~7,1 | Büyüme, kalite sorusu |
+| ACSEL | 102 | 17 | 32 / −13 | −23% | −55% | ~9,4 | Küçük, erken |
+| KIMMR | 142 | −568 | 121 / 7 | −26% | −48% | ~21,6 | Koşullu |
+
+Tablo için notlar:
+- GENIL'in Şubat 2026'da %1400 bedelsizi oldu. Fiyat serisinin bedelsize göre düzeltilmiş olduğunu kontrol ettim; −67% gerçek bir düşüş.
+- FD/EFK değerleri Astra'nın hesabıdır ya da ona göre ayarlanmıştır. BRISA'da EFK ile finansman öncesi kâr neredeyse aynı. EREGL ve EGEEN'in çarpanı, FD/finansman öncesi değerinden çevrildi.
+
+---
+
+## 1. BRISA: kasıtlı küçülmenin ardındaki marj hikâyesi
+
+1. **Kötümserlik:** Ciro TTM'de yatay (52,2 mrd TL), 3Ç'de EFK %3 geriledi. Çin ithalatı artıyor, bayilerin alacakları zorlanıyor ve 4Ç26 ile 1Ç27'de kauçuk maliyeti baskı yapacak.
+2. **Yanılgı:** Piyasa yatay ciroyu talep kaybı olarak okuyor. Oysa şirket düşük marjlı orijinal ekipman (OE) kanalından bilinçli çıkıyor: payı 29,2'den 16,7'ye indi. Yenileme kanalında ise pay kazanıyor: binekte 26,8→29,5, ticaride 33,4→35,9, büyük jantta 19,5→23,2.
+3. **Katlayıcı:** Kauçuk maliyeti 2Ç27'den itibaren gevşerken fiyat artışlarının kalıcı olması gerekiyor. 3Ç'de %4–6 zam yapıldı, 4Ç için yaklaşık %5 daha planlanıyor. Bunlar kalıcı olursa brüt marj genişler.
+4. **Somut veri:** Pay kazanımı ve zamlar raporda yazılı. Marjdaki iyileşme ise henüz görünmüyor, rakamlar düz.
+5. **Fiyatlanma:** FD/EFK yaklaşık 5,5; PD/DD 0,68, medyanı 1,16. Serbest nakit akışı verimi yaklaşık %35. Dönüşün neredeyse hiçbir kısmı fiyatta değil.
+6. **Tezi bozan:** Yenileme kanalında pay kaybı ya da 2Ç27 sonrasında da süren marj daralması. Bayi alacaklarında karşılık artışı da tezi bozar.
+
+**Hüküm:** Zamanlama 2Ç27 sonuçlarına bağlı. Fiyat ucuz, ama sabırlı olmak gerekiyor.
+**Likidite:** Günlük hacim yaklaşık 9 mn TL, fiili dolaşım %9,8. İşlem yapmak zor.
+
+## 2. NUHCM: faiz indirimine bağlı opsiyon
+
+1. **Kötümserlik:** İnşaat faize duyarlı ve iç talep zayıf (PMI 46,8). TTM EFK %11 düştü; hisse zirvesinden %49 aşağıda.
+2. **Yanılgı:** Piyasa geçmiş TTM rakamına bakıyor, ama son çeyrek dönüşü gösteriyor: 3Ç EFK +%40 (1.150'ye karşı 822). Şirketin 5,5 mrd TL net nakdi var, borç riski yok.
+3. **Katlayıcı:** Faiz indirim döngüsü, kentsel dönüşüm ve deprem bölgesi talebi. Şirketin tek sahada en büyük klinker tesisi, kendi limanı ve hazır beton ağı var; bu, maliyet ve lojistik avantajı sağlıyor.
+4. **Somut veri:** Faaliyet kârı 3Ç'de güçlü yükseldi. Satış hacmi ise yatay: 5,7 mrd TL, %2 düşük. İyileşme hacimden değil fiyat ve marjdan geliyor.
+5. **Fiyatlanma:** FD/EFK yaklaşık 7,4; PD/DD 0,93, medyanı 1,56. Normalleşmenin küçük bir kısmı fiyatta.
+6. **Tezi bozan:** Faiz indiriminin durması, 2028 seçimi öncesinde sıkı para politikası ya da enerji maliyeti şoku.
+
+**Hüküm:** Listenin en temiz bilançolu döngüsel adayı.
+
+## 3. EGPRO: dönüş fiyata kısmen yansımış
+
+1. **Kötümserlik:** Konut ve tadilat talebi zayıf, ihracat %18 geriledi. Hisse zirvesinden %33 düştü.
+2. **Yanılgı:** EFK TTM 1.983'ten 3.633'e çıktı (+%83), 3Ç'de neredeyse iki katı oldu. Piyasa hâlâ bunu "PVC fiyatından gelen tek seferlik kazanç" diye okuyor olabilir.
+3. **Katlayıcı:** Kentsel dönüşümle pencere ve doğrama talebinin artması. Marka gücü de bir etken: Egepen, Winsa ve Pimapen'in her birinin yaklaşık 190–260 üretici bayisi var.
+4. **Somut veri:** Brüt marj %36'dan %40'a çıktı. Uyarı: stok devir hızı 8,6'dan 4,4'e düştü. Marjın bir kısmı ucuz alınmış PVC stokundan geliyor olabilir.
+5. **Fiyatlanma:** FD/EFK yaklaşık 4,4 ve şirketin net nakdi var. Hisse yıllık %25 yükseldi, yani dönüşün bir kısmı fiyatta. Yine de çarpan düşük.
+6. **Tezi bozan:** Stok etkisi geçince brüt marjın %36'nın altına inmesi, ya da Deceuninck'in (%86,9 pay) azınlık aleyhine bir işlem yapması.
+
+**Hüküm:** En kritik veri 4Ç26 brüt marjı; %38'in üzerinde kalırsa tez teyit olur.
+
+## 4. GENIL: piyasa en sert burada cezalandırdı
+
+1. **Kötümserlik:** Hisse bir yılda %67, üç ayda %58 düştü. İthal ruhsatlı ürünlerde yoğunlaşma riski var ve şirket bunu kendisi beyan ediyor. İlaç fiyatları euro kuruna bağlı. Net borç yaklaşık 5 mrd TL.
+2. **Yanılgı:** Operasyon büyüyor: EFK TTM +%71, 3Ç'de +%45. Satış kırılımı (9A26):
+   - NPP: 10,0 mrd TL (+%28)
+   - İthal ruhsatlı: 6,6 mrd TL (+%65)
+   - Medikal: 1,0 mrd TL
+3. **Katlayıcı:** Pfizer'ın Elelyso ve Besponsa ürünlerinde 1.5.2026'dan itibaren 5 yıllık dağıtım hakkı ve Meksika lisansı. Bir de beklenen euro kuru güncellemesi; reel TL değerlenmesi ilaç firmalarını en çok vuran etken.
+4. **Somut veri:** Sözleşmeler KAP'ta açıklandı ve satışa yansıyor. Ancak 3Ç ciro 5,7 mrd TL'ye geriledi (önceki yıl 6,9). Bu, son düşüşün açıklanmamış bir parçası.
+5. **Fiyatlanma:** FD/EFK yaklaşık 6,7; PD/DD 1,36, medyanı 4,6. Normalleşmenin neredeyse hiçbir kısmı fiyatta değil.
+6. **Tezi bozan:** Bir ana dağıtım sözleşmesinin kaybı, 3Ç ciro düşüşünün kalıcı olması ya da euro kuru güncellemesinin yapılmaması.
+   - **Açık soru:** 3Ç ciro neden düştü? Bu ve %58'lik üç aylık düşüşün nedeni KAP'ta ayrıca araştırılmalı. Bu soru cevaplanmadan pozisyon büyütülmemeli.
+
+**Hüküm:** Tipik bir Kadirhan asimetrisi, ama cevaplanmamış bir soru var.
+**Likidite:** Listenin en likit küçük-orta hissesi; günlük hacim yaklaşık 248 mn TL.
+
+## 5. EGEEN: kontrat kazanıldı, kâr henüz gelmedi
+
+1. **Kötümserlik:** TTM EFK %49 düştü. Ağır vasıta pazarında döngüsel dip var, ayrıca dizelden elektriğe geçiş riski ve müşteri yoğunlaşması var. Hisse bir yılda %46 düştü.
+2. **Yanılgı:** Dip geride kalmış olabilir. 3Ç EFK +%62 (427'ye karşı 263), USD satışlar 25,4'ten 41,9 mn $'a çıktı.
+3. **Katlayıcı:** İki uzun kontrat:
+   - ABD ticari araç OEM kontratı 2027–2035 dönemine uzatıldı.
+   - Yeni global OEM kontratı 2025–2034 dönemini kapsıyor.
+
+   ABD ağır vasıta döngüsü dönerse kâr eski seviyesine döner; TTM EFK 2025'te 867 mn TL idi.
+4. **Somut veri:** Tek bir güçlü çeyrek var. Teyit için ikinci bir çeyrek gerekiyor.
+5. **Fiyatlanma:** TTM bazında pahalı (FD/EFK yaklaşık 28), normal kâr bazında makul (yaklaşık 7). PD/DD 1,26, medyanı 3,56.
+6. **Tezi bozan:** 4Ç'te çeyreklik EFK'nın tekrar 200 mn TL'nin altına inmesi, ya da ana müşterinin elektrikli platforma geçip ürünü dışlaması.
+
+**Hüküm:** Erken bir aday. 4Ç26 sonucuyla teyit edilmeli.
+
+## 6. EREGL: döngü dönüyor, ama pahalı görünüyor
+
+1. **Kötümserlik:** Reel TL değerlenmesi, TMS 29'un metal sektöründeki marj etkisi (−9,9 puan), Çin çeliği, yaklaşık 51 mrd TL net borç ve yıllık 600–650 mn $ yatırım harcaması.
+2. **Yanılgı:** Ton başına FAVÖK üst üste 7 çeyrektir artıyor: 39 $'dan 100 $'a çıktı. 3Ç EFK neredeyse iki katı oldu (4.266'ya karşı 2.188). Kapasite kullanım oranı %96.
+3. **Katlayıcı:** Koruma önlemleri (anti-damping) ve AB'nin karbon sınır vergisinin (CBAM) Türk üreticisini AB'de göreceli olarak koruması.
+4. **Somut veri:** Güçlü. Hem ton başına kâr serisi hem çeyreklik EFK dönüşü teyitli.
+5. **Fiyatlanma:** TTM bazında FD/EFK yaklaşık 19. Ancak 3Ç yıllıklandırılırsa yaklaşık 10'a iner. PD/DD 0,63, medyanı 0,74. Normalleşmenin bir kısmı fiyatta: hisse yıllık %25 yükseldi.
+6. **Tezi bozan:** Koruma önlemlerinin çıkmaması ve ton başına FAVÖK'ün 70 $'ın altına geri dönmesi.
+
+**Hüküm:** Listenin en likit ve en teyitli hikâyesi, ama ucuzluk payı en az olanı.
+
+## 7. TBORG: çok ucuz ama katalizör yok
+
+1. **Kötümserlik:** ÖTV hektolitre başına 7.246,85 TL'ye çıktı. Bira hacmi daralıyor (Efes kendi Türkiye hacminde 3Ç'de −%14,3 açıkladı). TTM EFK %11 düştü.
+2. **Yanılgı:** 3Ç EFK +%28 (3.988'e karşı 3.109). Reklam yasağı olan bir düopolde fiyatlama gücü korunuyor. Şirketin 2,6 mrd TL net nakdi var.
+3. **Katlayıcı:** ÖTV artışlarının enflasyonun altında kalması ya da yurt dışı faaliyetlerin büyümesi. Bunun için somut bir işaret görmedim.
+4. **Somut veri:** Kısmi: tek çeyrekte marj iyileşmesi.
+5. **Fiyatlanma:** FD/EFK yaklaşık 3,6; serbest nakit akışı verimi %12. Kâr düşmeye devam etse bile ucuz.
+6. **Tezi bozan:** Ocak 2027 ÖTV artışının enflasyonun üzerinde olması, ya da Carlsberg'in (%95 pay) düşük fiyattan pay toplama veya pay çıkarma girişimi.
+   - Bu ikincisi aslında olumlu bir senaryo da olabilir.
+
+**Hüküm:** Değer hissesi, "normalleşme" hissesi değil.
+**Likidite:** Fiili dolaşım %4,5, günlük hacim yaklaşık 8 mn TL. Pozisyon küçük tutulmalı.
+
+## 8. FONET: büyüme gerçek, kalitesi sorgulanmalı
+
+1. **Kötümserlik:** Kamuya bağımlı bir sağlık bilişimi şirketi (hastane bilgi yönetim sistemleri). Sağlık bütçesindeki kısıtlar, ödeme gecikmesi ve ihale riski. Hisse zirvesinden %45 aşağıda.
+2. **Yanılgı:** EFK TTM 144'ten 429'a çıktı (yaklaşık 3 kat), ciro 842'den 1.234 mn TL'ye (+%47). Şirketin net nakdi var ve cari oranı 3,3.
+3. **Katlayıcı:** Bulut tabanlı (Java) hastane bilgi yönetim sistemine geçiş, e-sigorta ve kişisel sağlık kaydı projeleri. Şirketin Ar-Ge merkezi teşviki var; HBYS dışı ürünler için kurulan Pidata bağlı ortaklığı da bu tarafta.
+4. **Somut veri:** Kâr serisi güçlü. Ancak faaliyetten elde edilen nakdin yaklaşık %72'si yatırıma gidiyor; bunun aktifleştirilmiş yazılım geliştirme gideri olduğu tahmin ediliyor. Bu doğruysa kârın bir kısmı nakde dönmüyor demektir.
+5. **Fiyatlanma:** FD/EFK yaklaşık 7,1. Hisse yıllık %19 yükseldi, yani büyümenin bir kısmı fiyatta.
+6. **Tezi bozan:** Aktifleştirilen giderin, gider yazılmasa EFK'yı anlamlı ölçüde düşürecek büyüklükte çıkması, ya da büyük bir kamu sözleşmesinin bitmesi.
+   - **Kontrol edilmeli:** Dipnottaki "geliştirme maliyetleri" kalemi, VBTYZ'de yapılan kontrolün aynısı.
+
+**Hüküm:** Pozisyon büyütmeden önce aktifleştirme kontrolü yapılmalı.
+**Likidite:** Günlük hacim yaklaşık 48 mn TL, fiili dolaşım %60. Likidite sorunu yok.
+
+## 9. ACSEL: küçük bir CMC üreticisi, erken dönüş
+
+1. **Kötümserlik:** Çok küçük bir şirket (piyasa değeri yaklaşık 0,84 mrd TL). Kimya sektörü TMS 29'dan sert etkilendi (marj −7,7 puan), 3Ç ciro %9 düştü. Hisse zirvesinden %55 aşağıda.
+2. **Yanılgı:** Ciro düşerken EFK zarardan kâra döndü: 3Ç'de −13'ten +32 mn TL'ye, TTM'de 17'den 102 mn TL'ye. 21 dönemin 17'sinde kâr etmiş; geçmişi istikrarlı.
+3. **Katlayıcı:** Raporda yeni, yüksek kapasiteli bir kurutma sistemiyle kapasitenin artırıldığı ve enerji verimliliğinin yükseldiği yazıyor. Gıda tipi CMC için FSSC 22000 belgesi var (2025–2028), bu da daha yüksek fiyatlı gıda segmentine giriş sağlıyor. Şirket Verusa grubunda.
+4. **Somut veri:** Kâr dönüşü ve 165 mn TL faaliyet nakdi var. Kapasite artışının cirodaki etkisi henüz görünmüyor.
+5. **Fiyatlanma:** FD/EFK yaklaşık 9,4. Kârın kalıcı olduğu kanıtlanırsa ucuz, tek çeyreklik kâr ise değil.
+6. **Tezi bozan:** EFK'nın tekrar zarara dönmesi, ya da hammadde (selüloz) fiyatlarındaki artışın satış fiyatına yansıtılamaması.
+
+**Hüküm:** İzlenecek küçük bir pozisyon adayı. 4Ç26 ile teyit edilmeli.
+**Likidite:** Günlük hacim yaklaşık 15 mn TL.
+
+## 10. KIMMR (koşullu): perakende dönüşü mü, muhasebe etkisi mi?
+
+1. **Kötümserlik:** Zayıf iç talep, asgari ücret baskısı ve geçmiş zararlar (TTM EFK 2025'te −568 mn TL idi).
+2. **Yanılgı:** EFK artıya döndü (TTM 142, 3Ç 121 mn TL), FAVÖK TTM 1,7 mrd TL. PD/DD 0,43, medyanı 0,87. 142 mağazalık bir zincir defter değerinin altında işlem görüyor.
+3. **Katlayıcı:** Mağaza verimliliği ve komisyon giderlerinin azalması. Diğer faaliyet giderleri içindeki 383,5 mn TL'lik (9A26) komisyon yükü düşerse EFK anlamlı biçimde artar.
+4. **Somut veri:** Zayıf. Komisyon giderleri geçen yılla aynı (385,1'e karşı 383,5). Kârın bir kısmı faaliyet dışı kalemlerden geliyor (fon gelirleri 227,5 mn TL, kâr payı 184 mn TL). Şirket 439 mn TL'lik yatırım amaçlı gayrimenkul aldı; bu, sermayenin perakende dışına yöneldiğini gösteriyor.
+5. **Fiyatlanma:** Defter değeri bazında ucuz, ama FD/EFK 21,6 ile kâr bazında pahalı.
+6. **Tezi bozan:** 1Ç27'de asgari ücret artışından sonra EFK'nın yeniden zarara dönmesi.
+
+**Hüküm:** Koşullu kalmalı. Bu, normalleşme değil defter değeri hikâyesi. 1Ç27 sonucu belirleyici.
+
+---
+
+## Sonuç: altı soru sonrası sıralama
+
+| Sıra | Kod | Neden |
+|---|---|---|
+| 1 | NUHCM | Net nakit, teyitli 3Ç dönüşü, fiyat dipte, katalizör açık (faiz) |
+| 2 | EGPRO | En düşük çarpan, teyitli kâr; tek soru stok etkisi |
+| 3 | GENIL | En büyük asimetri, ama 3Ç ciro düşüşü cevaplanmalı |
+| 4 | BRISA | Ucuz, tez mantıklı, zamanlama 2Ç27 |
+| 5 | EREGL | En teyitli döngü, ucuzluk payı az |
+| 6 | TBORG | Değer hissesi, katalizör yok, sığ |
+| 7 | FONET | Büyüme güçlü, aktifleştirme kontrolü bekliyor |
+| 8 | EGEEN | Tek güçlü çeyrek; 4Ç'te teyit edilmeli |
+| 9 | ACSEL | Tek dönüş çeyreği; 4Ç'te teyit edilmeli |
+| 10 | KIMMR | Normalleşme değil, defter değeri hikâyesi |
+
+**Önümüzdeki 2–3 ay için yapılacaklar:**
+1. GENIL: 3Ç ciro düşüşünün ve son 3 aydaki çöküşün nedenini KAP'ta araştır.
+2. FONET: dipnotta aktifleştirilen geliştirme giderini kontrol et.
+3. 4Ç26 sonuçları (Şubat–Mart 2027) şu dört veriyi teyit etmeli:
+   - EGPRO brüt marjı
+   - EGEEN ve ACSEL'de ikinci güçlü çeyrek
+   - BRISA'da kauçuk etkisi
+4. Ocak 2027'de TBORG için ÖTV, KIMMR için asgari ücret, GENIL için euro kuru güncellemesi kararlarını izle.
+
+**Yedekler (ISDMR, MEDTR, ENJSA, KONKA):** Bu analize alınmadı. EFK'sı artan MEDTR ve KONKA, 4Ç26 sonrasında aynı sorularla tekrar değerlendirilmeli.
+
+**Doğrulanmamış noktalar:**
+- FONET'teki yatırım harcamasının aktifleştirilmiş yazılım olduğu bir çıkarım; dipnotta teyit edilmedi.
+- Efes'in −%14,3'lük rakamı Efes'in kendi hacmidir, toplam pazar değildir.
+- GENIL'in 3Ç ciro düşüşünün nedeni araştırılmadı.
+
+*Yatırım tavsiyesi değildir.*
