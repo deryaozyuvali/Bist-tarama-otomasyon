@@ -5,7 +5,7 @@ dip/zirve bilgisini ekler.
 Bu katman yayıncının yönteminde YOKTUR; kullanıcının eklemesidir [K]. Yayıncı
 fiyat grafiğine bakmaz ("varsayımlar doğruysa fiyat hareketi önemsizleşir").
 Katman bu yüzden kararı DEĞİŞTİRMEZ; yalnızca yöntemden geçenler arasında
-sıralama ve zamanlama için bilgi verir (bkz. METODOLOJI.md, bölüm 9).
+sıralama ve zamanlama için bilgi verir (bkz. METODOLOJI.md, bölüm 7).
 
     python temel_tarama/atl_katmani.py <atl_excel> [sonuc_klasoru]
 
@@ -13,8 +13,7 @@ Beklenen:
   <atl_excel>    İlk sayfada Hisse, Son Tarih, ATL Tarihi, ATL'ye Uzaklık,
                  ATH'ye Uzaklık, Veri Başlangıcı sütunları (uzaklıklar oran: 0,05 = %5).
                  Diğer sütunlar okunmaz.
-  sonuc_klasoru  mental_tarama_sonuc.csv, izleme_listesi.csv, toparlanan.csv
-                 (varsayılan: temel_tarama/sonuc)
+  sonuc_klasoru  mental_bist.csv (varsayılan: temel_tarama/sonuc)
 """
 
 import sys
@@ -32,6 +31,10 @@ ATL_SUTUNLARI = {
     "ATH'ye Uzaklık": "ath_uzaklik", "Veri Başlangıcı": "veri_baslangici",
 }
 OLUMLU = ("GEÇTİ", "SINIRDA", "TAKİP")
+LISTELER = ["ANA EVREN", "İZLEME", "TOPARLANAN", "KAYIT KISA", "FİNANSAL"]
+BASLIK = {"ANA EVREN": "Ana evren (5 yıl kâr ve temettü)", "İZLEME": "İzleme (5 yıl kâr, temettü eksik)",
+          "TOPARLANAN": "Toparlanan (TTM kârlı, geçmişte zarar yılı)", "KAYIT KISA": "Kayıt kısa (5 yıllık kâr kaydı yok)",
+          "FİNANSAL": "Finansal şablon (DD = PD)"}
 
 
 def atl_oku(yol: Path) -> pd.DataFrame:
@@ -49,19 +52,12 @@ def katman(u: float) -> str:
 
 
 def tarama_oku(sonuc: Path) -> pd.DataFrame:
-    a = pd.read_csv(sonuc / "mental_tarama_sonuc.csv", index_col=0)
-    a["liste"], a["grup"], a["olcu"], a["olcu_tipi"] = "ANA", "-", a["geri_odeme_yili"], "geri ödeme"
-    parcalar = [a]
-    for dosya, ad in [("izleme_listesi.csv", "İZLEME"), ("toparlanan.csv", "TOPARLANAN")]:
-        x = pd.read_csv(sonuc / dosya, index_col=0)
-        x["liste"] = ad
-        x["olcu_tipi"] = np.where(x["geri_odeme_yili"].isna(), "DD/kâr", "geri ödeme")
-        x["olcu"] = x["geri_odeme_yili"].fillna(x["dd_netkar"])
-        parcalar.append(x)
-    kol = ["liste", "grup", "sektor", "karar", "olcu", "olcu_tipi", "bayraklar"]
-    df = pd.concat([p[kol] for p in parcalar])
+    df = pd.read_csv(sonuc / "mental_bist.csv", index_col=0)
+    df["liste"] = df["segment"]
+    df["olcu_tipi"] = np.where(df["geri_odeme_yili"].isna(), "DD/kâr", "geri ödeme")
+    df["olcu"] = df["geri_odeme_yili"].fillna(df["dd_netkar"])
     df.index.name = "k"
-    return df
+    return df[["liste", "grup", "sektor", "karar", "olcu", "olcu_tipi", "bayraklar"]]
 
 
 def birlestir(tarama: pd.DataFrame, atl: pd.DataFrame) -> pd.DataFrame:
@@ -69,7 +65,8 @@ def birlestir(tarama: pd.DataFrame, atl: pd.DataFrame) -> pd.DataFrame:
     df["atl_katmani"] = df["atl_uzaklik"].apply(katman)
     df["kisa_gecmis"] = df["veri_baslangici"].dt.year > KISA_GECMIS_YIL
     df["olumlu"] = df["karar"].str.startswith(OLUMLU)
-    lsira = {"ANA": 0, "İZLEME": 1, "TOPARLANAN": 2}
+    df = df[df["liste"].isin(LISTELER)]
+    lsira = {s: i for i, s in enumerate(LISTELER)}
     ksira = {"DİPTE": 0, "YAKIN": 1, "UZAK": 2, "VERİ YOK": 3}
     df["_l"], df["_k"] = df["liste"].map(lsira), df["atl_katmani"].map(ksira)
     return df.sort_values(["_l", "_k", "atl_uzaklik"]).drop(columns=["_l", "_k"])
@@ -97,7 +94,7 @@ def rapor(df: pd.DataFrame, atl: pd.DataFrame, sonuc: Path, kapanis: str):
     md = [
         "# ATL katmanı: Mental Yatırım taramalarından geçenlerin altın bazında dibe uzaklığı",
         "",
-        "Metodoloji: [METODOLOJI.md](../METODOLOJI.md), bölüm 9. Fiyat verisi: altın (XAU) bazında, temettü düzeltmeli günlük seri, "
+        "Metodoloji: [METODOLOJI.md](../METODOLOJI.md), bölüm 7. Fiyat verisi: altın (XAU) bazında, temettü düzeltmeli günlük seri, "
         f"kapanış {kapanis}.",
         "",
         "**Bu katman yayıncının yönteminde yok; kullanıcının eklemesidir.** Kararı değiştirmez. "
@@ -112,9 +109,8 @@ def rapor(df: pd.DataFrame, atl: pd.DataFrame, sonuc: Path, kapanis: str):
         "- **Ölçü**: geri ödeme yılı; temettü vermeyenlerde DD / net kâr.",
         "",
     ]
-    for liste, baslik in [("ANA", "Ana tarama (5 yıl kâr ve temettü)"),
-                          ("İZLEME", "İzleme listesi (5 yıl kâr, temettü eksik)"),
-                          ("TOPARLANAN", "Toparlanan (son yıl kârlı, geçmişte zarar yılı)")]:
+    for liste in LISTELER:
+        baslik = BASLIK[liste]
         alt = ol[ol["liste"] == liste]
         sayi = alt["atl_katmani"].value_counts()
         md += [f"## {baslik}: {len(alt)} olumlu karar", "",

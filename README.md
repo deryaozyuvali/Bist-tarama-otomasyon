@@ -88,9 +88,7 @@ geçmiş tarihli bir taramaya da bakabilirsin.
 `temel_tarama/` klasörü teknik taramalardan bağımsızdır ve zamanlanmış çalışmaz.
 Düzeltilmiş Değer / Temettü yöntemine dayalı bir temettü-değerleme taraması içerir.
 
-- `temel_tarama/METODOLOJI.md`: üç videodan çıkarılan yöntem ve taramaya çevirisi
-- `temel_tarama/mental_tarama.py`: tarama scripti (Fintables'tan çekilmiş CSV klasörünü okur)
-- `temel_tarama/izleme_listesi.py`: 5 yıldır kârlı ama temettüsü eksik ya da hiç olmayanlar için takip listesi
-- `temel_tarama/toparlanan.py`: Son yıl kârlı ama 2021–2024'te zarar yılı olan şirketler (yayıncının yönteminde yok, takip amaçlı)
+- `temel_tarama/METODOLOJI.md`: dört videodan çıkarılan yöntem ve taramaya çevirisi
+- `temel_tarama/mental_bist.py`: yöntemi tüm BIST'e tek akışta uygular; her hisseyi bir segmente (ana evren, izleme, toparlanan, kayıt kısa, finansal, zararda) koyar (Fintables'tan çekilmiş CSV klasörünü okur)
 - `temel_tarama/atl_katmani.py`: Taramalardan geçenlere altın bazında dibe (ATL) uzaklık katmanı ekler; kararı değiştirmez (kullanıcı eklemesi)
 - `temel_tarama/sonuc/`: son çalıştırmanın türetilmiş sonuçları (ham veri repoya konmaz)

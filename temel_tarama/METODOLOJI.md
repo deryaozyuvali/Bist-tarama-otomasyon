@@ -1,6 +1,6 @@
 # Mental Yatırım metodolojisi: Düzeltilmiş Değer / Temettü
 
-Bu doküman, Mental Yatırım kanalının üç videosundan **yalnızca yayıncının anlattıkları** esas alınarak çıkarılmıştır:
+Bu doküman, Mental Yatırım kanalının dört videosundan **yalnızca yayıncının anlattıkları** esas alınarak çıkarılmıştır:
 
 - **Video 1:** Firma değeri / temettü, Gürsel örneği
 - **Video 2:** Canlı yayın; MSCI, temettü vermeyenler, kırmızı bayraklar
@@ -9,7 +9,7 @@ Bu doküman, Mental Yatırım kanalının üç videosundan **yalnızca yayıncı
 
 İşaretler:
 - **[Y]** Yayıncının doğrudan söylediği kural
-- **[V]** Yayıncının sayısını vermediği, taramayı mekanikleştirmek için seçilmiş varsayım. Bu parametreler `mental_tarama.py` içinden değiştirilebilir.
+- **[V]** Yayıncının sayısını vermediği, taramayı mekanikleştirmek için seçilmiş varsayım. Bu parametreler `mental_bist.py` içinden değiştirilebilir.
 - **[K]** Yayıncının yönteminde olmayan, kullanıcının eklediği katman. Kararı değiştirmez.
 
 ---
@@ -104,91 +104,98 @@ Yayıncıya göre pay kısmı, paydaya göre çok daha az tahmin gerektiriyor. "
 
 ---
 
-## 6. Taramaya çeviri (`mental_tarama.py`)
+## 6. Taramaya çeviri (`mental_bist.py`)
 
-Tarama karar vermez, **aday listesini daraltır**. Gerçek 10 yıllık projeksiyon ve yönetim değerlendirmesi elle yapılmalıdır.
+Tek script, tüm BIST'i (633 hisse) tek akışta işler. Tarama karar vermez, **aday listesini daraltır**. Gerçek 10 yıllık projeksiyon ve yönetim değerlendirmesi elle yapılmalıdır.
+
+### 6.1 Segmentler: her hisse tam olarak birine düşer
+
+Sıra önemlidir; ilk uyan segment geçerlidir.
+
+| Sıra | Segment | Tanım | Karar | Kaynak |
+|---|---|---|---|---|
+| 1 | **VERİ SORUNLU** | Piyasa değeri anormal (işlem görmeyen pay grubu) ya da kâr verisi yok | VERİ YOK | – |
+| 2 | **FİNANSAL** | Banka, sigorta, faktoring, leasing, varlık yönetimi şablonu. Nakit ve borç işin kendisi olduğu için DD = PD; bankalarda kâr = "Grubun kârı" | TAKİP / SINIRDA | [V] |
+| 3 | **ZARARDA** | TTM ana ortaklık kârı ≤ 0 | ELENDİ | [Y] |
+| 4 | **KAYIT KISA** | 2021–2025 yıllık kâr kaydı eksik (yeni halka arz). 5 yıl kuralı doğrulanamaz | TAKİP / SINIRDA | [V] |
+| 5 | **TOPARLANAN** | 2021–2025'te en az bir zarar yılı (2025 dahil). 3+ zarar yılı en fazla SINIRDA | TAKİP / SINIRDA | [V] |
+| 6 | **ANA EVREN** | 2021–2025 her yıl kâr ve 2022–2026 her yıl nakit temettü. **Yayıncının evreni** | GEÇTİ / SINIRDA / GEÇMEDİ | [Y] |
+| 7 | **İZLEME** | 2021–2025 her yıl kâr, temettü serisi eksik | TAKİP / SINIRDA | [Y] + [V] |
+
+Yalnızca ANA EVREN "GEÇTİ" alabilir. Diğer segmentler yayıncının ölçüsüne göre alım adayı değildir, en fazla takip adayıdır.
+
+### 6.2 Temettü grupları (her segmentte)
+
+2026'da biten kesintisiz ödeme serisine göre (pencere 2022–2026):
+
+| Grup | Tanım | Taban temettü | Büyüme | Nakit katsayısı |
+|---|---|---|---|---|
+| **Düzenli (5/5)** | 5 yılın hepsinde ödeme | 2026 | 2022–23 → 2025–26, −%10…+%15 | Dağıtım oranına göre |
+| **Yeni düzenli** | Seri ≥ 3 yıl | 2026 | Kısa kayıttan, aynı sınırlar | Dağıtım oranına göre |
+| **Yeni başlayan** | Seri 2 yıl, öncesinde ödeme yok | 2026 | 0 | 0,5 |
+| **İlk temettü** | Yalnızca 2026 | 2026 | 0 | 0,5 |
+| **Düzensiz** | Seri kırılmış | 5 yıllık ortalama (sıfırlar dahil) | 0 | 0,5 |
+| **Hiç vermemiş** | Ödeme yok | – | – | 0,1 [Y: "10'u 1 sayarım"] |
+
+Hiç vermemişlerde geri ödeme hesaplanamaz; DD / çekirdek kâr gösterilir (kârın tamamı dağıtılsa kaç yıl). ≤ 10 ise TAKİP.
+
+**Not (iskonto):** Büyüme yokken %8 iskontoyla sonsuz temettü akışının bugünkü değeri tabanın 12,5 katıdır. Bu yüzden büyümesiz gruplarda DD / taban temettü > 12,5 olan şirket hiçbir ufukta geri ödeme yapamaz ve ">40" görünür.
+
+### 6.3 Hesap adımları
 
 | Adım | Uygulama | Kaynak |
 |---|---|---|
-| **Temettü verisi** | Tarama gününe kadar ödenenler + aynı takvim yılı içinde ödenmek üzere **açıklanmış** olanlar. Sonraki yıla tarihli açıklamalar o yıla aittir, dahil edilmez. | [V] |
-| **Evren** | 2022–2026 takvim yıllarının her birinde nakit temettü **ve** 2021–2025 her yıl ana ortaklık kârı > 0. Standart şablon; banka, sigorta ve faktoring hariç. | [Y] |
-| **Hisse sayısı** | PD'den geri alınmış payların maliyet değeri düşülür. Maliyet adet vermediği için bu bir alt sınır düzeltmesidir; bayrakla işaretlenir. | [Y] + [V] |
-| **FD** | PD − nakit + Fintables "Toplam Finansal Borçlar". Bu kalem kiralama yükümlülüklerini de içerir, bu yüzden FD biraz yüksek çıkar. | [Y] |
-| **DD: nakit** | Katsayı, nakit temettü / önceki yıl kârı oranına göre: ≥%40 → 0,95; %20–40 → 0,90; <%20 → 0,50 | [V] |
-| **DD: finansal yatırımlar** | Nakit katsayısının %80'i ile düşülür. PD'nin %30'unu aşıyorsa karar, finansal yatırımlar hiç düşülmeden verilir (iştirak payı ya da müşteri varlığı olabilir). | [V] |
-| **DD: borç** | Net borç / TTM kâr > 3 ise ×1,2; > 5 ise ×1,5 | [V] |
-| **DD: konsolidasyon** | Azınlık payları eklenir (konsolide nakit ve borcun azınlığa düşen kısmı) | [V] |
-| **DD: stok ve alacaklar** | Mekanik düzeltme yapılmaz, elle incelenir | – |
-| **Payda** | 2026 temettüsü (USD, ödeme ayının kuruyla), 2022–23 ortalamasından 2025–26 ortalamasına USD büyüme (yıllık −%10…+%15 ile sınırlı), %8 ile indirgenir | [Y] mantık, [V] sayılar |
-| **Geri ödeme yılı** | DD'nin indirgenmiş temettülerle kaç yılda geri ödendiği. ≤10 GEÇTİ, 10–15 SINIRDA, >15 GEÇMEDİ. TTM ana ortaklık kârı ≤ 0 ise ELENDİ. | [Y] |
-| **Fiyat/Değer** | DD / (10 × TTM kâr). Örnekte nakit ≈ borç olduğu için fiyat yerine DD kullanılır. | [Y] 10×kâr, [V] DD ile kıyas |
-| **Satış bölgesi** | Fiyat/Değer ≥ 1,50 → %50 sat; ≥ 1,60 → %80; ≥ 1,65 → tamamı. Elde olmayan hisse için "değerinin çok üstünde" anlamına gelir. Karar sütununu değiştirmez. | [Y] |
-| **Alarm** | TTM kâr (USD) bir önceki yıla göre yarıya düştüyse ya da zarara döndüyse; 2026 temettüsü (USD) 2025'e göre yarıya düştüyse. Beklenti yerine geçen yıl kullanılır. Karar sütununu değiştirmez; üç taramada da gösterilir. | [Y] mantık, [V] beklenti vekili ve temettü eşiği |
-| **Süreklilik vekili** | 2021–25 en düşük USD kâr, medyanın dörtte birinin altındaysa "kâr dalgalı" bayrağı. Gerçek süreklilik (hendek) elle değerlendirilir. | [Y] mantık, [V] eşik |
-| **Bayraklar** | 2026'da zararlı çeyrek; TTM zarar; faaliyet nakit akışı / kâr < 0,5 ("para nerede?"); diğer alacaklar > kâr (ilişkili taraf vekili); net borç / kâr > 3; bedelli sermaye artırımı; geri alınmış pay; holding ya da aracı kurum (elle); dağıtım > kârın 1,2 katı | [Y] mantık, [V] eşikler |
+| **Temettü verisi** | 2022–2026 takvim yılları. 2026 için Aralık içinde ödenmek üzere açıklananlar dahil, 2027 tarihliler hariç. USD'ye ödeme ayının ortalama kuruyla çevrilir. | [V] |
+| **Hisse sayısı** | PD'den geri alınmış payların maliyet değeri düşülür (alt sınır düzeltmesi). | [Y] + [V] |
+| **FD** | PD − nakit + "Toplam Finansal Borçlar" (kiralama dahil; ayrılamıyor). | [Y] |
+| **DD: nakit** | Katsayı (düzenli ve yeni düzenli): dağıtım ≥%40 → 0,95; %20–40 → 0,90; <%20 → 0,50. Diğer gruplar tablodaki gibi. | [V] |
+| **DD: finansal yatırımlar** | Nakit katsayısının %80'i ile düşülür. PD'nin %30'unu aşıyorsa hiç düşülmez. | [V] |
+| **DD: borç** | Net borç / TTM kâr > 3 ise ×1,2; > 5 ise ×1,5. | [V] |
+| **DD: konsolidasyon** | Azınlık payları eklenir. | [V] |
+| **Çekirdek kâr** | Nakit akış tablosundaki duran varlık satış kazancı TTM kârın %25'ini aşıyorsa kârdan düşülür. Değer, DD/kâr ve sürdürülebilirlik tavanı çekirdek kârla hesaplanır. Düzeltme vergi öncesi bir kalem olduğu için yaklaşıktır. ELENDİ kararı raporlanan kârla verilir. | [Y] mantık ("net kâr makyajlanabilir"), [V] eşik |
+| **Sürdürülebilirlik tavanı** | Taban temettü (USD), çekirdek TTM kârı (USD) aşamaz. Kârdan fazla dağıtılan kısmın tekrarlanmayacağı varsayılır. | [Y] mantık ("bir seferlik temettüyü yüksek gösterebilirsin, 10 yıl yapamazsın"), [V] kural |
+| **Geri ödeme yılı** | DD (USD), tabandan başlayıp büyüyen ve %8 ile indirgenen temettülerle kaç yılda geri ödenir. ≤10 GEÇTİ/TAKİP, 10–15 SINIRDA. | [Y] |
+| **DD temettü verimi** | Taban temettü / DD. Video 4'teki "alternatiflere bak" karşılaştırması için (mevduat, Eurobond). | [Y] mantık |
+| **Fiyat/Değer ve değer bölgesi** | DD / (10 × çekirdek TTM kâr). ≤0,75: kârın 5–7,5 katı, yeniden yatırım bölgesi; <1: değerin altında; 1–1,5: değerde, alternatiflere bak; ≥1,50 %50 sat; ≥1,60 %80; ≥1,65 tamamı. Kararı değiştirmez. | [Y] |
+| **Alarm** | TTM kâr (USD) geçen yılın yarısına düştüyse ya da zarara döndüyse; 2026 temettüsü (USD) 2025'in yarısına düştüyse. Kararı değiştirmez. | [Y] mantık, [V] beklenti vekili |
+| **Süreklilik** | 2012–2026 arasında temettü verilen yıl sayısı gösterilir; 10'un altı bayraklanır. Ayrıca 2021–25 en düşük USD kâr medyanın dörtte birinin altındaysa "kâr dalgalı". Gerçek süreklilik (hendek) elle değerlendirilir. | [Y] (Video 4: en az 10, tercihen 15 yıl), [V] eşikler |
+
+**Bayraklar** [Y] mantık, [V] eşikler: zarar yılları; 2026'da zararlı çeyrek; faaliyet nakit akışı / kâr < 0,5 ("para nerede?"); diğer alacaklar > kâr (ilişkili taraf vekili); net borç / kâr > 3; yıllık kira ödemesi finansal borcun %15'inden büyük (borcun önemli kısmı kiralama olabilir, FD ve DD şişkin); tek seferlik varlık satış kazancı; 2022 sonrası bedelli artırım (yıllarıyla); geri alınmış pay; holding, aracı kurum ya da büyük azınlık payı (elle); finansal yatırımlar büyük; dağıtım > kârın 1,2 katı; taban temettü kârla sınırlandı; temettü sıçraması (2026 temettüsü 2022–25 ortalamasının 4 katından fazla, tek seferlik olabilir); temettü geçmişi kısa; son bilanço 2026/9'dan eski.
+
+**Temiz adaylar** (raporun başında): GEÇTİ ya da TAKİP, temettü ödeyen, alarm yok, Fiyat/Değer < 1, en fazla bir bayrak. Elle incelemenin başlangıç listesidir, alım listesi değil.
+
+### 6.4 Önceki sürüme göre değişenler
+
+Videolar parça parça geldiği için ilk sürümde üç ayrı script vardı ve bazı şirketler hiçbir listeye girmiyordu. Tek akışa geçerken giderilenler:
+- 5 yıldan kısa kâr kaydı olanlar sessizce düşüyordu → **KAYIT KISA** segmenti.
+- 2025 zararlı ama TTM kârlı şirketler (ör. ALFAS) iki listenin arasında kalıyordu → TOPARLANAN artık 2021–2025'e bakıyor.
+- Banka, sigorta, faktoring ve leasing hiç raporlanmıyordu → **FİNANSAL** segmenti (kaba, PD bazlı).
+- Kârından fazla temettü dağıtanlar (AFYON, NUHCM) tabanı şişiriyordu → **sürdürülebilirlik tavanı**.
+- Varlık satış kârı (PLTUR, HLGYO, LKMNH) değeri ucuz gösteriyordu → **çekirdek kâr** ve **temettü sıçraması** bayrağı.
+- Kiralama yükü ve bedelli artırım yalnızca bazı listelerde vardı → tüm evrende.
+- Video 4'ün süreklilik koşulu yalnızca kâr dalgalılığıyla vekilleniyordu → 15 yıllık temettü geçmişi eklendi.
+- Video 4'ün "değerde alternatiflere bak" ve "5–7,5× kâra yeniden yatır" kuralları → değer bölgesi sütunu.
 
 ### Bilinen sınırlar
-- **Kiralama yükümlülükleri** standart veride finansal borçtan ayrılamıyor. Kesin hesap için KAP dipnotlarından ayrıştırılmalı.
-- **İlişkili taraf alacakları** standart veride yok. "Diğer alacaklar" yalnızca kaba bir vekil.
-- **İmtiyazlı paylar ve yönetim dürüstlüğü** taranmıyor, elle bakılmalı.
+- **Kiralama yükümlülükleri** standart veride finansal borçtan ayrılamıyor; yalnızca bayraklanıyor.
+- **İlişkili taraf alacakları** standart veride yok. "Diğer alacaklar" kaba bir vekil.
+- **İmtiyazlı paylar ve yönetim dürüstlüğü** taranmıyor.
 - **Mevsimsellik** ayrıca ele alınmadı; TTM kâr kullanıldı.
-- **Enflasyon muhasebesi (TMS 29):** TRY kârlar yeniden ifade edilmiş tutarlar. Dağıtım oranında temettü nominal, kâr yeniden ifade edilmiş olduğundan oran yaklaşık.
+- **Enflasyon muhasebesi (TMS 29):** TRY kârlar yeniden ifade edilmiş tutarlar; dağıtım oranı yaklaşık. 2022–2023 zararlarının bir kısmı TMS 29 geçişinden kaynaklanıyor olabilir.
+- **Büyüme sınırı:** Düzenli ödeyenlerin çoğu +%15 tavanına dayanıyor; TL→USD dönüşümü ve temettüye geçiş etkisi kısa kayıtta büyümeyi şişiriyor. Sonuçlar bu varsayıma duyarlı.
+- **Finansal segment** gerçek bir DD hesabı değildir; özsermaye kârlılığı ve sermaye yeterliliği elle incelenmeli.
 - **Geçmiş temettü büyümesi gelecek tahmini değildir.** Yayıncının istediği, iş modelinden kurulan bir 10 yıllık projeksiyon.
 
 ### Çalıştırma
 ```
-python temel_tarama/mental_tarama.py <veri_klasoru> [cikti_klasoru]
+python temel_tarama/mental_bist.py <veri_klasoru> [cikti_klasoru]
+python temel_tarama/atl_katmani.py <atl_excel> [cikti_klasoru]   # isteğe bağlı [K]
 ```
-Veri Fintables'tan çekilir: hisse_senetleri, finansal tablo kalemleri, temettüler, USDTRY ve sermaye artırımları. Ham veri lisans gereği repoya konmaz. Sonuçlar `temel_tarama/sonuc/` altına yazılır.
+Veri Fintables'tan çekilir: hisse_senetleri, finansal tablo kalemleri (bilanço, gelir, nakit akış), temettüler (2012–2026), USDTRY ve sermaye artırımları. Beklenen dosyalar script başında listelidir. Ham veri lisans gereği repoya konmaz. Sonuçlar `temel_tarama/sonuc/mental_bist.md` ve `.csv`'ye yazılır.
 
 ---
 
-## 7. İzleme listesi: temettüsü eksik ya da hiç olmayan kârlı şirketler (`izleme_listesi.py`)
-
-Yayıncının 5 yıl kuralı bu şirketleri ana taramadan çıkarır. Onun ölçüsüne göre bunlar **alım adayı değil**, en fazla takip adayıdır. [Y]
-- "Hiç dağıtmamış şirketlerin temettüye geçme oranı yüksek değil."
-- "Dağıtmazlarsa kurduğun bütün sistem gider."
-- "Bir seferlik temettüyü yüksek gösterebilirsin, 10 yıl boyunca yapamazsın."
-
-**Evren:** 2021–2025 her yıl ana ortaklık kârı > 0, ama 2022–2026'da 5 yılın her birinde temettü yok. Standart şablon.
-
-| Grup | Tanım | Uygulama |
-|---|---|---|
-| **Yeni düzenli** | 2026'da biten kesintisiz ödeme serisi ≥ 3 yıl | Ana yöntem. Büyüme kısa kayıttan hesaplanır (−%10…+%15 sınırı) [V] |
-| **Yeni başlayan** | 2025 ve 2026'da ödemiş, 2022–2024'te ödeme yok | Taban = 2026 temettüsü, büyüme yok, nakit ×0,5 [V] |
-| **İlk temettü** | Yalnızca 2026'da ödemiş ya da açıklamış | Taban = 2026 temettüsü, büyüme yok, nakit ×0,5. Tek temettü güven vermez. [V] |
-| **Düzensiz** | Seri kırılmış: arada boş yıl var ya da 2026'da ödeme yok | Taban temettü = 5 yıllık ortalama (sıfırlar dahil), büyüme yok, nakit ×0,5 [V] |
-
-Gruplar sabit yıl aralıklarına göre değil, **2026'da biten kesintisiz ödeme serisine** göre belirlenir. Böylece her şirket tam olarak bir gruba düşer (önceki sürümde 2025'te başlayıp 2026'da devam edenler yanlışlıkla "düzensiz" sayılıyordu).
-
-**Not (iskonto):** Büyüme yokken %8 iskontoyla sonsuz temettü akışının bugünkü değeri tabanın 12,5 katıdır. Bu yüzden büyümesiz gruplarda DD / taban temettü > 12,5 olan şirket hiçbir ufukta geri ödeme yapamaz ve ">40" görünür.
-| **Hiç vermemiş** | 2022–2026 arasında hiç nakit temettü yok | Nakit ×0,1 [Y: "10'u 1 sayarım"]. Geri ödeme hesaplanamaz; DD / net kâr gösterilir (kârın tamamı dağıtılsa kaç yıl) |
-
-**Kararlar**
-- **TAKİP:** Geri ödeme ≤ 10 yıl; hiç vermemişlerde DD / net kâr ≤ 10.
-- **SINIRDA:** Geri ödeme 10–15 yıl.
-
-**Ek bayrak:** Dağıtım > kârın 1,2 katı. Tek seferlik yüksek temettü olabilir.
-
-**Not:** Yeni düzenlilerin çoğu +%15 büyüme sınırına dayanıyor; kısa kayıtta TL→USD dönüşümü ve temettüye geçiş etkisi büyümeyi şişiriyor. Bu gruptaki sonuçlar büyüme varsayımına çok duyarlı.
-
-## 8. Toparlanan şirketler (`toparlanan.py`) [V]
-
-**Bu bölüm yayıncının yönteminde yoktur; benim eklememdir.** Yayıncının evreni 5 yıl kesintisiz kâr ister. Ardışık zarar ve bedelli artırım onun kırmızı bayraklarıdır. Bu liste, zarardan çıkmış şirketlerin gözden kaçmaması için yalnızca takip amaçlıdır.
-
-**Evren:** 2025 yıllık ve son 12 ay ana ortaklık kârı > 0, 2021–2024'te en az bir zarar yılı, standart bilanço şablonu.
-
-**Hesap:** İzleme listesiyle aynı (bölüm 7): temettü serisine göre gruplar, aynı nakit ve borç katsayıları. 2022–2026'nın her yılında temettü ödemiş olanlar ayrı bir **Düzenli (5/5)** grubunda gösterilir.
-
-**Ek bayraklar ve kural:**
-- Zarar yılı sayısı ve yılları.
-- 2022 sonrası bedelli sermaye artırımı.
-- Son bilanço 2026/9'dan eskiyse belirtilir.
-- 2021–2024'te 3 ya da daha fazla zarar yılı olan şirket en fazla **SINIRDA** alır.
-
-**Uyarı:** 2022–2023 zararlarının bir kısmı enflasyon muhasebesine (TMS 29) geçişten kaynaklanıyor olabilir; bu, faaliyet zararıyla aynı şey değildir. Zarar yıllarını tek tek incelemek gerekir.
-
-## 9. ATL katmanı (`atl_katmani.py`) [K]
+## 7. ATL katmanı (`atl_katmani.py`) [K]
 
 **[K] = kullanıcının eklemesi.** Bu katman yayıncının yönteminde yoktur. Yayıncı fiyat grafiğine bakmaz: "Varsayımlar doğruysa fiyat hareketi önemsizleşir", "alır almaz yarıya düşse bile rahat olunacak alımlar yapılır." Bu yüzden katman **kararı değiştirmez**; yalnızca yöntemden geçen (GEÇTİ / SINIRDA / TAKİP) şirketler arasında sıralama ve zamanlama bilgisi verir.
 
@@ -206,4 +213,4 @@ Gruplar sabit yıl aralıklarına göre değil, **2026'da biten kesintisiz ödem
 
 **Uyarı:** Altının güçlü yükseldiği dönemlerde hisselerin çoğu aynı anda dibe yaklaşır (14.12.2026'da 623 hissenin 397'si dibini 2026'da yapmış, medyan uzaklık %29). Dibe yakınlık bu yüzden piyasa geneline göre okunmalıdır.
 
-**Çalıştırma sırası:** Önce `mental_tarama.py`, `izleme_listesi.py` ve `toparlanan.py`; sonra `atl_katmani.py <atl_excel>`.
+**Çalıştırma sırası:** Önce `mental_bist.py`, sonra `atl_katmani.py <atl_excel>`.
