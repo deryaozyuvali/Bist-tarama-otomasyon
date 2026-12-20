@@ -14,6 +14,12 @@ Her hisse tam olarak bir segmente düşer:
   VERİ SORUNLU  Piyasa değeri ya da kâr verisi kullanılamaz
 
     python temel_tarama/mental_bist.py <veri_klasoru> [cikti_klasoru]
+    python temel_tarama/mental_bist.py --yayinci <veri_klasoru> [cikti_klasoru]
+
+--yayinci: yalnızca videolarda anlatılanlar. Benim eklediğim segmentler, gruplar,
+sürdürülebilirlik tavanı, çekirdek kâr ve ek bayraklar kapanır; yalnızca yayıncının
+evreni raporlanır (sonuc/mental_bist_yayinci.md). Karar geçmiş temettü büyümesiyle
+verilir, büyümesiz geri ödeme yanında gösterilir.
 
 Beklenen dosyalar (veri_klasoru içinde):
   bist.csv            k,sab,sektor,pd,fiyat,donem,nakit,fin_yat,fin_borc,net_borc,geri_alinan,
@@ -69,6 +75,7 @@ BAYRAK_SATIS_KAZANC = 0.25   # [V] duran varlık satış kazancı / kâr: tek se
 BAYRAK_DAGITIM = 1.2         # [V] dağıtım > kârın 1,2 katı
 TEM_SICRAMA = 4.0            # [V] 2026 temettüsü 2022-25 ortalamasının 4 katı -> tek seferlik olabilir [Y mantık]
 ZARAR_SINIRI = 3             # [Y] arka arkaya 3-5 yıl zarar -> en fazla SINIRDA
+YAYINCI = False              # --yayinci: yalnızca videolarda anlatılanlar (bkz. yayinci_modu)
 PD_ANORMAL = 5e13            # piyasa değeri bundan büyükse veri hatası (işlem görmeyen pay grubu)
 ELLE_SEKTORLER = {"Holding", "Aracı Kurum"}
 FINANSAL_SABLON = {"bank", "insurance", "factoring", "leasing", "asset_management", "doco"}
@@ -212,7 +219,7 @@ def hesapla(b, t, gecmis, bedelli, fx) -> pd.DataFrame:
     # --- Kâr: çekirdek (tek seferlik satış kazancı hariç) [V] ---
     df["satis_kazanc"] = (-df["satis_kazanc_ttm"]).clip(lower=0)          # negatif düzeltme = kazanç
     df["satis_kazanc_pay"] = np.where(df["np_ttm"] > 0, df["satis_kazanc"] / df["np_ttm"], 0)
-    df["np_cekirdek"] = np.where(df["satis_kazanc_pay"] > BAYRAK_SATIS_KAZANC,
+    df["np_cekirdek"] = np.where((df["satis_kazanc_pay"] > BAYRAK_SATIS_KAZANC) & (not YAYINCI),
                                  df["np_ttm"] - df["satis_kazanc"], df["np_ttm"])
     df["kar_ttm_usd"] = df["np_cekirdek"] / kttm
 
@@ -230,7 +237,7 @@ def hesapla(b, t, gecmis, bedelli, fx) -> pd.DataFrame:
     taban = np.where(df["grup"] == "DÜZENSİZ", df[usd_kol].mean(axis=1), df[f"tem_usd_{BUGUN_YIL}"])
     # Sürdürülebilirlik tavanı [V]: kârdan fazla dağıtılan kısım tekrarlanmaz varsayılır
     tavan = df["kar_ttm_usd"].clip(lower=0).fillna(0)
-    df["taban_kirpildi"] = (taban > tavan) & (taban > 0)
+    df["taban_kirpildi"] = (taban > tavan) & (taban > 0) & (not YAYINCI)
     df["tem_taban_usd"] = np.where(df["taban_kirpildi"], tavan, taban)
     onceki = df[[f"tem_usd_{y}" for y in YILLAR_TEM[:-1]]].mean(axis=1)
     df["tem_sicrama"] = (df["odeme_yil"] >= 2) & (df[f"tem_usd_{BUGUN_YIL}"] > TEM_SICRAMA * onceki)
@@ -257,7 +264,8 @@ def hesapla(b, t, gecmis, bedelli, fx) -> pd.DataFrame:
     # --- Oranlar ---
     df["geri_odeme_yili"] = [geri_odeme(h, tb, g) for h, tb, g in
                              zip(df["dd_usd"], df["tem_taban_usd"], df["tem_buyume_usd"])]
-    df.loc[df["grup"] == "HİÇ VERMEMİŞ", "geri_odeme_yili"] = np.nan
+    df["geri_odeme_g0"] = [geri_odeme(h, tb, 0.0) for h, tb in zip(df["dd_usd"], df["tem_taban_usd"])]
+    df.loc[df["grup"] == "HİÇ VERMEMİŞ", ["geri_odeme_yili", "geri_odeme_g0"]] = np.nan
     df["dd_netkar"] = np.where(df["np_cekirdek"] > 0, df["dd"] / df["np_cekirdek"].where(df["np_cekirdek"] > 0, 1), np.inf)
     df["fd_temettu_yil"] = np.where(df[f"tem_try_{BUGUN_YIL}"] > 0, df["fd"] / df[f"tem_try_{BUGUN_YIL}"].where(
         df[f"tem_try_{BUGUN_YIL}"] > 0, 1), np.inf)
@@ -299,13 +307,14 @@ def hesapla(b, t, gecmis, bedelli, fx) -> pd.DataFrame:
             f.append("2026'da zararlı çeyrek")
         if r["np_ttm"] > 0 and not finansal[k] and r["cfo_ttm"] / r["np_ttm"] < BAYRAK_CFO_KAR:
             f.append("Para nerede? (FNA/kâr düşük)")
-        if r["np_ttm"] > 0 and not finansal[k] and r["diger_alacak"] / r["np_ttm"] > BAYRAK_DIGER_ALACAK:
-            f.append("Diğer alacak > kâr (ilişkili taraf?)")
+        esik_da = 1.5 if YAYINCI else BAYRAK_DIGER_ALACAK   # yayıncı: kârın ~1,5 katı kabul edilemez
+        if r["np_ttm"] > 0 and not finansal[k] and r["diger_alacak"] / r["np_ttm"] > esik_da:
+            f.append(f"Diğer alacak > {'1,5×' if YAYINCI else ''}kâr (ilişkili taraf?)")
         if not finansal[k] and r["net_borc_kar"] > BAYRAK_NET_BORC and r["np_ttm"] > 0:
             f.append("Borç yükü yüksek")
-        if r["fin_borc"] > 0 and -r["kira_ttm"] / r["fin_borc"] > BAYRAK_KIRA_BORC:
+        if not YAYINCI and r["fin_borc"] > 0 and -r["kira_ttm"] / r["fin_borc"] > BAYRAK_KIRA_BORC:
             f.append(f"Borcun önemli kısmı kiralama olabilir (kira/borç %{-r['kira_ttm'] / r['fin_borc'] * 100:.0f})")
-        if r["satis_kazanc_pay"] > BAYRAK_SATIS_KAZANC:
+        if not YAYINCI and r["satis_kazanc_pay"] > BAYRAK_SATIS_KAZANC:
             f.append(f"Tek seferlik varlık satış kazancı (kârın %{r['satis_kazanc_pay'] * 100:.0f}); değer çekirdek kârla")
         if r["bedelli_yillar"]:
             f.append(f"Bedelli artırım ({r['bedelli_yillar']})")
@@ -315,15 +324,15 @@ def hesapla(b, t, gecmis, bedelli, fx) -> pd.DataFrame:
             f.append("Konsolidasyon: elle incele")
         if r["fin_yat_buyuk"] and not finansal[k]:
             f.append("Finansal yatırımlar büyük (düşülmedi)")
-        if r["dagitim_orani"] > BAYRAK_DAGITIM:
+        if not YAYINCI and r["dagitim_orani"] > BAYRAK_DAGITIM:
             f.append("Dağıtım > kâr")
         if r["taban_kirpildi"]:
             f.append("Taban temettü kârla sınırlandı")
-        if r["tem_sicrama"]:
+        if not YAYINCI and r["tem_sicrama"]:
             f.append("Temettü sıçraması (tek seferlik olabilir)")
-        if r["kar_dalgalilik"] < SUREKLILIK_MIN_MEDYAN and r["np_ttm"] > 0:
+        if not YAYINCI and r["kar_dalgalilik"] < SUREKLILIK_MIN_MEDYAN and r["np_ttm"] > 0:
             f.append("Kâr dalgalı (süreklilik?)")
-        if 0 < r["odeme_yil"] and r["tem_yil_15"] < SUREKLILIK_TEM_YIL:
+        if not YAYINCI and 0 < r["odeme_yil"] and r["tem_yil_15"] < SUREKLILIK_TEM_YIL:
             f.append(f"Temettü geçmişi kısa ({int(r['tem_yil_15'])}/15 yıl)")
         if r["donem"] < BUGUN_YIL * 100 + 9:
             f.append(f"Son bilanço {int(r['donem']) // 100}/{int(r['donem']) % 100}")
@@ -468,14 +477,76 @@ def rapor(df: pd.DataFrame, cikti: Path):
     (cikti / "mental_bist.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
+def rapor_yayinci(df: pd.DataFrame, cikti: Path):
+    """Yalnızca videolarda anlatılanlar: yayıncının evreni, onun bayrakları, Video 1 ve Video 4 ölçüleri."""
+    cikti.mkdir(parents=True, exist_ok=True)
+    kar_kol = [f"t{y % 100}" for y in YILLAR_KAR]
+    besyil = (df[kar_kol] > 0).all(axis=1) & (df["odeme_yil"] == 5)
+    a = df[df["segment"] == "ANA EVREN"].copy()
+    a["saglam"] = (a["geri_odeme_yili"] <= ESIK_YIL) & (a["geri_odeme_g0"] <= ESIK_YIL)
+    a["_s"] = a["karar"].map({"GEÇTİ": 0, "SINIRDA": 1, "GEÇMEDİ": 2})
+    a = a.sort_values(["_s", "geri_odeme_yili"]).drop(columns="_s")
+    kol = ["sektor", "karar", "geri_odeme_yili", "geri_odeme_g0", "saglam", "tem_buyume_usd", "fd_temettu_yil",
+           "fiyat_deger", "deger_bolgesi", "tem_yil_15", "dagitim_orani", "k_nakit", "c_borc", "pd", "fd", "dd",
+           "np_ttm", "alarm", "bayraklar"]
+    a[kol].round(3).to_csv(cikti / "mental_bist_yayinci.csv")
+    zarar = df[besyil & (df["segment"] == "ZARARDA")]
+    fin = df[besyil & (df["segment"] == "FİNANSAL")]
+    say = a["karar"].value_counts()
+    md = [
+        "# Yayıncı modu: yalnızca videolarda anlatılanlar",
+        "",
+        "Metodoloji: [METODOLOJI.md](../METODOLOJI.md), bölüm 1–5. Veri: Fintables, bilanço çoğunlukla 2026/9, fiyatlar 18.12.2026.",
+        "",
+        "**Bu modda kapalı olan eklemelerim:** toparlanan, kayıt kısa ve finansal segmentleri; temettü grupları; "
+        "sürdürülebilirlik tavanı; çekirdek kâr; kiralama, varlık satışı, temettü sıçraması, dağıtım > kâr, kâr dalgalılığı "
+        "ve temettü geçmişi bayrakları; \"temiz adaylar\" süzgeci; ATL katmanı.",
+        "",
+        "**Kaçınılmaz varsayımlar (yayıncı yöntemi verip sayı vermiyor):** %8 dolar iskontosu; nakit katsayıları 0,95 / 0,90 / 0,50 "
+        "(yayıncının 9,7/10, ~%10 iskonto ve 0,05–0,1 örneklerinden); finansal yatırımlar nakit katsayısının %80'i, PD'nin %30'unu "
+        "aşıyorsa düşülmez; borç kârın 3 katını aşarsa ×1,2, 5 katını aşarsa ×1,5; \"para nerede?\" eşiği faaliyet nakit akışı / kâr < 0,5.",
+        "",
+        "**Temettü tahmini:** Yayıncı iş modelinden 10 yıllık tahmin istiyor; bu elle yapılır. Taramada iki sınır gösteriliyor:",
+        "- **Geçmiş büyümeyle**: 2022–23'ten 2025–26'ya USD temettü büyümesi, yıllık −%10…+%15 ile sınırlı (karar bu sütuna göre).",
+        "- **Büyümesiz**: Video 1'deki \"bu yılki temettü her yıl tekrarlanır\" varsayımı.",
+        "- **Sağlam**: iki varsayımda da ≤ 10 yıl.",
+        "",
+        f"**Evren** [Y]: 2021–2025 her yıl ana ortaklık kârı ve 2022–2026 her yıl nakit temettü, standart bilanço: {len(a)} şirket. "
+        f"Ek olarak {len(zarar)} şirket bu evrene girdiği hâlde son 12 ayda zararda olduğu için elendi: {', '.join(zarar.index) or '-'}. "
+        f"Banka/sigorta/faktoring şablonundaki {len(fin)} şirket ({', '.join(fin.index) or '-'}) evrene uyuyor ama yayıncının "
+        "düzeltilmiş değer kalemleri bu bilançolara uygulanamadığı için dışarıda.",
+        "",
+        f"**Sonuç:** GEÇTİ {say.get('GEÇTİ', 0)}, SINIRDA {say.get('SINIRDA', 0)}, GEÇMEDİ {say.get('GEÇMEDİ', 0)}. "
+        f"Sağlam (büyümesiz de ≤ 10 yıl): {int(a['saglam'].sum())}.",
+        "",
+        "Temettü hiç vermeyen ya da düzensiz verenler yayıncıya göre aday değildir (\"dağıtmazlarsa kurduğun bütün sistem gider\"); listelenmez.",
+        "",
+        "| Kod | Sektör | Geri ödeme, geçmiş büyümeyle (yıl) | Geri ödeme, büyümesiz (yıl) | Sağlam | Büyüme (USD) | FD/Temettü (Video 1) | "
+        "Fiyat/Değer (Video 4) | Değer bölgesi | Temettü yılı (15'te) | Karar | Alarm ve bayraklar |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for k, r in a.iterrows():
+        md.append(f"| {k} | {r['sektor']} | **{_f(r['geri_odeme_yili'])}** | {_f(r['geri_odeme_g0'])} | "
+                  f"{'✔' if r['saglam'] else '-'} | {_p(r['tem_buyume_usd'])} | {_f(r['fd_temettu_yil'])} | "
+                  f"{_f(r['fiyat_deger'], 2)} | {r['deger_bolgesi']} | {int(r['tem_yil_15'])} | {r['karar']} | {r['bayraklar'] or '-'} |")
+    (cikti / "mental_bist_yayinci.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+
 def main():
-    if len(sys.argv) < 2:
+    global YAYINCI
+    args = [a for a in sys.argv[1:] if a != "--yayinci"]
+    YAYINCI = "--yayinci" in sys.argv
+    if not args:
         print(__doc__)
         sys.exit(1)
-    v = Path(sys.argv[1])
-    cikti = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).parent / "sonuc"
+    v = Path(args[0])
+    cikti = Path(args[1]) if len(args) > 1 else Path(__file__).parent / "sonuc"
     df = hesapla(*yukle(v))
-    rapor(df, cikti)
+    if YAYINCI:
+        rapor_yayinci(df, cikti)
+        df = df[df["segment"] == "ANA EVREN"]
+    else:
+        rapor(df, cikti)
     print(pd.crosstab(df["segment"], df["karar"]).to_string())
 
 

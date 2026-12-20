@@ -189,8 +189,11 @@ Videolar parça parça geldiği için ilk sürümde üç ayrı script vardı ve 
 ### Çalıştırma
 ```
 python temel_tarama/mental_bist.py <veri_klasoru> [cikti_klasoru]
+python temel_tarama/mental_bist.py --yayinci <veri_klasoru> [cikti_klasoru]
 python temel_tarama/atl_katmani.py <atl_excel> [cikti_klasoru]   # isteğe bağlı [K]
 ```
+
+**Yayıncı modu (`--yayinci`):** Yalnızca 1–5. bölümlerde anlatılanlar. Toparlanan, kayıt kısa ve finansal segmentleri, temettü grupları, sürdürülebilirlik tavanı, çekirdek kâr ve benim eklediğim bayraklar (kiralama, varlık satışı, temettü sıçraması, dağıtım > kâr, kâr dalgalılığı, temettü geçmişi) kapanır. İlişkili taraf eşiği yayıncının söylediği kârın 1,5 katına çıkar. Yalnızca yayıncının evreni raporlanır. Yöntemin sayı vermediği yerlerdeki varsayımlar (%8 iskonto, nakit ve borç katsayıları) kaçınılmaz olarak kalır. Temettü tahmini için iki sınır gösterilir: geçmiş büyümeyle (karar) ve büyümesiz (Video 1). İkisinde de ≤ 10 yıl olanlar "sağlam" sayılır. Çıktı: `sonuc/mental_bist_yayinci.md` ve `.csv`.
 Veri Fintables'tan çekilir: hisse_senetleri, finansal tablo kalemleri (bilanço, gelir, nakit akış), temettüler (2012–2026), USDTRY ve sermaye artırımları. Beklenen dosyalar script başında listelidir. Ham veri lisans gereği repoya konmaz. Sonuçlar `temel_tarama/sonuc/mental_bist.md` ve `.csv`'ye yazılır.
 
 ---
