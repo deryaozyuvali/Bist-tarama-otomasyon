@@ -61,6 +61,17 @@ ELLE_SEKTORLER = {"Holding", "Aracı Kurum"}  # konsolidasyon / finansal iş mod
 BAYRAK_FIN_YAT_PD = 0.30     # [V] finansal yatırımlar > PD'nin %30'u -> niteliği elle kontrol (iştirak payı mı, likit mi?)
 BUGUN_YIL = 2026
 
+# Video 4: değer, kademeli satış, alarmlar, süreklilik
+DEGER_KAR_KATI = 10          # [Y] "2 kâr eden şirketin değeri en az 20"; piyasa ortalaması F/K 10
+SATIS_KADEMELERI = [         # [Y] değer 20 iken: 30'da %50, 32'de %30 daha, 33'te tamamı
+    (1.65, "SAT: tamamı"),
+    (1.60, "SAT: %80"),
+    (1.50, "SAT: %50"),
+]
+ALARM_KAR = 0.50             # [Y] "2 bekliyordum, net kâr 1 geldi" -> kâr beklentinin yarısına düştü
+ALARM_TEMETTU = 0.50         # [V] yayıncının örneği 1 -> 0,1; eşik yarıya düşüş seçildi
+SUREKLILIK_MIN_MEDYAN = 0.25  # [V] 2021-25 en düşük USD kâr < medyanın dörtte biri -> kâr dalgalı
+
 
 def nakit_katsayisi(odeme_orani: float) -> float:
     for esik, k in NAKIT_KATSAYI:
@@ -74,6 +85,47 @@ def borc_carpani(oran: float) -> float:
         if oran > esik:
             return c
     return 1.0
+
+
+def kur_ortalamasi(fx: pd.DataFrame, bas: tuple, bit: tuple) -> float:
+    """(yıl, ay) aralığında aylık USDTRY ortalaması (uçlar dahil)."""
+    a = fx["y"] * 100 + fx["m"]
+    return fx.loc[(a >= bas[0] * 100 + bas[1]) & (a <= bit[0] * 100 + bit[1]), "kur"].mean()
+
+
+def alarm_hesapla(df: pd.DataFrame, fx: pd.DataFrame) -> pd.DataFrame:
+    """Video 4 "eyvah" alarmları. Beklenti vekili: son tam yılın kârı ve temettüsü [V].
+
+    kar_degisim_usd: TTM kâr (son 12 ayın ort. kuruyla USD) / 2025 kârı (2025 ort. kuruyla) - 1
+    tem_degisim_usd: 2026 temettüsü / 2025 temettüsü (USD) - 1
+    """
+    k25 = kur_ortalamasi(fx, (BUGUN_YIL - 1, 1), (BUGUN_YIL - 1, 12))
+    kttm = kur_ortalamasi(fx, (BUGUN_YIL - 1, 10), (BUGUN_YIL, 9))
+    kar25_usd = df["t25"] / k25
+    df["kar_degisim_usd"] = np.where(kar25_usd > 0, (df["np_ttm"] / kttm) / kar25_usd - 1, np.nan)
+    t0, t1 = df[f"tem_usd_{BUGUN_YIL - 1}"], df[f"tem_usd_{BUGUN_YIL}"]
+    df["tem_degisim_usd"] = np.where(t0 > 0, t1 / t0.where(t0 > 0, 1) - 1, np.nan)
+    alarm = []
+    for _, r in df.iterrows():
+        a = []
+        if r["np_ttm"] <= 0 < r["t25"]:
+            a.append("ALARM: kâr zarara döndü")
+        elif r["kar_degisim_usd"] <= -ALARM_KAR:
+            a.append(f"ALARM: kâr yarıya düştü ({r['kar_degisim_usd'] * 100:+.0f}% USD)")
+        if r["tem_degisim_usd"] <= -ALARM_TEMETTU:
+            a.append(f"ALARM: temettü yarıya düştü ({r['tem_degisim_usd'] * 100:+.0f}% USD)")
+        alarm.append("; ".join(a))
+    df["alarm"] = alarm
+    return df
+
+
+def satis_bolgesi(oran: float) -> str:
+    if not np.isfinite(oran):
+        return "-"
+    for esik, etiket in SATIS_KADEMELERI:
+        if oran >= esik:
+            return etiket
+    return "-"
 
 
 def yukle(klasor: Path):
@@ -148,6 +200,15 @@ def hesapla(b, g, t, fx, sa) -> pd.DataFrame:
     df["geri_odeme_karar"] = np.where(df["fin_yat_buyuk"], df["geri_odeme_ihtiyatli"], df["geri_odeme_yili"])
     df["kar_buyume_usd"] = np.where(df["u21"] > 0, (df["u25"] / df["u21"]) ** (1 / 4) - 1, np.nan)
 
+    # --- Video 4: değer, satış bölgesi, süreklilik, alarmlar ---
+    # Değer ≈ 10 × TTM kâr [Y]; fiyat yerine düzeltilmiş değerle kıyaslanır (örnekte nakit ≈ borç)
+    df["deger"] = DEGER_KAR_KATI * df["np_ttm"]
+    df["fiyat_deger"] = np.where(df["np_ttm"] > 0, df["dd"] / df["deger"].where(df["deger"] > 0, 1), np.inf)
+    df["satis_bolgesi"] = df["fiyat_deger"].apply(satis_bolgesi)
+    ukar = df[[f"u{y}" for y in range(21, 26)]]
+    df["kar_dalgalilik"] = ukar.min(axis=1) / ukar.median(axis=1)
+    df = alarm_hesapla(df, fx)
+
     # --- Bayraklar ---
     bedelli = set(sa["k"])
     bay = []
@@ -173,6 +234,8 @@ def hesapla(b, g, t, fx, sa) -> pd.DataFrame:
             f.append("Finansal yatırımlar büyük: karar ihtiyatlı hesaba göre")
         if r["dagitim_orani"] > 1.2:
             f.append("Dağıtım > kâr (sürdürülebilir mi?)")
+        if r["kar_dalgalilik"] < SUREKLILIK_MIN_MEDYAN:
+            f.append("Kâr dalgalı (süreklilik?)")
         bay.append(f)
     df["bayraklar"] = ["; ".join(x) for x in bay]
     df["bayrak_sayisi"] = [len(x) for x in bay]
@@ -213,7 +276,8 @@ def rapor(df: pd.DataFrame, cikti: Path):
         "sektor", "karar", "geri_odeme_karar", "geri_odeme_yili", "geri_odeme_ihtiyatli", "dd_10y_kapsama", "fd_temettu_yil",
         "dd_temettu_yil", "fd_netkar", "dagitim_orani", "tem_buyume_usd",
         "kar_buyume_usd", "k_nakit", "c_borc", "pd", "fd", "dd", "tem_ttm_try",
-        "np_ttm", "bayrak_sayisi", "bayraklar",
+        "np_ttm", "fiyat_deger", "satis_bolgesi", "kar_degisim_usd", "tem_degisim_usd", "kar_dalgalilik",
+        "alarm", "bayrak_sayisi", "bayraklar",
     ]
     df[kolonlar].round(3).to_csv(cikti / "mental_tarama_sonuc.csv")
 
@@ -228,7 +292,8 @@ def rapor(df: pd.DataFrame, cikti: Path):
         satirlar.append(
             f"| {k} | {r['sektor']} | **{f(r['geri_odeme_karar'])}** | {pct(r['dd_10y_kapsama'])} | {f(r['fd_temettu_yil'])} | "
             f"{f(r['fd_netkar'])} | {pct(r['dagitim_orani'])} | {pct(r['tem_buyume_usd'])} | "
-            f"{r['karar']} | {r['bayraklar'] or '-'} |"
+            f"{f(r['fiyat_deger'], 2)} | {r['satis_bolgesi']} | "
+            f"{r['karar']} | {r['alarm'] or '-'} | {r['bayraklar'] or '-'} |"
         )
     ozet = df["karar"].value_counts().to_dict()
     md = [
@@ -250,9 +315,13 @@ def rapor(df: pd.DataFrame, cikti: Path):
         "- **10 yılda geri dönen**: 10 yıllık indirgenmiş temettülerin düzeltilmiş değere oranı (%100 = tam geri ödeme).",
         "- **FD/Temettü**: Video 1'deki basit hesap (firma değeri / son 12 ay temettü, TRY).",
         "- **FD/Net kâr**: firma değeri / TTM ana ortaklık kârı.",
+        f"- **Fiyat/Değer** (Video 4): düzeltilmiş değer / ({DEGER_KAR_KATI} × TTM kâr). 1,00 = yayıncının \"değer\" dediği nokta. "
+        "Satış bölgesi: ≥1,50 → %50 sat, ≥1,60 → %80, ≥1,65 → tamamı.",
+        "- **Alarm** (Video 4, \"eyvah\"): TTM kâr ya da 2026 temettüsü, bir önceki yıla göre USD bazında yarıya düştüyse. "
+        "Fiyat düşüşü alarm değildir.",
         "",
-        "| Kod | Sektör | Geri ödeme (yıl) | 10 yılda geri dönen | FD/Temettü | FD/Net kâr | Dağıtım | Temettü büyümesi (USD, yıllık) | Karar | Bayraklar |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| Kod | Sektör | Geri ödeme (yıl) | 10 yılda geri dönen | FD/Temettü | FD/Net kâr | Dağıtım | Temettü büyümesi (USD, yıllık) | Fiyat/Değer | Satış bölgesi | Karar | Alarm | Bayraklar |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         *satirlar,
     ]
     (cikti / "mental_tarama_sonuc.md").write_text("\n".join(md) + "\n", encoding="utf-8")

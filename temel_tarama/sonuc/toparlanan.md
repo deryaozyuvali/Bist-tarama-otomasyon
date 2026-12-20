@@ -18,15 +18,15 @@ Zarar yılına rağmen 2022–2026'nın her yılında temettü ödemiş.
 |---|---|---|---|---|---|---|---|
 | AKMGY | Gayrimenkul | 2022 | 5 | **6.8** | 6.6 | TAKİP (≤10 yıl) | 1 zarar yılı (2022) |
 | YGGYO | Gayrimenkul | 2024 | 5 | **9.4** | 9.3 | TAKİP (≤10 yıl) | 1 zarar yılı (2024); Geri alınmış pay var |
-| GENTS | Mobilya ve Dekorasyon | 2022 | 5 | **11.1** | 101.0 | SINIRDA (10-15 yıl) | 1 zarar yılı (2022); 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Finansal yatırımlar büyük (düşülmedi) |
+| GENTS | Mobilya ve Dekorasyon | 2022 | 5 | **11.1** | 101.0 | SINIRDA (10-15 yıl) | 1 zarar yılı (2022); 2026'da zararlı çeyrek; Diğer alacak > kâr (ilişkili taraf?); Finansal yatırımlar büyük (düşülmedi); ALARM: kâr yarıya düştü (-94% USD) |
 | BASGZ | Enerji Üretim ve Dağıtım | 2022 | 5 | **>40** | 5.7 | - | 1 zarar yılı (2022); 2026'da zararlı çeyrek |
-| ELITE | Gıda ve İçecek | 2022 | 5 | **>40** | 13.9 | - | 1 zarar yılı (2022); Diğer alacak > kâr (ilişkili taraf?) |
 | GOLTS | Taş, Toprak, Çimento | 2021 | 5 | **>40** | 9.5 | - | 1 zarar yılı (2021); Borç yükü yüksek |
 | ATATP | Bilişim ve Yazılım | 2022 | 5 | **>40** | 8.3 | - | 1 zarar yılı (2022); Geri alınmış pay var; Finansal yatırımlar büyük (düşülmedi) |
-| KFEIN | Bilişim ve Yazılım | 2022 | 5 | **>40** | 414.6 | - | 1 zarar yılı (2022); 2026'da zararlı çeyrek; Geri alınmış pay var |
+| ELITE | Gıda ve İçecek | 2022 | 5 | **>40** | 13.9 | - | 1 zarar yılı (2022); Diğer alacak > kâr (ilişkili taraf?); ALARM: kâr yarıya düştü (-53% USD) |
+| KFEIN | Bilişim ve Yazılım | 2022 | 5 | **>40** | 414.6 | - | 1 zarar yılı (2022); 2026'da zararlı çeyrek; Geri alınmış pay var; ALARM: kâr yarıya düştü (-97% USD) |
 | MERCN | Kimya ve Plastik | 2024 | 5 | **>40** | 20.7 | - | 1 zarar yılı (2024); Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var |
 | ENJSA | Enerji Üretim ve Dağıtım | 2024 | 5 | **>40** | 24.9 | - | 1 zarar yılı (2024); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var; Dağıtım > kâr (tek seferlik olabilir) |
-| SAHOL | Holding | 2024 | 5 | **>40** | 51.4 | - | 1 zarar yılı (2024); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
+| SAHOL | Holding | 2024 | 5 | **>40** | 51.4 | - | 1 zarar yılı (2024); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi); ALARM: temettü yarıya düştü (-60% USD) |
 
 ## YENİ DÜZENLİ (4)
 
@@ -46,7 +46,7 @@ Zarar yılına rağmen 2022–2026'nın her yılında temettü ödemiş.
 | Kod | Sektör | Zarar yılları | Ödeme yılı (5'te) | Geri ödeme (yıl) | DD/Net kâr | Karar | Bayraklar |
 |---|---|---|---|---|---|---|---|
 | RGYAS | Gayrimenkul | 2021 | 2 | **>40** | 4.6 | - | 1 zarar yılı (2021); Para nerede? (FNA/kâr düşük) |
-| ULKER | Gıda ve İçecek | 2021 | 2 | **>40** | 39.5 | - | 1 zarar yılı (2021); 2026'da zararlı çeyrek; Borç yükü yüksek |
+| ULKER | Gıda ve İçecek | 2021 | 2 | **>40** | 39.5 | - | 1 zarar yılı (2021); 2026'da zararlı çeyrek; Borç yükü yüksek; ALARM: kâr yarıya düştü (-59% USD) |
 
 ## İLK TEMETTÜ (6)
 
@@ -59,7 +59,7 @@ Yalnızca 2026'da ödemiş ya da açıklamış; nakit ×0,5.
 | AHSGY | Gayrimenkul | 2024 | 1 | **>40** | 1.9 | - | 1 zarar yılı (2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük) |
 | EGEGY | Gayrimenkul | 2023, 2024 | 1 | **>40** | 3.2 | - | 2 zarar yılı (2023, 2024); Para nerede? (FNA/kâr düşük); Geri alınmış pay var |
 | OZGYO | Gayrimenkul | 2023, 2024 | 1 | **>40** | 7.5 | - | 2 zarar yılı (2023, 2024); 2026'da zararlı çeyrek; Geri alınmış pay var |
-| BASCM | Taş, Toprak, Çimento | 2021, 2022, 2024 | 1 | **16.4** | 32.6 | - | 3 zarar yılı (2021, 2022, 2024); Bedelli artırım (2022); Son bilanço eski (2026/6); 2026'da zararlı çeyrek; Dağıtım > kâr (tek seferlik olabilir) |
+| BASCM | Taş, Toprak, Çimento | 2021, 2022, 2024 | 1 | **16.4** | 32.6 | - | 3 zarar yılı (2021, 2022, 2024); Bedelli artırım (2022); Son bilanço eski (2026/6); 2026'da zararlı çeyrek; Dağıtım > kâr (tek seferlik olabilir); ALARM: kâr yarıya düştü (-62% USD) |
 
 ## DÜZENSİZ (14)
 
@@ -67,20 +67,20 @@ Yalnızca 2026'da ödemiş ya da açıklamış; nakit ×0,5.
 
 | Kod | Sektör | Zarar yılları | Ödeme yılı (5'te) | Geri ödeme (yıl) | DD/Net kâr | Karar | Bayraklar |
 |---|---|---|---|---|---|---|---|
-| ISYAT | Menkul Kıymet Yat. Ort. | 2022, 2023, 2024 | 2 | **13.2** | 335.8 | SINIRDA (10-15 yıl) | 3 zarar yılı (2022, 2023, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük) |
-| FORTE | Bilişim ve Yazılım | 2024 | 2 | **>40** | 6.6 | - | 1 zarar yılı (2024) |
+| ISYAT | Menkul Kıymet Yat. Ort. | 2022, 2023, 2024 | 2 | **13.2** | 335.8 | SINIRDA (10-15 yıl) | 3 zarar yılı (2022, 2023, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); ALARM: kâr yarıya düştü (-76% USD) |
 | ONCSM | İlaç ve Sağlık | 2022, 2023, 2024 | 1 | **>40** | 26.7 | - | 3 zarar yılı (2022, 2023, 2024) |
 | BFREN | Otomotiv Yan Sanayi | 2023 | 2 | **>40** | 48.1 | - | 1 zarar yılı (2023); Bedelli artırım (2025) |
-| BRKSN | İnşaat | 2022, 2024 | 4 | **>40** | 34.8 | - | 2 zarar yılı (2022, 2024); 2026'da zararlı çeyrek |
+| FORTE | Bilişim ve Yazılım | 2024 | 2 | **>40** | 6.6 | - | 1 zarar yılı (2024); ALARM: kâr yarıya düştü (-66% USD) |
 | LUKSK | Tekstil, Giyim ve Deri | 2024 | 2 | **>40** | 19.8 | - | 1 zarar yılı (2024); 2026'da zararlı çeyrek |
 | PKART | Bilişim ve Yazılım | 2022, 2023 | 1 | **>40** | 11.9 | - | 2 zarar yılı (2022, 2023); 2026'da zararlı çeyrek |
 | TRALT | Madencilik ve Taş Ocakçılığı | 2022 | 3 | **>40** | 20.8 | - | 1 zarar yılı (2022); Geri alınmış pay var |
 | TATGD | Gıda ve İçecek | 2022, 2023, 2024 | 1 | **>40** | 11.2 | - | 3 zarar yılı (2022, 2023, 2024); Bedelli artırım (2024); Borç yükü yüksek |
+| BRKSN | İnşaat | 2022, 2024 | 4 | **>40** | 34.8 | - | 2 zarar yılı (2022, 2024); 2026'da zararlı çeyrek; ALARM: kâr yarıya düştü (-56% USD) |
 | OZSUB | Tarım, Hayvancılık, Balıkçılık | 2023, 2024 | 2 | **>40** | 13.9 | - | 2 zarar yılı (2023, 2024); Para nerede? (FNA/kâr düşük); Borç yükü yüksek |
 | ASGYO | Gayrimenkul | 2022, 2024 | 2 | **>40** | 0.6 | - | 2 zarar yılı (2022, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var |
-| DOHOL | Holding | 2023 | 4 | **>40** | 10.9 | - | 1 zarar yılı (2023); Geri alınmış pay var; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
 | GSDHO | Ulaştırma | 2022, 2023 | 2 | **>40** | 11.3 | - | 2 zarar yılı (2022, 2023); 2026'da zararlı çeyrek; Geri alınmış pay var; Finansal yatırımlar büyük (düşülmedi) |
-| ISKPL | Kimya ve Plastik | 2022 | 4 | **>40** | 22.8 | - | 1 zarar yılı (2022); Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var |
+| DOHOL | Holding | 2023 | 4 | **>40** | 10.9 | - | 1 zarar yılı (2023); Geri alınmış pay var; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi); ALARM: temettü yarıya düştü (-100% USD) |
+| ISKPL | Kimya ve Plastik | 2022 | 4 | **>40** | 22.8 | - | 1 zarar yılı (2022); Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek; Geri alınmış pay var; ALARM: temettü yarıya düştü (-78% USD) |
 
 ## HİÇ VERMEMİŞ (46)
 
@@ -99,10 +99,10 @@ Yalnızca 2026'da ödemiş ya da açıklamış; nakit ×0,5.
 | CATES | Enerji Üretim ve Dağıtım | 2021, 2024 | 0 | **-** | 2.4 | TAKİP (DD/kâr ≤10) | 2 zarar yılı (2021, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var |
 | IHGZT | Kağıt ve Kağıt Ürünleri | 2022, 2023 | 0 | **-** | 3.1 | TAKİP (DD/kâr ≤10) | 2 zarar yılı (2022, 2023); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?) |
 | MEPET | Kimya ve Plastik | 2024 | 0 | **-** | 5.4 | TAKİP (DD/kâr ≤10) | 1 zarar yılı (2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var |
-| A1CAP | Aracı Kurum | 2023 | 0 | **-** | 5.8 | TAKİP (DD/kâr ≤10) | 1 zarar yılı (2023); 2026'da zararlı çeyrek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
 | HDFGS | Girişim Sermayesi Yat. Ort. | 2023, 2024 | 0 | **-** | 6.3 | TAKİP (DD/kâr ≤10) | 2 zarar yılı (2023, 2024); Bedelli artırım (2025); 2026'da zararlı çeyrek; Finansal yatırımlar büyük (düşülmedi) |
 | TRHOL | Holding | 2022, 2023 | 0 | **-** | 0.4 | TAKİP (DD/kâr ≤10) | 2 zarar yılı (2022, 2023); Son bilanço eski (2026/6); Para nerede? (FNA/kâr düşük); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
 | GSDDE | Ulaştırma | 2023, 2024 | 0 | **-** | 3.9 | TAKİP (DD/kâr ≤10) | 2 zarar yılı (2023, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var; Finansal yatırımlar büyük (düşülmedi) |
+| A1CAP | Aracı Kurum | 2023 | 0 | **-** | 5.8 | TAKİP (DD/kâr ≤10) | 1 zarar yılı (2023); 2026'da zararlı çeyrek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi); ALARM: kâr yarıya düştü (-93% USD) |
 | EUHOL | Holding | 2022, 2024 | 0 | **-** | 0.5 | TAKİP (DD/kâr ≤10) | 2 zarar yılı (2022, 2024); Bedelli artırım (2022); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
 | IHLGM | Gayrimenkul | 2022, 2023, 2024 | 0 | **-** | 1.3 | SINIRDA (çok zarar yılı) | 3 zarar yılı (2022, 2023, 2024); Para nerede? (FNA/kâr düşük) |
 | ATEKS | Tekstil, Giyim ve Deri | 2022, 2023, 2024 | 0 | **-** | 1.0 | SINIRDA (çok zarar yılı) | 3 zarar yılı (2022, 2023, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük) |
@@ -122,15 +122,15 @@ Yalnızca 2026'da ödemiş ya da açıklamış; nakit ×0,5.
 | TRENJ | Madencilik ve Taş Ocakçılığı | 2022, 2024 | 0 | **-** | 35.7 | - | 2 zarar yılı (2022, 2024); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
 | GEDZA | Ambalaj | 2022 | 0 | **-** | 36.5 | - | 1 zarar yılı (2022); Para nerede? (FNA/kâr düşük); Geri alınmış pay var |
 | DMRGD | Gıda ve İçecek | 2022 | 0 | **-** | 58.0 | - | 1 zarar yılı (2022); Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?) |
-| TRMET | Madencilik ve Taş Ocakçılığı | 2022, 2024 | 0 | **-** | 59.4 | - | 2 zarar yılı (2022, 2024); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
-| MNDRS | Tekstil, Giyim ve Deri | 2021, 2024 | 0 | **-** | 98.0 | - | 2 zarar yılı (2021, 2024); 2026'da zararlı çeyrek; Borç yükü yüksek |
 | BESLR | Gıda ve İçecek | 2021 | 0 | **-** | 13.5 | - | 1 zarar yılı (2021); Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek |
 | RYSAS | Ulaştırma | 2021 | 0 | **-** | 20.1 | - | 1 zarar yılı (2021); Bedelli artırım (2023); Para nerede? (FNA/kâr düşük); Geri alınmış pay var |
+| TRMET | Madencilik ve Taş Ocakçılığı | 2022, 2024 | 0 | **-** | 59.4 | - | 2 zarar yılı (2022, 2024); Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi); ALARM: kâr yarıya düştü (-58% USD) |
+| MNDRS | Tekstil, Giyim ve Deri | 2021, 2024 | 0 | **-** | 98.0 | - | 2 zarar yılı (2021, 2024); 2026'da zararlı çeyrek; Borç yükü yüksek; ALARM: kâr yarıya düştü (-79% USD) |
 | BRKO | Tekstil, Giyim ve Deri | 2022, 2023 | 0 | **-** | 11.0 | - | 2 zarar yılı (2022, 2023); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Konsolidasyon: elle incele |
-| KATMR | Metal Eşya ve Makine | 2021, 2022, 2023 | 0 | **-** | 14.6 | - | 3 zarar yılı (2021, 2022, 2023); Bedelli artırım (2023, 2025); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek |
 | GSRAY | Spor | 2021, 2022, 2024 | 0 | **-** | 24.1 | - | 3 zarar yılı (2021, 2022, 2024); Bedelli artırım (2023, 2024, 2025); Son bilanço eski (2026/3); Diğer alacak > kâr (ilişkili taraf?); Borç yükü yüksek |
 | GEREL | Metal Eşya ve Makine | 2022, 2023 | 0 | **-** | 25.0 | - | 2 zarar yılı (2022, 2023); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Geri alınmış pay var |
-| UFUK | Holding | 2022, 2023, 2024 | 0 | **-** | 51.0 | - | 3 zarar yılı (2022, 2023, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var; Konsolidasyon: elle incele |
-| USHOL | Holding | 2021, 2023 | 0 | **-** | 57.7 | - | 2 zarar yılı (2021, 2023); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Konsolidasyon: elle incele |
-| HEDEF | Holding | 2023, 2024 | 0 | **-** | 99.8 | - | 2 zarar yılı (2023, 2024); 2026'da zararlı çeyrek; Borç yükü yüksek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi) |
+| KATMR | Metal Eşya ve Makine | 2021, 2022, 2023 | 0 | **-** | 14.6 | - | 3 zarar yılı (2021, 2022, 2023); Bedelli artırım (2023, 2025); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; ALARM: kâr yarıya düştü (-54% USD) |
+| UFUK | Holding | 2022, 2023, 2024 | 0 | **-** | 51.0 | - | 3 zarar yılı (2022, 2023, 2024); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Geri alınmış pay var; Konsolidasyon: elle incele; ALARM: kâr yarıya düştü (-87% USD) |
+| USHOL | Holding | 2021, 2023 | 0 | **-** | 57.7 | - | 2 zarar yılı (2021, 2023); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Diğer alacak > kâr (ilişkili taraf?); Konsolidasyon: elle incele; ALARM: kâr yarıya düştü (-81% USD) |
+| HEDEF | Holding | 2023, 2024 | 0 | **-** | 99.8 | - | 2 zarar yılı (2023, 2024); 2026'da zararlı çeyrek; Borç yükü yüksek; Konsolidasyon: elle incele; Finansal yatırımlar büyük (düşülmedi); ALARM: kâr yarıya düştü (-91% USD) |
 | PEKGY | Gayrimenkul | 2022 | 0 | **-** | 12.9 | - | 1 zarar yılı (2022); Bedelli artırım (2025); Son bilanço eski (2026/6); 2026'da zararlı çeyrek; Para nerede? (FNA/kâr düşük); Borç yükü yüksek; Finansal yatırımlar büyük (düşülmedi) |

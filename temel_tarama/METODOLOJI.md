@@ -5,6 +5,7 @@ Bu doküman, Mental Yatırım kanalının üç videosundan **yalnızca yayıncı
 - **Video 1:** Firma değeri / temettü, Gürsel örneği
 - **Video 2:** Canlı yayın; MSCI, temettü vermeyenler, kırmızı bayraklar
 - **Video 3:** Düzeltilmiş değer ve TMS 33
+- **Video 4:** Piyasa düşerken para kazanmak; kazanma koşulu, süreklilik, kademeli satış
 
 İşaretler:
 - **[Y]** Yayıncının doğrudan söylediği kural
@@ -21,6 +22,13 @@ Bu doküman, Mental Yatırım kanalının üç videosundan **yalnızca yayıncı
 - Varsayımlar doğruysa bu bir **"kazanma koşulu"** olur ve fiyat hareketi önemsizleşir. [Y]
 - Yatırım fiyatla değil, **net kâr ve temettüyle** takip edilir. Kasap örneği: "İşler nasıl?" sorusunun cevabı "dükkânı 10'a satarım" değildir. [Y]
 - Ne kadar kâr edeceğini kabaca bile tahmin edemediğin şirkete yatırım yapılmaz. "Ne aldığını bil." [Y]
+
+**Kazanma koşulu (Video 4)** [Y]
+- Örnek: piyasa değeri 10, kasa 4, borç 3, net kâr 2, temettü 1. Kârla 5, temettüyle 10 yılda kendini çıkarır. Fiyat her yıl düşse bile kâr sürdükçe para kazanılır: temettü cebe girer, kalan kâr borcu öder, faiz azaldıkça kâr büyür.
+- Kâr zararı = alınan temettüler + o günkü piyasa değeri − alış fiyatı. Toplanan temettüler her yıl yükseldiği için, piyasa değeri sıfıra inse bile bir noktadan sonra zarar mümkün değildir ("sandviç teoremi").
+- Koşul: şirket kâr etmeye ve temettü dağıtmaya **devam etmeli**. Temettü yoksa kazanç piyasanın fiyatlamasına mahkûmdur; bu spekülasyondur.
+- **Süreklilik koşulu:** Kesin kazanç için kâr ve temettünün en az 10 (tercihen 15) yıl sürmesi gerekir. Buffett'ın "hendek" metaforunun asıl anlamı rekabet değil, işin sürekliliğidir. Giriş bariyeri düşük olsa da süreklilik varsa yeterlidir.
+- Takip fiyatla değil, çeyreklik finansallarla yapılır. "Yaptığın işten şüphe mi ediyorsun? Aç net kâr rakamına bir daha bak."
 
 **Hiyerarşi** [Y]
 
@@ -85,7 +93,11 @@ Yayıncıya göre pay kısmı, paydaya göre çok daha az tahmin gerektiriyor. "
 ## 5. Karar kuralları [Y]
 
 - **Alım:** Düzeltilmiş değer ≤ önümüzdeki **10 yılın** temettüsü, dolar bazında. İstisnai durumda 15 yıla kadar esnetilebilir; 3–5 yıl daha da iyi. Fiyat alır almaz yarıya düşse bile rahat olunacak alımlar yapılır.
-- **Satış:** Normal dalgalanmada satılmaz. Yayıncı piyasa ortalamasını en az F/K 10 olarak görüyor; 8'de de 11'de de satmıyor. Fiyat değerin ~2 katına çıkarsa, yani 10 yıllık kira bir anda ödeniyorsa satılır.
+- **Fiyat düşüşü alım sebebi değildir (Video 4):** "Fiyat düştü. Neden alayım ki? Alımımı gerektirecek bir durum yok." Fiyatın düşmesi üzmez, çıkması sevindirmez.
+- **Alarm, yani "eyvah" anı (Video 4):** Fiyat değil, temeldeki sapma. "2 kâr bekliyordum, net kâr 1 geldi." "1 temettü bekliyordum, 0,1 verilecekmiş." Bu durumda tez yeniden incelenir.
+- **Sevinilecek haberler (Video 4):** Kârı kalıcı artıran gelişmeler: yeni yatırım fırsatı, borç ödendikçe düşen faiz, vergi indirimi, teşvik, olumlu sektör düzenlemesi.
+- **Değer (Video 4):** 2 kâr eden ve 1 temettü veren şirketin değeri "en az 20", yani yaklaşık **10 × kâr**. Yayıncı piyasa ortalamasını da en az F/K 10 olarak görüyor; 8'de de 11'de de satmıyor.
+- **Kademeli satış (Video 4):** Değerin altında hiçbir şey yapılmaz. Değerde (20) ve %10 üstünde (22) de satılmaz; o noktada alternatiflere bakılır: aynı kirayı daha ucuza veren başka iş, mevduat faizi, Eurobond. %50 üstünde (30) payın %50'si, 32'de %30'u daha, 33'te tamamı satılır. Gelir, kârının 5–7,5 katına alınabilecek başka işlere yönlendirilir. (Video 1–3'teki "~2 katında sat" ifadesini Video 4 bu kademelerle somutlaştırıyor.)
 - **Takas:** 40 yıllık kirasına satılan şirket satılıp 10 yıllık kirasına satılan alınabilir. Bu sık al-sat demek değil.
 - **Tez bozulursa çıkış:** "Kentsel dönüşüm" örneği. Temel bozulduğunda biraz zararına da olsa satılır.
 - **Çeşitlendirme:** Bilgi azaldıkça şirket sayısı artmalı. Yeni başlayana ~40 temettü şirketi öneriyor.
@@ -109,6 +121,10 @@ Tarama karar vermez, **aday listesini daraltır**. Gerçek 10 yıllık projeksiy
 | **DD: stok ve alacaklar** | Mekanik düzeltme yapılmaz, elle incelenir | – |
 | **Payda** | 2026 temettüsü (USD, ödeme ayının kuruyla), 2022–23 ortalamasından 2025–26 ortalamasına USD büyüme (yıllık −%10…+%15 ile sınırlı), %8 ile indirgenir | [Y] mantık, [V] sayılar |
 | **Geri ödeme yılı** | DD'nin indirgenmiş temettülerle kaç yılda geri ödendiği. ≤10 GEÇTİ, 10–15 SINIRDA, >15 GEÇMEDİ. TTM ana ortaklık kârı ≤ 0 ise ELENDİ. | [Y] |
+| **Fiyat/Değer** | DD / (10 × TTM kâr). Örnekte nakit ≈ borç olduğu için fiyat yerine DD kullanılır. | [Y] 10×kâr, [V] DD ile kıyas |
+| **Satış bölgesi** | Fiyat/Değer ≥ 1,50 → %50 sat; ≥ 1,60 → %80; ≥ 1,65 → tamamı. Elde olmayan hisse için "değerinin çok üstünde" anlamına gelir. Karar sütununu değiştirmez. | [Y] |
+| **Alarm** | TTM kâr (USD) bir önceki yıla göre yarıya düştüyse ya da zarara döndüyse; 2026 temettüsü (USD) 2025'e göre yarıya düştüyse. Beklenti yerine geçen yıl kullanılır. Karar sütununu değiştirmez; üç taramada da gösterilir. | [Y] mantık, [V] beklenti vekili ve temettü eşiği |
+| **Süreklilik vekili** | 2021–25 en düşük USD kâr, medyanın dörtte birinin altındaysa "kâr dalgalı" bayrağı. Gerçek süreklilik (hendek) elle değerlendirilir. | [Y] mantık, [V] eşik |
 | **Bayraklar** | 2026'da zararlı çeyrek; TTM zarar; faaliyet nakit akışı / kâr < 0,5 ("para nerede?"); diğer alacaklar > kâr (ilişkili taraf vekili); net borç / kâr > 3; bedelli sermaye artırımı; geri alınmış pay; holding ya da aracı kurum (elle); dağıtım > kârın 1,2 katı | [Y] mantık, [V] eşikler |
 
 ### Bilinen sınırlar
@@ -185,6 +201,8 @@ Gruplar sabit yıl aralıklarına göre değil, **2026'da biten kesintisiz ödem
 | **YAKIN** | ≤ %50 |
 | **UZAK** | > %50 |
 | **Kısa geçmiş** | Veri 2019'dan sonra başlıyor; "tüm zamanların dibi" kısa bir dönemin dibidir |
+
+**Yayıncıyla ilişkisi:** Video 4'te açıkça "fiyat düştü, neden alayım ki?" diyor. ATL katmanı bu yüzden alım sinyali olarak kullanılmamalıdır. En fazla, yöntemden zaten geçmiş şirketler arasında ilk alımın sırasını belirlemeye yardım eder.
 
 **Uyarı:** Altının güçlü yükseldiği dönemlerde hisselerin çoğu aynı anda dibe yaklaşır (14.12.2026'da 623 hissenin 397'si dibini 2026'da yapmış, medyan uzaklık %29). Dibe yakınlık bu yüzden piyasa geneline göre okunmalıdır.
 

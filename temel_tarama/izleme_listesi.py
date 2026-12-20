@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from mental_tarama import (  # noqa: E402
     BAYRAK_CFO_KAR, BAYRAK_DIGER_ALACAK, BAYRAK_FIN_YAT_PD, BAYRAK_NET_BORC,
     BUGUN_YIL, BUYUME_TABAN, BUYUME_TAVAN, ELLE_SEKTORLER, ESIK_YIL, ESIK_YIL_ESNEK, FIN_YAT_KATSAYI,
-    _geri_odeme_yili, borc_carpani, nakit_katsayisi, temettu_ozet,
+    _geri_odeme_yili, alarm_hesapla, borc_carpani, nakit_katsayisi, temettu_ozet,
 )
 
 NAKIT_KATSAYI_HIC = 0.10       # [Y] temettü vermeyen: 10'u 1 say
@@ -105,6 +105,7 @@ def hesapla(firma: pd.DataFrame, tem: pd.DataFrame, fx: pd.DataFrame) -> pd.Data
     df["dd_netkar"] = np.where(df["np_ttm"] > 0, df["dd"] / df["np_ttm"], np.inf)
     df["geri_odeme_yili"] = df.apply(_geri_odeme_yili, axis=1)
     df.loc[df["grup"] == "HİÇ VERMEMİŞ", "geri_odeme_yili"] = np.nan
+    df = alarm_hesapla(df, fx)  # Video 4 "eyvah" alarmları
 
     bay = []
     for _, r in df.iterrows():
@@ -127,6 +128,8 @@ def hesapla(firma: pd.DataFrame, tem: pd.DataFrame, fx: pd.DataFrame) -> pd.Data
             f.append("Finansal yatırımlar büyük (düşülmedi)")
         if r["dagitim_orani"] > 1.2:
             f.append("Dağıtım > kâr (tek seferlik olabilir)")
+        if r["alarm"]:
+            f.append(r["alarm"])
         bay.append(f)
     df["bayraklar"] = ["; ".join(x) for x in bay]
     df["bayrak_sayisi"] = [len(x) for x in bay]
