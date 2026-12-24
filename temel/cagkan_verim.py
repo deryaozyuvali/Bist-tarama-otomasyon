@@ -1,6 +1,7 @@
 """Çağkan FCF'ine göre P/FCF ve FCF verimi sıralaması (2026/09 TTM).
 
-Çağkan FCF (sahibe nakit akışı) = CFO − min(CAPEX, amortisman) − |kira ödemeleri|.
+Çağkan FCF (serbest nakit akışı) = CFO − min(CAPEX, amortisman) − |kira ödemeleri|.
+    min(CAPEX, amortisman) Çağkan'ın formülü değil, bakım yatırımı için bizim vekilimiz.
     CAPEX boşsa bakım yatırımı = amortisman; amortisman yoksa ya da ≤ 0 ise CAPEX'in tamamı.
     Belgeyle kanıtlı düzeltmeler (temel/sna_duzeltme.csv) formülün yerine geçer.
 GEM FCF   : FCF_MASTER, 'FCF · güncel baz (mn TL)' (aynı güncel piyasa değeriyle karşılaştırma için).
