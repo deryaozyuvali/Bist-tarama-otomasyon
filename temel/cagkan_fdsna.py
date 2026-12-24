@@ -5,10 +5,9 @@ büyüme yatırımı ve tek seferlik etkiler düzeltilmeli, kira ödemeleri (TFR
 Kredi faizi nakit akışta nerede gösterildiyse orada bırakılır (temel/ham/fdsna/siniflama.csv, tur=faiz_isletme: notu olanlar).
 Bakım yatırımının nasıl ölçüleceğini, FD'nin bileşenlerini söylemiyor; aşağıdakiler bizim vekilimizdir.
 
-SNA  = CFO − bakım yatırımı − kira ödemesi − finansmana yazılmış işletme ödemesi
-  finansmana yazılmış işletme ödemesi: kart komisyonu, mal alımı vade farkı gibi giderler nakit akışta finansman
-      bölümünde ödeniyorsa (temel/ham/fdsna/siniflama.csv, tur=dus; 9 aylık × 4/3). Çağkan'ın söylediği bir madde değil,
-      bizim sınıflama düzeltmemiz.
+SNA  = CFO − bakım yatırımı − kira ödemesi
+  Kart komisyonu, vade farkı gibi finansmana yazılmış giderler düşülmez (Çağkan söylemiyor); tutarları
+      temel/ham/fdsna/siniflama.csv'de durur ve Not'a "düşülürse FD/SNA ≈" diye yazılır.
   bakım yatırımı = min(işletme yatırımı, amortisman); işletme yatırımı = maddi + maddi olmayan varlık alımı
       (yatırım amaçlı gayrimenkul alımı büyüme sayılır). Amortisman yoksa yatırımın tamamı.
   Yatırım ya da kira için 12 aylık değer boşsa veya 9 aylıktan küçükse 9 aylık × 4/3 kullanılır.
@@ -118,11 +117,6 @@ def hesapla():
         sna = r["cfo"] - nz(bk) - kira
         if k in duz.index:
             sna = duz[k]
-        tasinan, sna_oncesi = 0.0, sna
-        if k in sinif.index and sinif.at[k, "tur"] == "dus":
-            tasinan = sinif.at[k, "ttm_mn"]
-            sna -= tasinan
-
         # --- önceki iki yıl (aynı ay, 12 ay) ---
         w = [sna]
         for i, yil in ((1, 2025), (2, 2024)):
@@ -151,10 +145,7 @@ def hesapla():
             notlar.append(f"son finansal rapor 2026/{e['ay']:.0f}; rakamlar o döneme göre")
         if k in konk.index:
             notlar.append(f"KONKORDATO ({konk[k]})")
-        if tasinan:
-            onceki = f"düşülmeden FD/SNA {fd / sna_oncesi:.1f}".replace(".", ",") if sna_oncesi > 0 else "düşülmeden de SNA eksi"
-            notlar.append(f"{sinif.at[k, 'aciklama']}: {sayi(tasinan)} mn SNA'dan düşüldü ({onceki})")
-        elif k in sinif.index and sinif.at[k, "tur"] == "faiz_isletme":
+        if k in sinif.index and sinif.at[k, "tur"] == "faiz_isletme":
             x = sinif.at[k, "ttm_mn"]
             notlar.append(f"ödenen faiz işletme nakdinde ({sayi(x)} mn); eklenirse " +
                           (f"FD/SNA ≈ {fd / (sna + x):.1f}".replace(".", ",") if sna + x > 0 else "SNA yine eksi"))
@@ -206,7 +197,7 @@ def hesapla():
             "Sürdürülebilir": surdurulebilir(w), "FD (mn TL)": fd, "SNA (mn TL)": sna,
             "Piyasa değeri (mn TL)": p, "Net borç + azınlık (mn TL)": nb + az, "Not": "; ".join(notlar),
             "CFO": r["cfo"], "İşletme yatırımı": yatirim, "Amortisman": a, "Bakım yatırımı": bk,
-            "Kira ödemesi": kira, "Finansmandan taşınan": tasinan, "SNA 1 yıl önce": w[1], "SNA 2 yıl önce": w[2],
+            "Kira ödemesi": kira, "SNA 1 yıl önce": w[1], "SNA 2 yıl önce": w[2],
             "İşletme sermayesi etkisi": wc,
         })
 
@@ -218,11 +209,9 @@ def hesapla():
     return df
 
 
-ANA = ["Sıra", "Kod", "Şirket", "FD/SNA", "FD/SNA < 10", "Sürdürülebilir", "FD (mn TL)", "SNA (mn TL)",
-       "Piyasa değeri (mn TL)", "Net borç + azınlık (mn TL)", "Not"]
-HESAP = ["Kod", "CFO", "İşletme yatırımı", "Amortisman", "Bakım yatırımı", "Kira ödemesi", "Finansmandan taşınan",
-         "SNA (mn TL)",
-         "SNA 1 yıl önce", "SNA 2 yıl önce", "İşletme sermayesi etkisi"]
+ANA = ["Sıra", "Kod", "Şirket", "FD/SNA", "Sürdürülebilir"]
+HESAP = ["Kod", "FD (mn TL)", "SNA (mn TL)", "CFO", "Bakım yatırımı", "Kira ödemesi",
+         "SNA 1 yıl önce", "SNA 2 yıl önce", "Not"]
 GENISLIK = {"Sıra": 6, "Kod": 9, "Şirket": 44, "FD/SNA": 9, "FD/SNA < 10": 11, "Sürdürülebilir": 13, "Not": 90}
 
 
@@ -250,8 +239,6 @@ def sayfa(ws, df, ad):
 
 
 def yaz(df):
-    s = pd.read_csv(FDS("siniflama.csv"))
-    TASINAN = list(s.loc[s["tur"] == "dus", "kod"])
     wb = Workbook()
     ws = wb.active
     ws.title = "FD_SNA"
@@ -263,30 +250,27 @@ def yaz(df):
                      "üstte görünür. SNA'sı sıfır ya da eksi olanlar en altta, FD/SNA boş."),
         ("Çağkan'ın dediği", "FD/SNA 10'un altında ve sürdürülebilir olmalı; büyüme yatırımı ve tek seferlik etkiler "
                              "düzeltilmeli; kira ödemeleri (TFRS 16 faizi dahil) düşülmeli."),
-        ("SNA (bizim vekil)", "CFO − bakım yatırımı − kira ödemesi − finansmana yazılmış işletme ödemesi. Bakım yatırımı = "
-                              "maddi ve maddi olmayan varlık alımı ile amortismanın küçüğü; yatırım amaçlı gayrimenkul alımı "
-                              "büyüme sayıldı."),
-        ("Finansmana yazılmış", "Kart komisyonu, mal alımı vade farkı gibi giderler nakit akışta finansman bölümünde ödenmişse "
-                                "SNA'dan düşüldü (9 aylık × 4/3). Çağkan bunu söylemedi, bizim düzeltmemiz. Yalnız "
-                                "dipnotu kontrol edilen perakende ve tüketici şirketlerinde uygulandı: " +
-                                ", ".join(sorted(TASINAN)) + ". Not sütununda düşülmeden önceki FD/SNA da yazıyor."),
+        ("SNA (bizim vekil)", "CFO − bakım yatırımı − kira ödemesi. Bakım yatırımı = maddi ve maddi olmayan varlık "
+                              "alımı ile amortismanın küçüğü; yatırım amaçlı gayrimenkul alımı büyüme sayıldı."),
+        ("Finansmana yazılan giderler", "Kart komisyonu, vade farkı, türev ve banka komisyonu ödemeleri SNA'dan "
+                                        "düşülmedi (Çağkan söylemiyor). Düşülürse ne olacağı Hesap sayfasındaki Not'ta."),
         ("9 aylık kuralı", "Yatırım ya da kira için 12 aylık değer boş veya 9 aylıktan küçükse 9 aylık × 4/3."),
-        ("Kira faizi", "Yalnız raporda ayrıca görülen ve sonucu etkileyebilecek şirketlerde eklendi; diğerlerinde SNA biraz "
-                       "yüksek olabilir."),
+        ("Kira faizi", "Kira ödemesi satırında olmadığı raporda görülen şirketlerde eklendi. Sonucu "
+                       "değiştirebilecek şirketlerden MGROS, SOKM, AEFES ve BIZIM'de faiz zaten kira ödemesinin içinde. "
+                       "DYOBY'de rapordan anlaşılmıyor; ayrı ödeniyorsa FD/SNA 10'u geçebilir. Diğer şirketlerde "
+                       "tek tek bakılmadı."),
         ("FD (bizim vekil)", "Piyasa değeri (24.12.2026) + net borç (kira yükümlülüğü dahil) + azınlık payları."),
         ("Kredi faizi", "Ödenen kredi faizi, şirket nakit akışta nerede gösterdiyse orada bırakıldı: finansmanda "
                         "gösterenlerde SNA faiz öncesi, işletmede gösterenlerde faiz sonrası. Farkın büyük olduğu FROTO, "
-                        "TCELL, ERBOS ve SOHOE'de faiz eklenmiş FD/SNA Not'ta."),
-        ("Sürdürülebilir", "Son 12 ayda SNA > 0 ve 30 Eylül'de biten son üç yıllık dönemin en az 2/3'ünde > 0. "
-                           "Finansmana yazılmış düzeltmesi yalnız son 12 aya uygulandı; aynı tutar önceki yıllardan da "
-                           "düşülse sonuç değişmiyor."),
+                        "TCELL, ERBOS ve SOHOE'de faiz eklenmiş FD/SNA Hesap sayfasındaki Not'ta."),
+        ("Sürdürülebilir", "Son 12 ayda SNA > 0 ve 30 Eylül'de biten son üç yıllık dönemin en az 2/3'ünde > 0."),
         ("Kapsam", "Holding, banka, GYO, sigorta/emeklilik ve yatırım ortaklıkları hariç (FCF_MASTER sınıflamasına göre; "
                    "adında 'Holding' geçen GSDHO, LYDHO ve GRTHO orada 'Standart' olduğu için listede). Kardemir tek satır "
                    "(KRDMD)."),
         ("Veri", "CFO ve yatırım: GEM FCF_MASTER (22.12.2026), 2026/9 son 12 ay. Kira, önceki yıllar, net borç ve "
                  "işletme sermayesi: EVO/Fintables. Düzeltmeler: 2026/9 finansal raporları."),
-        ("Tek seferlik", "İşletme sermayesi çözülmesi SNA'dan çıkarılmadı; SNA'nın yarısından büyükse Not'ta yazıyor. "
-                         "Finansmandaki türev ödemeleri ve DAGI'nin banka komisyonu düşülmedi; düşülmüş hâli Not'ta."),
+        ("Tek seferlik", "İşletme sermayesi çözülmesi SNA'dan çıkarılmadı; SNA'nın yarısından büyükse Hesap sayfasındaki "
+                         "Not'ta yazıyor."),
     ]:
         bilgi.append(satir)
     bilgi.column_dimensions["A"].width = 18

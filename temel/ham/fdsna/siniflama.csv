@@ -1,12 +1,12 @@
 kod,tur,ttm_mn,aciklama,kaynak
-MAVI,dus,2552.5,kart komisyonu ve mal alımı iskonto faizi finansmanda ödeniyor,"9A: kart 764,2 + iskonto 1.150,2 mn (dipnot ve nakit akış 'diğer finansal nakit çıkışları'); x4/3"
-TKNSA,dus,4328.0,kart komisyonu ve vade farkı finansmanda ödeniyor,9A: 3.246 mn (dipnot; nakit akış 'ödenen diğer finansman maliyetleri'); x4/3
-MGROS,dus,5383.9,kart komisyonu finansmanda ödeniyor,"9A: 4.037,9 mn (dipnot; finansmandaki ödenen faiz 4.053,9 = kart + banka kredisi 28,0); x4/3"
-SOKM,dus,4995.7,POS tahsilat gideri (kart komisyonu) finansmanda ödeniyor,"9A: 3.746,8 mn (dipnot; finansmandaki ödenen faiz 3.955); x4/3"
-BIZIM,dus,1085.6,"nakdi kredisi yok, finansmanda ödenen 'faiz ve komisyon' işletme maliyeti (çıkarım)","9A: 814,2 mn (nakit akış); Not 4: finansal borcun tamamı kiralama; x4/3"
-VAKKO,dus,679.9,kart komisyonu finansmanda ödeniyor,"9A: 509,95 mn (dipnot; finansmandaki ödenen faiz 650,3); x4/3"
-KOTON,dus,665.4,kart komisyonu finansmanda ödeniyor,"9A: 499,0 mn (dipnot; işletme bölümünde faiz/komisyon ödemesi yok); x4/3"
-ARZUM,dus,199.1,banka komisyonu/POS ve vade farkı finansmanda ödeniyor,"9A: 61,8 + 87,5 mn (dipnot; finansmandaki ödenen faiz 657,3); x4/3"
+MAVI,not,2552.5,kart komisyonu ve mal alımı iskonto faizi finansmanda ödeniyor,"9A: kart 764,2 + iskonto 1.150,2 mn (dipnot ve nakit akış 'diğer finansal nakit çıkışları'); x4/3"
+TKNSA,not,4328.0,kart komisyonu ve vade farkı finansmanda ödeniyor,9A: 3.246 mn (dipnot; nakit akış 'ödenen diğer finansman maliyetleri'); x4/3
+MGROS,not,5383.9,kart komisyonu finansmanda ödeniyor,"9A: 4.037,9 mn (dipnot; finansmandaki ödenen faiz 4.053,9 = kart + banka kredisi 28,0); x4/3"
+SOKM,not,4995.7,POS tahsilat gideri (kart komisyonu) finansmanda ödeniyor,"9A: 3.746,8 mn (dipnot; finansmandaki ödenen faiz 3.955); x4/3"
+BIZIM,not,1085.6,"nakdi kredisi yok, finansmanda ödenen 'faiz ve komisyon' işletme maliyeti (çıkarım)","9A: 814,2 mn (nakit akış); Not 4: finansal borcun tamamı kiralama; x4/3"
+VAKKO,not,679.9,kart komisyonu finansmanda ödeniyor,"9A: 509,95 mn (dipnot; finansmandaki ödenen faiz 650,3); x4/3"
+KOTON,not,665.4,kart komisyonu finansmanda ödeniyor,"9A: 499,0 mn (dipnot; işletme bölümünde faiz/komisyon ödemesi yok); x4/3"
+ARZUM,not,199.1,banka komisyonu/POS ve vade farkı finansmanda ödeniyor,"9A: 61,8 + 87,5 mn (dipnot; finansmandaki ödenen faiz 657,3); x4/3"
 TUPRS,not,49573,türev işlem ödemesi finansman nakdinde (50 mlr),"EVO nakit akış, son 12 ay"
 ULKER,not,3182,"türev işlem ödemesi finansman nakdinde (3,2 mlr)","EVO nakit akış, son 12 ay"
 DAGI,not,81.0,banka komisyonu (kart komisyonu olup olmadığı belirsiz),"9A: 60,7 mn (dipnot); x4/3"
