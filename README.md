@@ -95,7 +95,8 @@ listeye girmek "al" demek değildir, elle inceleme listesini daraltır.
   çeyrekte bir güncellemek yeterli.
 - **KAP rapor arşivi — rapor indirmeden önce buraya bak:** 2026/9 raporlarının metinleri
   `temel/ham/kap/rapor_metin_2026_09.tar.xz` (577 dosya), KAP tabloları `tablo_2026_09.tar.xz` (568 dosya),
-  bildirim numaraları `bildirim_2026_09.csv`; 13 şirketin 2025 raporları `*_2025.*`. `python3 temel/kap_rapor.py ac KLASOR` hepsini açar; `indir`
+  bildirim numaraları `bildirim_2026_09.csv`; 2025 raporları `rapor_metin_2025_12`, tabloları `tablo_2025_12` ve
+  `tablo_2025_09` (13 şirketin ikisi de `*_2025.*` içinde), numaraları `bildirim_2025.csv`. `python3 temel/kap_rapor.py ac KLASOR` hepsini açar; `indir`
   yalnız klasörde olmayanları indirir, `sakla` yenileri arşive ekler.
 - **Çağkan'ın FD/FAVÖK ve FD/FCF'si (bütün evren):** `python3 temel/cagkan_excel.py` →
   `results/temel/2026-12-24/Cagkan_FD_FAVOK_FCF.xlsx`. Dört koşulu geçenler: `python3 temel/cagkan_dort_kosul.py`.

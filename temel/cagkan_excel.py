@@ -56,11 +56,31 @@ NOT = {
     "THYAO": "Yatırımdan finansal yatırım alımları çıkarıldı",
     **{k: "Rapordaki ters faiz işareti düzeltildi" for k in ["DMSAS", "KCAER"]},
     "SOKM": "2025'te iki kez yazılan kira faizi düzeltildi",
-    **{k: "Şirket raporu esas alındı (Evo'dan farklı)" for k in ["BOBET", "EGEPO", "KMPUR", "PLTUR"]},
+    **{k: "Şirket raporu esas alındı (Evo'dan farklı)" for k in ["BOBET", "EGEPO", "KLKIM", "KMPUR", "PLTUR", "SNICA", "YKSLN"]},
     # Faizi yazmayan ortak borcu: işletme nakdinde bırakıldı
-    "FRMPL": "FCF'in 139 mn'si ortağa borç artışı; onsuz FD/FCF 11,7",
     "MANAS": "2026'da ortaklardan 616 mn borç girdi; onsuz FCF eksi",
 }
+
+# duzeltme.csv'deki 2025 düzeltmeleri: 12 ay = 9A26 + 2025 - 9A25 olduğundan 2025 ve 9A25 aynı esasta olmalı
+ILK_HAL = sorted({d["kod"] for d in t.csv_satir(m.DUZELTME) if d["kaynak"].startswith("2025/9 raporunun ilk hâli")})
+YERI_FARKLI = {"Temettü": ["GRSEL", "MTRKS", "SEGMN", "SONME"], "Finansal yatırım": ["EDATA", "EUREN", "PAPIL"],
+               "Faiz geliri": ["KRTEK"], "Arsa satışı": ["ALCAR"]}
+VERGI_BASKA = ["AVPGY", "FRMPL", "KRSTL", "SANEL"]
+EK_NOT = [      # NOT'a eklenir; bir şirkette birden çok olabilir
+    ("2025 son çeyreği ilk yayımlanan 2025/9 raporuyla hesaplandı", ILK_HAL),
+    *[(f"{ad} iki raporda farklı bölümde, aynı yere alındı", it) for ad, it in YERI_FARKLI.items()],
+    ("Kur çevrim farkı iki raporda farklı bölümde, FD/FCF yaklaşık", ["A1YEN"]),
+    ("Başka bölüme yazılan vergi ödemesi düşüldü", VERGI_BASKA),
+    ("Şirket 2025 rakamlarını enflasyona göre güncellememiş", ["PKENT"]),
+    ("Aralık 2026 bedellisinden gelen 1.484 mn net borçtan düşüldü", ["BUCIM"]),
+    ("Enflasyon etkisi 2025 işletme nakdine karışmış, FD/FCF 7-11 de olabilir", ["AYDEM"]),
+    ("2025 maliyeti iki raporda farklı, FD/FAVÖK güvenilir değil", ["REEDR"]),
+    ("2025/9 rakamı iki raporda farklı, FD/FCF 2,5 de olabilir", ["GZNMI"]),
+]
+# İşletme nakdinin içinde bırakılan kalem (12 ay, FCF'e geri eklenince)
+ONSUZ = {"FRMPL": (-139.22, "FCF'in 139 mn'si ortağa borç artışı"),
+         **{k: (v, f"FCF'ten {v:.0f} mn temettü de düşülmüş") for k, v in
+            {"DOFER": 10.7, "KIMMR": 100.0, "KSTUR": 79.9, "MSGYO": 210.7}.items()}}
 
 
 def sayi_yaz(x):
@@ -105,6 +125,10 @@ def satir(ws, i, x, r):
 
     diger = m.DIGER_YUK.get(k, 0)
     p = [NOT[k]] if k in NOT else []
+    p += [n for n, it in EK_NOT if k in it]
+    if k in ONSUZ:
+        v, ad = ONSUZ[k]
+        p.append(f"{ad}, onsuz FD/FCF {x['fd'] / (x['fcf'] + v):.1f}".replace(".", ","))
     if x["fd"] > 0 and diger > 0.05 * x["fd"] and k != "MEGMT":
         p.append(f"Net borca girmeyen {bin_ayir(diger)} mn finansal borç var")
     if x["kredi"]:
@@ -254,8 +278,23 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
             (kod(t.NET_BORC_DISI), "Kira yükümlülüğü net borcun dışında olduğu için FD'den ayrıca düşülmedi."),
             (", ".join(KIRA_CFO_ICINDE), "Kira, işletme nakit akışından zaten düşülmüş. İki kez düşülmesin diye nakit akışına geri eklendi."),
         ]),
-        ("Evo'dan farklı alınan nakit akışı ve yatırım rakamları", [
+        ("Evo'dan farklı alınan rakamlar", [
             ("", "Şirketin raporuyla tutmayan satırlar rapordaki tutarla değiştirildi. Rakamlar mn TL; sırası: 2026 ilk 9 ay / 2025 / 2025 ilk 9 ay."),
+            (f"2025 son çeyreği ({len(ILK_HAL)} şirket)", "Son çeyrek = 2025 − 2025 ilk 9 ay. Bu şirketler 2025'in ilk 9 ayını 2026/9 raporunda "
+                            "değiştirerek yazmış; 2025 yıllık raporları ise ilk yayımlanan hâle göre. Son çeyrek doğru çıksın diye ilk 9 ay, ilk "
+                            "yayımlanan 2025/9 raporundan alındı ve Eylül 2026 alım gücüne çevrildi (x 1,29732; enflasyon "
+                            "muhasebesi uygulamayan A1YEN ve SEKUR hariç): " + kod(ILK_HAL)
+                            + ". FAVÖK'ü de değişenler: " + kod(k for k, a in evo if a == "favok_ttm" and k in ILK_HAL) + "."),
+            ("Yeri değişen kalemler", "Aynı kalem 2026/9 raporunda ve 2025 yıllık raporda farklı bölümde; 2025 yılı 2026/9 raporundaki bölümlere göre "
+                                      "düzeltildi. " + "; ".join(f"{ad}: {kod(it)}" for ad, it in YERI_FARKLI.items())
+             + ". A1YEN'de kur çevrim farkı, nakit üzerindeki kur etkisiyle birleştirildi (yaklaşık)."),
+            ("Başka bölüme yazılan vergi", "Ödenen vergi yatırım ya da finansman bölümüne yazılmış; işletme nakit akışından düşüldü. Düzeltilen: "
+             + "; ".join(f"{k} {uclu(k, 'cfo')}" for k in VERGI_BASKA) + ". SONME'de 2025 ilk 9 ayın 3 mn'lik vergisi de düşüldü."),
+            ("KLKIM, SNICA, YKSLN", "KAP'a girilen tablo (Evo da onu kullanıyor) şirketin kendi raporuyla tutmuyor; işletme nakit akışı rapordan alındı: "
+             + "; ".join(f"{k} {uclu(k, 'cfo')}" for k in ["KLKIM", "SNICA", "YKSLN"]) + "."),
+            ("BUCIM", "2025 ilk 9 ayda faiz geliri düzeltmesi raporda ters işaretli; düzeltilen işletme nakit akışı: " + uclu("BUCIM", "cfo")
+             + ". Pay sayısı Aralık 2026'daki bedelli sonrası olduğu için kasaya giren 1.484 mn net borçtan düşüldü."),
+            ("PKENT", "Şirket 2026/9 raporunda 2025 rakamlarını enflasyona göre güncellememiş; 2025 yılı da güncellenmeden alındı."),
             (kod(IMTIYAZ), "Yatırım harcamasına imtiyaz (dağıtım şebekesi) yatırımları eklendi. " + eklenen(IMTIYAZ)),
             (kod(AVANS), "Yatırım harcamasına duran varlık avansları eklendi. " + eklenen(AVANS)),
             ("TRILC", "Yatırım harcaması brüt alım: " + uclu("TRILC", "yat") + ". Evo satışla netleşmiş tutarı gösteriyor."),

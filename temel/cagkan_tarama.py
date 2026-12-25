@@ -12,7 +12,8 @@ Bankalar, sigorta, aracı kurum, diğer finans ve holdingler dışarıda.
 Girdi (mn TL, 2026/9 alım gücü): temel/ham/cagkan/girdi.csv ve favok.csv (Evo; 12 ay = 9A26 + 2025 - 9A25);
 kira.csv (ödeme Evo; borç KAP bilançosu; ikisinde de ayrı satır yoksa KAP'taki rapor PDF'inin dipnotları).
 kira.csv'de borcun 0 yazması: bilanço gününde kira borcu kalmadığı dipnottan görüldü.
-duzeltme.csv: işletme nakdi ya da yatırım satırı şirketin raporuyla tutmayanlar (oku() uygular).
+duzeltme.csv: üç dosyadaki rakamı şirketin raporuyla tutmayanlar (m.duzelt() uygular). Çoğu 2025/9: şirket bu rakamı 2026/9 raporunda
+değiştirmiş, 2025 yıllık raporu ise ilk yayımlanan hâle göre. 2025 son çeyreği doğru çıksın diye 2025/9 ilk rapordan alınır.
 ortak_kredisi.csv: "İlişkili Taraflara Diğer Borçlar"da duran, dipnotunda faiz işlediği yazan krediler (FD'nin %5'inden büyükler;
 gruptan daha büyük alacağı olan ADESE, BESLR, IHEVA hariç). nakit_12ay: kredinin işletme nakdine yazılmış son 12 aylık hareketi.
 """
@@ -43,14 +44,14 @@ KIRA_FAIZ = {
     "ARZUM": (-25.144, -18.071 * 1.2432, -20.838),
     "DAGI": (-128.651, -153.218 * 1.2432, -154.317),
     "DESA": (-93.091, -123.489 * 1.2432, -82.324),
-    "KIMMR": (-144.803, 0.0, -127.901),
+    "KIMMR": (-144.803, 0.0, 0.0),   # 2025/9'un ilk hâlinde faiz işletme nakdinin içinde
     # 2025 yıllık dipnotu bulunamadı: 4. çeyrek = 2025 3. çeyrek
     "CMBTN": (-102.703, -98.311 - 28.654, -98.311),
     "PGSUS": (-5637.054, -4827.659 - 1645.079, -4827.659),
     # Finansal borcun tamamı kira: ödenen faiz kira faizi sayıldı
     "CITAS": (-74.201, 0.0, 0.0),
 }
-YILLIK_ICINDE = {"KIMMR"}       # 2025 yıllık işletme nakdi kirayı zaten içeriyor: FCF'ten yalnız 9 aylık fark düşülür
+YILLIK_ICINDE = {"KIMMR"}       # 2025 işletme nakdi (yıllık ve 9 ay) kirayı zaten içeriyor: FCF'ten yalnız 2026 ödemesi düşülür
 CFO_ICINDE = {"TMSN", "CITAS"}  # kira ödemesi işletme nakdinin içinde: FCF'ten ayrıca düşülmez
 
 NET_BORC_DISI = {"BTCIM", "EGSER"}  # kira borcu "diğer finansal yükümlülükler"de, Evo net borcu bunu saymaz: FD'den ayrıca düşülmez
@@ -91,7 +92,7 @@ def csv_oku(yol):
 
 def tara():
     rows, sektor = m.oku()
-    kiralar, favok, ortak = csv_oku(KIRA), csv_oku(FAVOK), csv_oku(ORTAK)
+    kiralar, favok, ortak = m.duzelt(csv_oku(KIRA), "kira"), m.duzelt(csv_oku(FAVOK), "favok"), csv_oku(ORTAK)
     icinde, disarida = m.ayir(rows, sektor)
     holding = [k for k in icinde if rows[k]["sektor"] == HOLDING or "holding" in rows[k]["unvan"].lower()]
     out = []
