@@ -1,0 +1,145 @@
+kod,sektor,neden
+AKBNK,Bankacılık,Bankacılık
+ALBRK,Bankacılık,Bankacılık
+GARAN,Bankacılık,Bankacılık
+HALKB,Bankacılık,Bankacılık
+ICBCT,Bankacılık,Bankacılık
+ISATR,Bankacılık,Bankacılık
+ISBTR,Bankacılık,Bankacılık
+ISCTR,Bankacılık,Bankacılık
+ISKUR,Bankacılık,Bankacılık
+KLNMA,Bankacılık,Bankacılık
+QNBTR,Bankacılık,Bankacılık
+SKBNK,Bankacılık,Bankacılık
+TSKB,Bankacılık,Bankacılık
+VAKBN,Bankacılık,Bankacılık
+YKBNK,Bankacılık,Bankacılık
+AGESA,Emeklilik,Emeklilik
+ANHYT,Emeklilik,Emeklilik
+BULGS,Girişim Sermayesi Yat. Ort.,Girişim Sermayesi Yat. Ort.
+GOZDE,Girişim Sermayesi Yat. Ort.,Girişim Sermayesi Yat. Ort.
+HDFGS,Girişim Sermayesi Yat. Ort.,Girişim Sermayesi Yat. Ort.
+HUBVC,Girişim Sermayesi Yat. Ort.,Girişim Sermayesi Yat. Ort.
+ICUGS,Girişim Sermayesi Yat. Ort.,Girişim Sermayesi Yat. Ort.
+ISGSY,Girişim Sermayesi Yat. Ort.,Girişim Sermayesi Yat. Ort.
+PRDGS,Girişim Sermayesi Yat. Ort.,Girişim Sermayesi Yat. Ort.
+VERTU,Girişim Sermayesi Yat. Ort.,Girişim Sermayesi Yat. Ort.
+AAGYO,Gayrimenkul,GYO
+ADGYO,Gayrimenkul,GYO
+AGYO,Gayrimenkul,GYO
+AHSGY,Gayrimenkul,GYO
+AKFGY,Gayrimenkul,GYO
+AKMGY,Gayrimenkul,GYO
+AKSGY,Gayrimenkul,GYO
+ALGYO,Gayrimenkul,GYO
+ASGYO,Gayrimenkul,GYO
+ATAGY,Gayrimenkul,GYO
+AVGYO,Gayrimenkul,GYO
+AVPGY,Gayrimenkul,GYO
+BASGZ,Enerji Üretim ve Dağıtım,GYO
+BEGYO,Gayrimenkul,GYO
+BKRGY,Gayrimenkul,GYO
+DGGYO,Gayrimenkul,GYO
+DZGYO,Gayrimenkul,GYO
+EGEGY,Gayrimenkul,GYO
+EKGYO,Gayrimenkul,GYO
+EYGYO,Gayrimenkul,GYO
+FZLGY,Gayrimenkul,GYO
+HLGYO,Gayrimenkul,GYO
+IDGYO,Gayrimenkul,GYO
+ISGYO,Gayrimenkul,GYO
+KGYO,Gayrimenkul,GYO
+KLGYO,Gayrimenkul,GYO
+KRGYO,Gayrimenkul,GYO
+KZBGY,Gayrimenkul,GYO
+KZGYO,Gayrimenkul,GYO
+LXGYO,Gayrimenkul,GYO
+MHRGY,Gayrimenkul,GYO
+MRGYO,Gayrimenkul,GYO
+MSGYO,Gayrimenkul,GYO
+NUGYO,Gayrimenkul,GYO
+OZGYO,Gayrimenkul,GYO
+OZKGY,Gayrimenkul,GYO
+PAGYO,Gayrimenkul,GYO
+PEKGY,Gayrimenkul,GYO
+PSGYO,Gayrimenkul,GYO
+RYGYO,Gayrimenkul,GYO
+SEGYO,Gayrimenkul,GYO
+SNGYO,Gayrimenkul,GYO
+SRVGY,Gayrimenkul,GYO
+SURGY,Gayrimenkul,GYO
+SVGYO,Gayrimenkul,GYO
+TDGYO,Gayrimenkul,GYO
+TRGYO,Gayrimenkul,GYO
+TSGYO,Gayrimenkul,GYO
+VKGYO,Gayrimenkul,GYO
+VRGYO,Gayrimenkul,GYO
+YGGYO,Gayrimenkul,GYO
+YGYO,Gayrimenkul,GYO
+ZERGY,Gayrimenkul,GYO
+ZGYO,Gayrimenkul,GYO
+ZRGYO,Gayrimenkul,GYO
+AGHOL,Holding,Holding
+ALARK,Holding,Holding
+ARSAN,Holding,Holding
+ATSYH,Holding,Holding
+AVHOL,Holding,Holding
+BERA,Holding,Holding
+BINHO,Holding,Holding
+BLCYT,Holding,Holding
+BRYAT,Holding,Holding
+COSMO,Holding,Holding
+DAGHL,Holding,Holding
+DENGE,Holding,Holding
+DOHOL,Holding,Holding
+ECZYT,Holding,Holding
+EUHOL,Holding,Holding
+GLRYH,Holding,Holding
+GLYHO,Holding,Holding
+HEDEF,Holding,Holding
+IEYHO,Holding,Holding
+IHLAS,Holding,Holding
+IHYAY,Holding,Holding
+INVEO,Holding,Holding
+INVES,Holding,Holding
+ISBIR,Holding,Holding
+IZINV,Holding,Holding
+KCHOL,Holding,Holding
+KERVN,Holding,Holding
+KLRHO,Holding,Holding
+LRSHO,Holding,Holding
+MARKA,Holding,Holding
+MARMR,Holding,Holding
+METRO,Holding,Holding
+MMCAS,Holding,Holding
+MZHLD,Holding,Holding
+NTHOL,Holding,Holding
+OSTIM,Holding,Holding
+OTTO,Holding,Holding
+PAHOL,Holding,Holding
+POLHO,Holding,Holding
+RALYH,Holding,Holding
+SAHOL,Holding,Holding
+TEHOL,Holding,Holding
+TKFEN,Holding,Holding
+TRHOL,Holding,Holding
+UFUK,Holding,Holding
+UMPAS,Holding,Holding
+UNLU,Holding,Holding
+USHOL,Holding,Holding
+VERUS,Holding,Holding
+YESIL,Holding,Holding
+ATLAS,Menkul Kıymet Yat. Ort.,Menkul Kıymet Yat. Ort.
+ETYAT,Menkul Kıymet Yat. Ort.,Menkul Kıymet Yat. Ort.
+EUKYO,Menkul Kıymet Yat. Ort.,Menkul Kıymet Yat. Ort.
+EUYO,Menkul Kıymet Yat. Ort.,Menkul Kıymet Yat. Ort.
+GRNYO,Menkul Kıymet Yat. Ort.,Menkul Kıymet Yat. Ort.
+ISYAT,Menkul Kıymet Yat. Ort.,Menkul Kıymet Yat. Ort.
+MTRYO,Menkul Kıymet Yat. Ort.,Menkul Kıymet Yat. Ort.
+OYAYO,Menkul Kıymet Yat. Ort.,Menkul Kıymet Yat. Ort.
+VKFYO,Menkul Kıymet Yat. Ort.,Menkul Kıymet Yat. Ort.
+AKGRT,Sigorta,Sigorta
+ANSGR,Sigorta,Sigorta
+QUICK,Sigorta,Sigorta
+RAYSG,Sigorta,Sigorta
+TURSG,Sigorta,Sigorta
