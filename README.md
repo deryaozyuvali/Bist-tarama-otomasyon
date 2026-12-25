@@ -93,6 +93,13 @@ listeye girmek "al" demek değildir, elle inceleme listesini daraltır.
   Actions'tan erişilebilir değil; veri Claude oturumunda çekilip
   `temel/ham/*.csv` olarak kaydedilir. Bilançolar çeyreklik açıklandığı için
   çeyrekte bir güncellemek yeterli.
+- **KAP rapor arşivi — rapor indirmeden önce buraya bak:** 2026/9 raporlarının metinleri
+  `temel/ham/kap/rapor_metin_2026_09.tar.xz` (577 dosya), KAP tabloları `tablo_2026_09.tar.xz` (568 dosya),
+  bildirim numaraları `bildirim_2026_09.csv`. `python3 temel/kap_rapor.py ac KLASOR` hepsini açar; `indir`
+  yalnız klasörde olmayanları indirir, `sakla` yenileri arşive ekler.
+- **Çağkan'ın FD/FAVÖK ve FD/FCF'si (bütün evren):** `python3 temel/cagkan_excel.py` →
+  `results/temel/2026-12-24/Cagkan_FD_FAVOK_FCF.xlsx`. Dört koşulu geçenler: `python3 temel/cagkan_dort_kosul.py`.
+  Veri ve rapora göre düzeltmeler (`duzeltme.csv`) `temel/ham/cagkan/` içinde.
 - **Çalıştırma:** `python temel/temel_tarama.py --tarih 2026-11-25 [--wacc 0.10] [--fd-sna 10]`
 - **Çekirdek 4 kriter** (videoda "bu dördü tutuyorsa yatırım sinyalleri başlıyor"):
   K1 ROIC > WACC · K2 sürdürülebilir pozitif serbest nakit · K3 FD/SNA < 10 ·

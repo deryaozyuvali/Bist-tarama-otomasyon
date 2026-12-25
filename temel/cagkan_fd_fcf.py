@@ -22,6 +22,7 @@ from openpyxl.worksheet.properties import PageSetupProperties
 
 KOK = Path(__file__).resolve().parents[1]
 GIRDI = KOK / "temel/ham/cagkan/girdi.csv"
+DUZELTME = KOK / "temel/ham/cagkan/duzeltme.csv"  # Evo satırı şirket raporuyla tutmayanlar: kod, alan, evo, deger, kaynak
 SEKTOR = KOK / "temel/ham/cagkan/sektor.csv"
 CIKTI = KOK / "results/temel/2026-12-24/Cagkan_FD_FCF.xlsx"
 
@@ -126,6 +127,11 @@ def baslik_satiri(ws, satir, adlar, genislik):
 def oku():
     with open(GIRDI, encoding="utf-8") as f:
         rows = {r["kod"]: r for r in csv.DictReader(f)}
+    with open(DUZELTME, encoding="utf-8") as f:
+        for d in csv.DictReader(f):
+            r = rows[d["kod"]]
+            assert sayi(r[d["alan"]]) == sayi(d["evo"]), d   # ham veri yenilendiyse düzeltme de yeniden bakılmalı
+            r[d["alan"]] = d["deger"]
     with open(SEKTOR, encoding="utf-8") as f:
         sektor = {r["id"]: r["baslik"] for r in csv.DictReader(f)}
     return rows, sektor

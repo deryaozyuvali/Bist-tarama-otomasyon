@@ -31,6 +31,8 @@ AGUSTOS, EKIM = ["BJKAS", "FENER", "GSRAY", "TSPOR"], ["KAYSE"]
 OZEL_EYLUL = ["ARENA", "BALSU", "BORSK", "DOCO", "MARTI", "MERKO", "MRGYO"]
 KIRA_TAHMIN = ["ARTMS", "CITAS", "CMBTN", "EKOS", "KIMMR", "MEDTR", "PGSUS", "TSGYO"]
 FAIZ_YOK = ["ALFAS", "BASGZ", "CLEBI", "MARBL", "NTGAZ", "PNSUT", "TATGD", "TBORG", "YKSLN"]
+IMTIYAZ, AVANS = ["ARASE", "ENJSA", "VEYAS"], ["EREGL", "ISDMR", "LMKDC"]
+VERGISIZ = ["AAGYO", "BKRGY", "GENKM", "MASFN", "SOHOE", "SSAAT"]
 KIRA_CFO_ICINDE = ["CITAS", "KIMMR", "TMSN"]    # kira, işletme nakdinden önceden düşülmüş: geri eklenip tek sütunda düşülür
 
 NOT = {
@@ -46,6 +48,14 @@ NOT = {
     **{k: "Kira yükümlülüğü zaten net borcun dışında" for k in t.NET_BORC_DISI},
     "MEGMT": "Kirası net borcun dışında, ödemesi açıklanmamış",
     "TCELL": "Net borç KAP'tan; Evo 40.686 gösteriyor",
+    # duzeltme.csv
+    **{k: "Yatırıma imtiyaz (şebeke) yatırımları dahil" for k in IMTIYAZ},
+    **{k: "Yatırıma duran varlık avansları dahil" for k in AVANS},
+    **{k: "2025 vergi ödemesi düşüldü (Evo'da düşülmemiş)" for k in VERGISIZ},
+    "TRILC": "Yatırım brüt alım (Evo'da satışla netleşmiş)",
+    "THYAO": "Yatırımdan finansal yatırım alımları çıkarıldı",
+    "KCAER": "Rapordaki ters faiz işareti düzeltildi",
+    **{k: "Şirket raporu esas alındı (Evo'dan farklı)" for k in ["BOBET", "EGEPO", "KMPUR", "PLTUR"]},
 }
 
 
@@ -166,6 +176,11 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
     icinde = {x["k"] for x in out}
     diger = ", ".join(f"{k} {bin_ayir(v)}" for k, v in m.DIGER_YUK.items() if k in icinde)
     s = lambda ad: f"'{ws.parent.worksheets[0].title}'!${H[ad]}${BAS + 1}:${H[ad]}${son}"
+    donem = ("cur", "fy25", "prev")
+    uclu = lambda k, a: " / ".join(bin_ayir(m.sayi(rows[k][f"{a}_{d}"])) for d in donem)
+    evo = {(d["kod"], d["alan"]): m.sayi(d["evo"]) for d in t.csv_satir(m.DUZELTME)}
+    eklenen = lambda it: "; ".join(k + " " + " / ".join(
+        bin_ayir(m.sayi(rows[k][f"yat_{d}"]) - evo[k, f"yat_{d}"]) for d in donem) for k in it) + "."
 
     ws.column_dimensions["A"].width = 34
     ws.column_dimensions["B"].width = 125
@@ -188,7 +203,8 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
             ("Kira yükümlülüğü", "Bilanço günündeki kira borcu bakiyesi. Net borcun içinde olduğu için FD'den çıkarılır."),
             ("Kira ödemesi", "Son 12 ayda ödenen kira (anapara + faiz)."),
             ("Yatırım harcaması", "Maddi ve maddi olmayan duran varlık, diğer uzun vadeli varlık ve yatırım amaçlı gayrimenkul "
-                                  "alımları. Satış gelirleri düşülmedi."),
+                                  "alımları; raporda ayrı yazılan imtiyaz yatırımları ve duran varlık avansları dahil. Satış "
+                                  "gelirleri düşülmedi."),
             ("Son 12 ay", "2026 ilk 9 ay + 2025 − 2025 ilk 9 ay; üç rakam hücredeki formülde yazılı. Kira ve yatırımda 2025 son "
                           "çeyreği eksi çıkarsa 0 alındı."),
             ("Kaynak", "Fiyat, pay sayısı ve finansal tablolar: Evo (Fintables). Kira: Evo ve KAP'taki raporların dipnotları."),
@@ -214,6 +230,21 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
             (kod(biten), "Bilanço gününde kira yükümlülüğü kalmamış; son 12 ayda ödenen kira düşüldü."),
             (kod(t.NET_BORC_DISI), "Kira yükümlülüğü net borcun dışında olduğu için FD'den ayrıca düşülmedi."),
             (", ".join(KIRA_CFO_ICINDE), "Kira, işletme nakit akışından zaten düşülmüş. İki kez düşülmesin diye nakit akışına geri eklendi."),
+        ]),
+        ("Evo'dan farklı alınan nakit akışı ve yatırım rakamları", [
+            ("", "Şirketin raporuyla tutmayan satırlar rapordaki tutarla değiştirildi. Rakamlar mn TL; sırası: 2026 ilk 9 ay / 2025 / 2025 ilk 9 ay."),
+            (kod(IMTIYAZ), "Yatırım harcamasına imtiyaz (dağıtım şebekesi) yatırımları eklendi. " + eklenen(IMTIYAZ)),
+            (kod(AVANS), "Yatırım harcamasına duran varlık avansları eklendi. " + eklenen(AVANS)),
+            ("TRILC", "Yatırım harcaması brüt alım: " + uclu("TRILC", "yat") + ". Evo satışla netleşmiş tutarı gösteriyor."),
+            ("THYAO", "Evo'nun yatırım satırındaki finansal yatırım alımları çıkarıldı; kalan: " + uclu("THYAO", "yat") + "."),
+            ("KCAER", "Raporda faiz gideri işletme nakit akışına eklenecekken düşülmüş, finansmanda \"alınan faiz\" yazılmış. "
+                      "Düzeltilen işletme nakit akışı: " + uclu("KCAER", "cfo") + "."),
+            ("PLTUR", "Şirketin raporu esas alındı: filo alım ve satımları işletme nakit akışının içinde. Evo bunları yatırımda gösteriyor. "
+                      "İşletme nakit akışı: " + uclu("PLTUR", "cfo") + "; yatırım: " + uclu("PLTUR", "yat") + "."),
+            ("BOBET, EGEPO, KMPUR", "İşletme nakit akışı şirketin raporundan alındı. Evo'da finansal yatırım alımı (BOBET), enflasyon etkisi (EGEPO) "
+                                    "ve türev değer farkı (KMPUR) da içinde. " + "; ".join(f"{k} {uclu(k, 'cfo')}" for k in ["BOBET", "EGEPO", "KMPUR"]) + "."),
+            (f"2025 vergi ödemesi ({len(VERGISIZ)} şirket)", "Evo'nun 2025 yıllık işletme nakit akışına ödenen vergi (bazılarında kıdem ödemesi de) girmemiş; düşüldü. "
+                            "Düzeltilen 2025 rakamı: " + "; ".join(f"{k} {bin_ayir(m.sayi(rows[k]['cfo_fy25']))}" for k in VERGISIZ) + "."),
         ]),
         ("Faiz", [
             (f"Faizi nakit akışının içinde ({len(faiz_ici)})", kod(faiz_ici)

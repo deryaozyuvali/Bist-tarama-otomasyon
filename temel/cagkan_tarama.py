@@ -11,6 +11,7 @@ Bankalar, sigorta, aracı kurum, diğer finans ve holdingler dışarıda.
 Girdi (mn TL, 2026/9 alım gücü): temel/ham/cagkan/girdi.csv ve favok.csv (Evo; 12 ay = 9A26 + 2025 - 9A25);
 kira.csv (ödeme Evo; borç KAP bilançosu; ikisinde de ayrı satır yoksa KAP'taki rapor PDF'inin dipnotları).
 kira.csv'de borcun 0 yazması: bilanço gününde kira borcu kalmadığı dipnottan görüldü.
+duzeltme.csv: işletme nakdi ya da yatırım satırı şirketin raporuyla tutmayanlar (oku() uygular).
 """
 import csv
 
@@ -76,9 +77,13 @@ def eksi(x):
     return max(0.0, -m.z(x))
 
 
-def csv_oku(yol):
+def csv_satir(yol):
     with open(yol, encoding="utf-8") as f:
-        return {r["kod"]: r for r in csv.DictReader(f)}
+        return list(csv.DictReader(f))
+
+
+def csv_oku(yol):
+    return {r["kod"]: r for r in csv_satir(yol)}
 
 
 def tara():
