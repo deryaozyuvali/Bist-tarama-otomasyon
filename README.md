@@ -99,7 +99,8 @@ listeye girmek "al" demek değildir, elle inceleme listesini daraltır.
   `tablo_2025_09` (13 şirketin ikisi de `*_2025.*` içinde), numaraları `bildirim_2025.csv`. `python3 temel/kap_rapor.py ac KLASOR` hepsini açar; `indir`
   yalnız klasörde olmayanları indirir, `sakla` yenileri arşive ekler.
 - **Çağkan'ın FD/FAVÖK ve FD/FCF'si (bütün evren):** `python3 temel/cagkan_excel.py` →
-  `results/temel/2026-12-24/Cagkan_FD_FAVOK_FCF.xlsx`. Dört koşulu geçenler: `python3 temel/cagkan_dort_kosul.py`.
+  `results/temel/2026-12-24/Cagkan_FD_FAVOK_FCF.xlsx`. Dört koşulu geçenler: `python3 temel/cagkan_dort_kosul.py`
+  (eşik değiştirmek için `--roic 0.07 --fd-fcf 12`; veri FD/FCF 15'e kadar var).
   Veri ve rapora göre düzeltmeler (`duzeltme.csv`, `ortak_kredisi.csv`) `temel/ham/cagkan/` içinde.
 - **Çalıştırma:** `python temel/temel_tarama.py --tarih 2026-11-25 [--wacc 0.10] [--fd-sna 10]`
 - **Çekirdek 4 kriter** (videoda "bu dördü tutuyorsa yatırım sinyalleri başlıyor"):
