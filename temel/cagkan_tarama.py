@@ -44,7 +44,6 @@ KIRA_FAIZ = {
     "CMBTN": (-102.703, -98.311 - 28.654, -98.311),
     "PGSUS": (-5637.054, -4827.659 - 1645.079, -4827.659),
     # Finansal borcun tamamı kira: ödenen faiz kira faizi sayıldı
-    "SKYLP": (-27.703, -35.0, -20.735),
     "CITAS": (-74.201, 0.0, 0.0),
 }
 YILLIK_ICINDE = {"KIMMR"}       # 2025 yıllık işletme nakdi kirayı zaten içeriyor: FCF'ten yalnız 9 aylık fark düşülür
