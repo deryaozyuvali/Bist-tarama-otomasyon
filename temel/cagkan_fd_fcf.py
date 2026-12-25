@@ -1,4 +1,6 @@
-"""Çağkan yöntemiyle FD/FCF, bütün evren (24.12.2026 kapanışı).
+"""ESKİ YÖNTEM (kira düzeltmesi yok). Güncel tarama: cagkan_tarama.py, Excel'i: cagkan_excel.py. Ortak girdi okuma burada.
+
+Çağkan yöntemiyle FD/FCF, bütün evren (24.12.2026 kapanışı).
 
 Girdi : temel/ham/cagkan/girdi.csv  (mn TL, 2026/9 alım gücü; Evo/Fintables sorguları)
         temel/ham/cagkan/sektor.csv (Evo sektör adları)

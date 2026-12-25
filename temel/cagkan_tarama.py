@@ -5,11 +5,12 @@ Tanım (Çağkan'ın MPARK hesabı): kira borç değil işletme gideri; çarpan�
     FAVÖK = FAVÖK - kira ödemesi
     FCF   = işletme nakit akışı - yatırım harcaması - kira ödemesi
     Akımlar son 12 ay. Kira faizi ödeme satırının dışındaysa (Ödenen Faiz) o da kiradır.
-Kira ödemesi ya da kira borcu bulunamayan şirkette iki taraftan da düşülmez (tek taraflı düzeltme oranı bozar).
+Kira ödemesi ya da kira borcu açıklanmamış şirkette iki taraftan da düşülmez (tek taraflı düzeltme oranı bozar).
 Bankalar, sigorta, aracı kurum, diğer finans ve holdingler dışarıda.
 
 Girdi (mn TL, 2026/9 alım gücü): temel/ham/cagkan/girdi.csv ve favok.csv (Evo; 12 ay = 9A26 + 2025 - 9A25);
-kira.csv (ödeme Evo; borç KAP bilançosu, ayrı satır yoksa finansal borç dipnotu).
+kira.csv (ödeme Evo; borç KAP bilançosu; ikisinde de ayrı satır yoksa KAP'taki rapor PDF'inin dipnotları).
+kira.csv'de borcun 0 yazması: bilanço gününde kira borcu kalmadığı dipnottan görüldü.
 """
 import csv
 
@@ -40,7 +41,13 @@ KIRA_FAIZ = {
 YILLIK_ICINDE = {"KIMMR"}       # 2025 yıllık işletme nakdi kirayı zaten içeriyor: FCF'ten yalnız 9 aylık fark düşülür
 CFO_ICINDE = {"TMSN", "CITAS"}  # kira ödemesi işletme nakdinin içinde: FCF'ten ayrıca düşülmez
 
-NET_BORC_DISI = {"BTCIM"}       # kira borcu "diğer finansal yükümlülükler"de, Evo net borcu bunu saymaz: FD'den ayrıca düşülmez
+NET_BORC_DISI = {"BTCIM", "EGSER"}  # kira borcu "diğer finansal yükümlülükler"de, Evo net borcu bunu saymaz: FD'den ayrıca düşülmez
+
+# Net borç KAP bilançosundan: Evo yalnız bu şirkette uzun vadeli finansal yatırımları (69.260) da düşüyor
+NET_BORC_ELLE = {"TCELL": 109945.73}
+
+# Bilançoda kullanım hakkı varlığı var, kira borcunun tutarı dipnotta açıklanmamış
+BORCU_ACIKLANMAMIS = {"ASELS", "ENKAI", "GOKNR", "RUZYE", "SERNT"}
 
 # FAVÖK'ten düşülecek kira FCF'tekinden farklı olanlar (son 12 ay, mn TL)
 FAVOK_KIRA = {
@@ -50,6 +57,9 @@ FAVOK_KIRA = {
     "CITAS": (154.631 + 74.201) * 4 / 3,
 }
 DOCO_FAVOK = 310.83             # mn EUR, 2026/6 son 12 ay (Evo)
+# mn EUR; ödeme anapara + faiz (cur, fy25, prev). 2026/27 ilk yarı raporu s. 30-31, 35 (KAP 1697487) ve
+# 2025/26 ilk yarı raporu s. 30 (KAP 1515913); TL tutarlar raporların kendi kuruyla (55,511 ve 48,643) çevrildi.
+DOCO_KIRA_BORCU, DOCO_KIRA = 229.34, (-24.845, -49.188, -23.928)
 
 
 def eksi(x):
@@ -71,30 +81,43 @@ def tara():
         h = m.hesapla(k, rows[k])
         r = kiralar.get(k, {})
         borc = m.z(m.sayi(r.get("kira_borcu")))
-        if k in KIRA_ELLE:
+        if k == "DOCO":
+            borc = DOCO_KIRA_BORCU * m.EUR_TL
+            c, f, p = (x * m.EUR_TL for x in DOCO_KIRA)
+        elif k in KIRA_ELLE:
             c, f, p = KIRA_ELLE[k]
         elif k in m.KIRA_ELLE:
             c, f, p = h["kira"][:3]
         else:
             c, f, p = (m.sayi(r.get(a)) for a in ALAN)
+        satir_var = any(m.z(x) for x in (c, f, p))   # TOASO: satır var ama ters işaretli
         c, f, p = (eksi(x) + eksi(y) for x, y in zip((c, f, p), KIRA_FAIZ.get(k, (0, 0, 0))))
+        yillik = borc > 0 and not c and f > 0   # 2026 ödemesi ayrı açıklanmamış: 2025 yıllık ödeme alınır
+        if yillik:
+            c, f, p = (f if f >= p else 0.0), 0.0, 0.0
         kira = c - p if k in YILLIK_ICINDE else c + max(0.0, f - p)
-        # Borç var, ödeme görünmüyor (çoğu makine leasingi) ya da ödeme var, borç bulunamadı: iki taraf da ham kalır
-        ikisi_de = borc > 0 and (k in CFO_ICINDE or max(kira, c) >= 0.05 * borc)
-        neden = "" if ikisi_de or not (borc or kira) else "borç yok" if not borc else "ödeme yok"
+        # Ödeme açıklanmamış (çoğu "borç ödemeleri"nin içinde) ya da borcun yanında önemsiz: iki taraf da ham kalır
+        if borc:
+            neden = "" if k in CFO_ICINDE or max(kira, c) >= 0.05 * borc else "ödeme yok"
+        else:
+            bilinmiyor = (kira or satir_var) and r.get("kira_borcu") in (None, "")
+            neden = "borç yok" if bilinmiyor or k in BORCU_ACIKLANMAMIS else ""
+        ikisi_de = not neden and (borc > 0 or kira > 0)
         kira_f = FAVOK_KIRA.get(k, kira) if ikisi_de else 0.0
         if not ikisi_de:
             kira = borc = 0.0
         if k in NET_BORC_DISI:
             borc = 0.0
         fv = DOCO_FAVOK * m.EUR_TL if k == "DOCO" else float(favok[k]["favok_ttm"])
-        net_borc = m.DOCO["net_borc"] * m.EUR_TL if k == "DOCO" else m.sayi(rows[k]["net_borc"])
+        evo_net = m.DOCO["net_borc"] * m.EUR_TL if k == "DOCO" else m.sayi(rows[k]["net_borc"])
+        net_borc = NET_BORC_ELLE.get(k, evo_net)
         fd = h["pd"] + net_borc - borc
         fcf, fvk = h["cfo"] - h["yat"] - kira, fv - kira_f
         out.append(dict(k=k, unvan=rows[k]["unvan"], pd=h["pd"], net_borc=net_borc, borc=borc, fd=fd,
                         favok=fv, kira_favok=kira_f, favok_net=fvk, cfo=h["cfo"], yat=h["yat"], kira=kira, fcf=fcf,
-                        neden=neden, azinlik=h["fd"] - h["pd"] - net_borc,
-                        ceyrek_yok=ikisi_de and c > 0 and f <= p and k not in YILLIK_ICINDE, c=c,
+                        neden=neden, azinlik=h["fd"] - h["pd"] - evo_net,
+                        ceyrek_yok=ikisi_de and c > 0 and f <= p and k not in YILLIK_ICINDE and not yillik,
+                        yillik=yillik and ikisi_de, kira_uc=(c, f, p),
                         fd_favok=fd / fvk if fvk > 0 and fd > 0 else None, fd_fcf=fd / fcf if fcf > 0 and fd > 0 else None))
     out.sort(key=lambda x: (x["fd_fcf"] is None, x["fd_fcf"] or 0, x["k"]))
     return out, holding, disarida
