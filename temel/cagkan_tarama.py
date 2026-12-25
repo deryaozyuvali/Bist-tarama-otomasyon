@@ -1,17 +1,22 @@
 """Çağkan yöntemiyle evren taraması (24.12.2026 kapanışı). Dosya üretmez, listeyi ekrana yazar.
 
-FCF = işletme nakit akışı - yatırım harcaması - kira ödemesi (son 12 ay), bütün şirketlerde.
-FD  = piyasa değeri + net borç - kira borcu + azınlık payı (kira FCF'ten düşüldüğü için borcu FD'ye girmez).
-FD/FCF küçükten büyüğe. Bankalar, sigorta, aracı kurum, diğer finans ve holdingler dışarıda.
+Tanım (Çağkan'ın MPARK hesabı): kira borç değil işletme gideri; çarpanın iki tarafından da çıkar.
+    FD    = piyasa değeri + net borç - kira yükümlülüğü (azınlık payı eklenmez)
+    FAVÖK = FAVÖK - kira ödemesi
+    FCF   = işletme nakit akışı - yatırım harcaması - kira ödemesi
+    Akımlar son 12 ay. Kira faizi ödeme satırının dışındaysa (Ödenen Faiz) o da kiradır.
+Kira ödemesi ya da kira borcu bulunamayan şirkette iki taraftan da düşülmez (tek taraflı düzeltme oranı bozar).
+Bankalar, sigorta, aracı kurum, diğer finans ve holdingler dışarıda.
 
-Girdi: temel/ham/cagkan/girdi.csv (Evo), temel/ham/cagkan/kira.csv (kira ödemesi Evo; kira borcu KAP bilançoları,
-       TKNSA, MOPAS, SSAAT, LMKDC'de Evo dipnotu). mn TL, 2026/9 alım gücü.
+Girdi (mn TL, 2026/9 alım gücü): temel/ham/cagkan/girdi.csv ve favok.csv (Evo; 12 ay = 9A26 + 2025 - 9A25);
+kira.csv (ödeme Evo; borç KAP bilançosu, ayrı satır yoksa finansal borç dipnotu).
 """
 import csv
 
 import cagkan_fd_fcf as m
 
 KIRA = m.GIRDI.with_name("kira.csv")
+FAVOK = m.GIRDI.with_name("favok.csv")
 HOLDING = "23"                  # Evo sektörü; adında "Holding" geçenler de dışarıda
 ALAN = ("kira_cur", "kira_fy25", "kira_prev")
 
@@ -30,20 +35,35 @@ KIRA_FAIZ = {
     "PGSUS": (-5637.054, -4827.659 - 1645.079, -4827.659),
     # Finansal borcun tamamı kira: ödenen faiz kira faizi sayıldı
     "SKYLP": (-27.703, -35.0, -20.735),
+    "CITAS": (-74.201, 0.0, 0.0),
 }
-YILLIK_ICINDE = {"KIMMR"}       # 2025 yıllık işletme nakdi kirayı zaten içeriyor: yalnız 9 aylık fark düşülür
-CFO_ICINDE = {"TMSN"}           # kira ödemesi işletme nakdinin içinde
-DOCO_KIRA = 35.45               # mn EUR, son 12 ay (FCF_MASTER karnesi); kira borcu ayrılamadı
+YILLIK_ICINDE = {"KIMMR"}       # 2025 yıllık işletme nakdi kirayı zaten içeriyor: FCF'ten yalnız 9 aylık fark düşülür
+CFO_ICINDE = {"TMSN", "CITAS"}  # kira ödemesi işletme nakdinin içinde: FCF'ten ayrıca düşülmez
+
+NET_BORC_DISI = {"BTCIM"}       # kira borcu "diğer finansal yükümlülükler"de, Evo net borcu bunu saymaz: FD'den ayrıca düşülmez
+
+# FAVÖK'ten düşülecek kira FCF'tekinden farklı olanlar (son 12 ay, mn TL)
+FAVOK_KIRA = {
+    # 9 ay (393,53 + faiz 144,80) + 2025 4. çeyrek = 3. çeyrek (96,16 + faiz 127,90 / 3); yıllık dipnot bulunamadı
+    "KIMMR": 393.53 + 144.803 + 96.159 + 127.901 / 3,
+    # 9 ay (154,63 + faiz 74,20) x 4/3; 2025 4. çeyrek açıklanmamış
+    "CITAS": (154.631 + 74.201) * 4 / 3,
+}
+DOCO_FAVOK = 310.83             # mn EUR, 2026/6 son 12 ay (Evo)
 
 
 def eksi(x):
     return max(0.0, -m.z(x))
 
 
+def csv_oku(yol):
+    with open(yol, encoding="utf-8") as f:
+        return {r["kod"]: r for r in csv.DictReader(f)}
+
+
 def tara():
     rows, sektor = m.oku()
-    with open(KIRA, encoding="utf-8") as f:
-        kiralar = {r["kod"]: r for r in csv.DictReader(f)}
+    kiralar, favok = csv_oku(KIRA), csv_oku(FAVOK)
     icinde, disarida = m.ayir(rows, sektor)
     holding = [k for k in icinde if rows[k]["sektor"] == HOLDING or "holding" in rows[k]["unvan"].lower()]
     out = []
@@ -59,24 +79,35 @@ def tara():
             c, f, p = (m.sayi(r.get(a)) for a in ALAN)
         c, f, p = (eksi(x) + eksi(y) for x, y in zip((c, f, p), KIRA_FAIZ.get(k, (0, 0, 0))))
         kira = c - p if k in YILLIK_ICINDE else c + max(0.0, f - p)
-        if k == "DOCO":
-            kira = DOCO_KIRA * m.EUR_TL
-        # Kira borcu var ama ödemesi nakit akışında ayrı görünmüyor (çoğu makine leasingi): borç FD'de kalır
-        ayrilamadi = borc > 0 and max(kira, c) < 0.05 * borc and k not in CFO_ICINDE
-        fd = h["fd"] - (0.0 if ayrilamadi else borc)
-        fcf = h["cfo"] - h["yat"] - kira
-        out.append(dict(k=k, unvan=rows[k]["unvan"], fd=fd, fcf=fcf, kira=kira, borc=borc, ayrilamadi=ayrilamadi,
-                        ceyrek_yok=c > 0 and f <= p and k not in YILLIK_ICINDE, c=c, fcf_kirasiz=h["cfo"] - h["yat"],
-                        eski_fd=h["fd"], oran=fd / fcf if fcf > 0 and fd > 0 else None))
-    out.sort(key=lambda x: (x["oran"] is None, x["oran"] or 0, x["k"]))
+        # Borç var, ödeme görünmüyor (çoğu makine leasingi) ya da ödeme var, borç bulunamadı: iki taraf da ham kalır
+        ikisi_de = borc > 0 and (k in CFO_ICINDE or max(kira, c) >= 0.05 * borc)
+        neden = "" if ikisi_de or not (borc or kira) else "borç yok" if not borc else "ödeme yok"
+        kira_f = FAVOK_KIRA.get(k, kira) if ikisi_de else 0.0
+        if not ikisi_de:
+            kira = borc = 0.0
+        if k in NET_BORC_DISI:
+            borc = 0.0
+        fv = DOCO_FAVOK * m.EUR_TL if k == "DOCO" else float(favok[k]["favok_ttm"])
+        net_borc = m.DOCO["net_borc"] * m.EUR_TL if k == "DOCO" else m.sayi(rows[k]["net_borc"])
+        fd = h["pd"] + net_borc - borc
+        fcf, fvk = h["cfo"] - h["yat"] - kira, fv - kira_f
+        out.append(dict(k=k, unvan=rows[k]["unvan"], pd=h["pd"], net_borc=net_borc, borc=borc, fd=fd,
+                        favok=fv, kira_favok=kira_f, favok_net=fvk, cfo=h["cfo"], yat=h["yat"], kira=kira, fcf=fcf,
+                        neden=neden, azinlik=h["fd"] - h["pd"] - net_borc,
+                        ceyrek_yok=ikisi_de and c > 0 and f <= p and k not in YILLIK_ICINDE, c=c,
+                        fd_favok=fd / fvk if fvk > 0 and fd > 0 else None, fd_fcf=fd / fcf if fcf > 0 and fd > 0 else None))
+    out.sort(key=lambda x: (x["fd_fcf"] is None, x["fd_fcf"] or 0, x["k"]))
     return out, holding, disarida
 
 
 if __name__ == "__main__":
     out, holding, disarida = tara()
-    oranli = [x for x in out if x["oran"] is not None]
+    a = [x for x in out if x["fd_fcf"] is not None]
     print("evren", len(out) + len(holding) + len(disarida), "hesaplanan", len(out), "dışarıda", len(holding) + len(disarida))
-    print("FCF artı", sum(x["fcf"] > 0 for x in out), "| 10'un altı", sum(x["oran"] < m.ESIK for x in oranli),
-          "| FD eksi", [x["k"] for x in out if x["fcf"] > 0 and x["fd"] <= 0])
-    for i, x in enumerate(oranli, 1):
-        print(i, x["k"], f"{x['oran']:.2f}", f"FD {x['fd']:.0f}", f"FCF {x['fcf']:.0f}", x["unvan"])
+    print("FD/FCF çıkan", len(a), "| 10'un altı", sum(x["fd_fcf"] < m.ESIK for x in a),
+          "| FD/FAVÖK çıkan", sum(x["fd_favok"] is not None for x in out),
+          "| FD eksi", [x["k"] for x in out if x["fd"] <= 0])
+    print("sıra kod FD/FCF FD/FAVÖK | FD FCF FAVÖK-kira | şirket")
+    for i, x in enumerate(a, 1):
+        ff = "eksi" if x["fd_favok"] is None else f"{x['fd_favok']:.2f}"
+        print(i, x["k"], f"{x['fd_fcf']:.2f}", ff, "|", f"{x['fd']:.0f} {x['fcf']:.0f} {x['favok_net']:.0f}", "|", x["unvan"])
