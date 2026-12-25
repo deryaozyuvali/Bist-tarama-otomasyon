@@ -330,7 +330,7 @@ def yaz(rows):
         ("Sıfıra yakın payda", "FD/FCF 100'ü aşıyorsa 'faiz öncesi FCF sıfıra yakın, oran anlamlı değil' notu. Eşik bizim seçimimiz."),
         ("FD negatif", "Negatif FD/FCF değerleri sıralamanın başında görünür; kendi aralarındaki sıra ucuzluk ölçüsü değildir."),
         ("'fark:' notu", "FD/FCF ile P/FCF'den biri diğerinin en az 1,25 katıysa başlıca kaynağı yazıldı: borç, net nakit, azınlık, iştirak, faiz. Eşik bizim seçimimiz."),
-        ("Kapsam", "FCF_MASTER'da 2026/9 satırı olan şirketler (DOCO ve RGYAS karneden) ve satırı olmayan standart şirketler. GYO/YO, aracı kurum, banka, sigorta ve diğer standart dışı kayıtlar (114) kapsam dışı."),
+        ("Kapsam", "FCF_MASTER'da 2026/9 satırı olan şirketler (DOCO ve RGYAS karneden) ve satırı olmayan standart şirketler. Kapsam dışı 114 kayıt (FCF_MASTER TIER 0 / 0,5): GYO, GSYO, yatırım ortaklığı, banka, sigorta, aracı kurum, portföy, faktoring, leasing, finansman, varlık yönetimi ve 4 yatırım holdingi (GLRYH, HEDEF, INVEO, RALYH)."),
     ]
     bas = len(sayimlar) + 3
     koy(yontem, bas, 1, "Yöntem", kalin)
