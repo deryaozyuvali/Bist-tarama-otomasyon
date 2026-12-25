@@ -1,12 +1,13 @@
 """Çağkan'ın dört koşulu, FD/FCF sırasıyla. Dosya üretmez, listeyi ekrana yazar.
 
-    python3 cagkan_dort_kosul.py [--roic 0.10] [--fd-fcf 10] [--satis -0.10] [--brut -0.15]
+    python3 cagkan_dort_kosul.py [--roic 0.07] [--fd-fcf 10] [--satis -0.10] [--brut -0.15]
 
-1. ROIC > WACC: esas faaliyet kârı x (1 - vergi) / (özkaynak + net borç) > %10.
+1. ROIC > WACC: esas faaliyet kârı x (1 - vergi) / (özkaynak + net borç) > %7.
 2. Serbest nakit akışı pozitif ve sürdürülebilir: son 12 ay artı; önceki iki 12 aydan (2025/9, 2024/9) en az biri artı.
 3. FD/FCF < 10.
 4. İşlerde ciddi daralma yok: dolar bazında satış > -%10, brüt kâr > -%15, esas faaliyet kârı artı.
-Ayrıca halka arzın üstünden en az 1 yıl geçmiş olmalı. 10 sınırı Çağkan'ın; diğer ölçüler bizim.
+Ayrıca halka arzın üstünden en az 1 yıl geçmiş olmalı. FD/FCF'teki 10 sınırı Çağkan'ın;
+ROIC sınırı kullanıcının kararı (25.12.2026, önceden %10); diğer ölçüler bizim.
 
 Girdi: cagkan_tarama.py'nin girdileri + ham/cagkan/gelir_dort_kosul.csv (son 12 ay; mn TL, su/bu mn USD) ve
 nakit_gecmis.csv (2023-2025; mn TL, 2026/9 alım gücü). İkisi de Evo'dan, yalnız FD/FCF'si 15'in altındakiler için.
@@ -37,7 +38,7 @@ def buyume(yeni, eski):
     return z(yeni) / s(eski) - 1 if s(eski) and s(eski) > 0 else None
 
 
-def kosullar(roic_sinir=0.10, esik=m.ESIK, satis_sinir=-0.10, brut_sinir=-0.15):
+def kosullar(roic_sinir=0.07, esik=m.ESIK, satis_sinir=-0.10, brut_sinir=-0.15):
     rows, _ = m.oku()
     gelir, gecmis, piyasa = t.csv_oku(GELIR), t.csv_oku(GECMIS), t.csv_oku(PIYASA)
     for x in t.tara()[0]:
@@ -59,7 +60,7 @@ def kosullar(roic_sinir=0.10, esik=m.ESIK, satis_sinir=-0.10, brut_sinir=-0.15):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    for ad, v in (("--roic", 0.10), ("--fd-fcf", m.ESIK), ("--satis", -0.10), ("--brut", -0.15)):
+    for ad, v in (("--roic", 0.07), ("--fd-fcf", m.ESIK), ("--satis", -0.10), ("--brut", -0.15)):
         ap.add_argument(ad, type=float, default=v)
     p = ap.parse_args()
     assert p.fd_fcf <= 15, "gelir ve geçmiş nakit verisi yalnız FD/FCF < 15 için var"
