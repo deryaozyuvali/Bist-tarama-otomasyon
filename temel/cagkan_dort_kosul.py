@@ -10,7 +10,8 @@ Ayrıca halka arzın üstünden en az 1 yıl geçmiş olmalı. 10 sınırı Ça�
 
 Girdi: cagkan_tarama.py'nin girdileri + ham/cagkan/gelir_dort_kosul.csv (son 12 ay; mn TL, su/bu mn USD) ve
 nakit_gecmis.csv (2023-2025; mn TL, 2026/9 alım gücü). İkisi de Evo'dan, yalnız FD/FCF'si 15'in altındakiler için.
-nakit_gecmis.csv'de rapora göre düzeltilenler (bkz. duzeltme.csv): ARASE yatırım; KCAER ve PLTUR işletme nakdi.
+Rapora göre düzeltilenler (bkz. duzeltme.csv): nakit_gecmis.csv'de ARASE yatırım, KCAER ve PLTUR işletme nakdi;
+gelir_dort_kosul.csv'de BTCIM ve TATGD satış, brüt kâr, gider (2025/9 ilk yayımlanan rapordan; dolar sütunları Evo'nun).
 """
 import argparse
 
