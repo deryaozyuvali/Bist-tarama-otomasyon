@@ -7,7 +7,7 @@ Girdi : tarama/ham_veri.csv (Fintables/EVO, standart şablon, 2023-2025 yılsonu
 Eşikler videolarda söylenenlerdir. Videoda sayı verilmeyen yerlerde
 kullanılan yorumlar 'YORUM' etiketiyle işaretlidir.
 """
-import csv, statistics, sys
+import csv, os, statistics, sys
 from collections import defaultdict
 
 # Kullanım: python3 tarama/sabri_cakar_tarama.py [yillik|q3]
@@ -15,7 +15,7 @@ from collections import defaultdict
 #  q3    : 9'dan 9'a TTM — Eyl.2024, Eyl.2025, Eyl.2026'da biten 12 aylık dönemler + 30.09 bilançoları
 MOD = sys.argv[1] if len(sys.argv) > 1 else "yillik"
 # İNA/NK eşiği: video hedefi 1,0. Kullanıcı tercihiyle gevşetilebilir: python3 ... q3 0.90
-INA_ESIK = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
+INA_ESIK = float(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2] != "ham" else 1.0
 ESIK_EK = "" if INA_ESIK == 1.0 else f"_ina{int(round(INA_ESIK*100))}"
 if MOD == "q3":
     IN, YILLAR, SON, EK = "tarama/ham_veri_q3.csv", ["2024", "2025", "2026"], None, "_q3"
@@ -41,6 +41,14 @@ def div(a, b):
 data = defaultdict(dict)
 for r in csv.DictReader(open(IN)):
     data[r["k"]][r["yil"]] = {k: f(v) for k, v in r.items() if k not in ("k", "yil")}
+
+# Çağkan oturumunun şirket raporlarına göre düzeltmeleri (tarama/cagkan_duzeltme_aktar.py üretir). "ham" argümanıyla kapatılır.
+DUZELTILEN = defaultdict(list)
+if "ham" not in sys.argv and os.path.exists("tarama/duzeltme_cagkan.csv"):
+    for d in csv.DictReader(open("tarama/duzeltme_cagkan.csv")):
+        if d["mod"] == MOD and d["kod"] in data and d["yil"] in data[d["kod"]]:
+            data[d["kod"]][d["yil"]][d["alan"]] = float(d["yeni"])
+            DUZELTILEN[d["kod"]].append(f'{d["yil"]} {d["alan"]}')
 
 # q3 modunda TTM'i boş dönem (yeni halka arz vb.) için gelir/nakit kalemlerinde en yakın yıllık dönem (aynı yılın 12. ayı) yedek olarak kullanılır
 YEDEK = defaultdict(list)
@@ -235,6 +243,7 @@ for k, yy in data.items():
         "ndd_son": m25["ndd"], "capex_amort_son": m25["capex_amort"], "roe_son": m25["roe"],
         "stres_karsilama": stres, "stres_not": stres_not,
         "son_durum_uyari": " | ".join(son_not),
+        "cagkan_duzeltme": ", ".join(sorted(set(DUZELTILEN.get(k, [])))),
         "veri_notu": ("TTM yok, yedek: " + ", ".join(YEDEK[k])) if YEDEK.get(k) else "",
     })
 

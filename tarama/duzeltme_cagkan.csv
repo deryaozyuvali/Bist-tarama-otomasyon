@@ -1,0 +1,477 @@
+mod,yil,kod,alan,eski,yeni,kaynak
+q3,2026,ENJSA,capex,-4317652017,-46260342152,"yat_cur: Rapor, yatırım faaliyetleri: imtiyaz sözleşmesiyle ilgili yatırım harc | yat_fy25: Aynı satır (+30128.94) | yat_prev: Aynı satır (+17405.76)"
+q3,2026,ARASE,capex,-42012637,-5311802654,"yat_cur: Rapor, dipnot 6: dönem içi imtiyaz yatırım harcamaları eklendi (+3851. | yat_fy25: Aynı satır (+4691.03) | yat_prev: Aynı satır (+3272.52)"
+q3,2026,VEYAS,capex,-824858479,-8202458503,"yat_cur: Rapor, yatırım faaliyetleri: imtiyaz yatırım harcamaları eklendi (+403 | yat_fy25: Aynı satır (+4897.85) | yat_prev: Aynı satır (+1550.45)"
+q3,2026,LMKDC,capex,-1427086395,-1779996396,yat_cur: Rapor: maddi duran varlık alımları için verilen nakit avanslar eklendi | yat_fy25: Aynı satır (+85.52) | yat_prev: Aynı satır (+59.68)
+q3,2026,EREGL,capex,-14342636000,-18736196014,yat_cur: Rapor: sabit kıymet avansları eklendi (+2526.80); ilişkili tarafa veri | yat_fy25: Aynı satır (+9551.60) | yat_prev: Aynı satır (+7684.84)
+q3,2026,ISDMR,capex,-4593019000,-5606889003,yat_cur: Rapor: sabit kıymet avansları eklendi (+961.37) | yat_fy25: Aynı satır (+2192.30) | yat_prev: Aynı satır (+2139.80)
+q3,2026,TRILC,capex,0,-351550001,yat_cur: KAP tablosu alımı satışla netleştirip satış satırına yazmış; brüt alım | yat_prev: Aynı düzeltme
+q3,2026,THYAO,capex,-112715000000,17934000420,yat_cur: Diğer kısa ve uzun vadeli varlık alışı (70815) finansal yatırım (dipno | yat_fy25: Aynı satır (-98198) | yat_prev: Aynı satır (-38364)
+q3,2026,KCAER,ina,2140638364,4648668372,cfo_cur: Raporda faiz gideri düzeltmesi ters işaretli (-1018.97; finansmanda al | cfo_fy25: Aynı düzeltme | cfo_prev: Aynı düzeltme
+q3,2026,PLTUR,ina,1678963616,893673613,cfo_cur: Şirketin kendi raporu: filo alım ve satımları işletme nakdinin içinde  | cfo_fy25: Aynı esas: 681.98 + 1419.40 - 2581.29 | cfo_prev: Aynı esas
+q3,2026,PLTUR,capex,-240388359,2531801650,yat_cur: Aynı esas: filo dışı alımlar | yat_fy25: Aynı esas | yat_prev: Aynı esas
+q3,2026,AAGYO,ina,644517431,581177431,cfo_fy25: Evo'nun 2025 yıllık rakamı ara toplam; altındaki vergi (-63.34) düşüld
+q3,2026,BKRGY,ina,-1512113237,-1520803237,cfo_fy25: Aynı düzeltme: vergi (-8.69)
+q3,2026,GENKM,ina,35665970,-59334030,cfo_fy25: Aynı düzeltme: vergi (-91.49) ve kıdem (-3.51)
+q3,2026,MASFN,ina,1804388458,1313198456,cfo_fy25: Aynı düzeltme: vergi (-491.19)
+q3,2026,SOHOE,ina,42786375,-440543627,cfo_fy25: Aynı düzeltme: vergi (-52.95) ve diğer kalemler; net nakit değişiminde
+q3,2026,SSAAT,ina,1801215480,1251475478,cfo_fy25: Aynı düzeltme: vergi (-506.45) ve kıdem (-43.29)
+q3,2026,BOBET,ina,3285306782,1809066777,"cfo_cur: 2026/9 raporu, nakit akış tablosu: finansal yatırım alımları (-548.80) | cfo_prev: Aynı rapor: finansal yatırım alımları (-2025.04) yatırım bölümünde; 20"
+q3,2026,EGEPO,ina,96059442,66189442,"cfo_cur: 2026/9 raporu, nakit akış tablosu: 77.279.786 TL; KAP tablosunda enfla"
+q3,2026,KMPUR,ina,-385803486,-674073487,"cfo_prev: 2026/9 raporu, nakit akış tablosu: türev değer farkı (-288.26) yatırım"
+q3,2026,DMSAS,ina,651272251,243032250,cfo_prev: 2026/9 raporunun 2025/9 sütununda faiz gideri (226.53) ve geliri (22.4
+q3,2026,SOKM,ina,30827655760,25488195743,"cfo_fy25: 2025 yıllık raporunda ödenen faiz, kira ödemesinin içindeki kira faizi"
+q3,2026,KUTPO,ina,1194285552,956545551,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,TRILC,ina,1571366574,833006572,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,ESEN,ina,1655244819,1824604820,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,NATEN,ina,1101600279,1270360280,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,MAGEN,ina,1517967445,1687337446,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,SAFKR,ina,266762228,289962228,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BFREN,ina,498451830,546091830,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BAHKM,ina,563646425,622106425,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,SURGY,ina,74265580,-132464421,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,TGSAS,ina,32363385,-56446615,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,SANFM,ina,393767423,313007423,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,AYDEM,ina,505491472,1373401475,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,MNDRS,ina,2400869448,2281209448,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,TTRAK,ina,11157719993,10279329990,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,PINSU,ina,445499268,487739268,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,OZYSR,ina,786106236,793366236,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,VANGD,ina,-134208,5055792,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,SEKUR,ina,-760836366,-625286366,"cfo_prev: 2025/9 raporunun ilk hâli; 2025 yıllık rapor bu esasta, 2026/9 raporun"
+q3,2026,IHGZT,ina,-480901127,-447871127,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,YYAPI,ina,-256180262,-273370262,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,RYSAS,ina,-1790023043,-641513039,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,OZSUB,ina,-665439832,-584849832,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,MAKIM,ina,-96342958,-108082958,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,MIATK,ina,-655121371,-496551370,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,ARTMS,ina,490297885,503467885,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,KRONT,ina,298040033,292620033,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,SISE,ina,18284076064,19651146068,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BNTAS,ina,442758994,422898994,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BNTAS,capex,0,34660000,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,NUHCM,ina,2762071518,2404911517,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,NUHCM,capex,-1760939838,-1674449838,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,ASGYO,ina,-997077987,-1141247987,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,ASGYO,capex,-236565252,-259225252,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BRKO,ina,-1514450320,-1401000320,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BRKO,capex,-45975874,-78345874,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,DGNMO,ina,1584063011,-1486746999,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,DGNMO,capex,-153762900,-135752900,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BSOKE,ina,145194204,407224205,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BSOKE,capex,-646796733,-639696733,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BIOEN,ina,722029316,187919314,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BIOEN,capex,-841481039,-370341037,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,RODRG,ina,25213857,27363857,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,KIMMR,ina,1459716760,1841156761,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,TNZTP,ina,-302281881,319318121,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BESLR,ina,-466239609,980650396,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,BMSCH,ina,-222292829,-162032829,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,SUNTK,capex,-347049943,-331939943,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,SEGMN,ina,178055938,43175938,"cfo_fy25: Ödenen temettü 2026/9 raporunda işletme nakdinin içinde, 2025 yıllık r"
+q3,2026,GRSEL,ina,2562063383,2675163383,"cfo_fy25: Ödenen temettü 2026/9 raporunda finansman bölümünde, 2025 yıllık rapor"
+q3,2026,MTRKS,ina,447876163,464616163,"cfo_fy25: Ödenen temettü 2026/9 raporunda finansman bölümünde, 2025 yıllık rapor"
+q3,2026,SONME,ina,25916850,89846850,"cfo_fy25: Ödenen temettü 2026/9 raporunda finansman bölümünde, 2025 yıllık rapor | cfo_prev: Vergi ödemesi 2025/9 sütununda finansman bölümünde; işletme nakdinden "
+q3,2026,EDATA,ina,-100486514,32073486,"cfo_fy25: Finansal yatırım satışı 2026/9 raporunda işletme nakdinin içinde, 2025"
+q3,2026,KRTEK,ina,320229361,218829361,"cfo_fy25: Banka faizi 2026/9 raporunda yatırım bölümünde, 2025 yıllık raporda iş"
+q3,2026,ALCAR,ina,636820340,414470339,"cfo_prev: Aynı arsa satışı 2025/9 sütununda 1456.41, 2025 yıllık raporda 1234.06"
+q3,2026,EUREN,ina,760361269,824101269,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20 | cfo_fy25: Finansal yatırım alımı 2026/9 raporunda yatırım bölümünde, 2025 yıllık"
+q3,2026,A1YEN,ina,-358520028,176609974,"cfo_fy25: 2025 yıllık raporu: kur çevrim farkı işletme nakdinin içinde eksi, nak | cfo_prev: 2025/9 raporunun ilk hâli: kur çevrim farkı işletme nakdinin içinde ek"
+q3,2026,KLKIM,ina,310460409,656990410,"cfo_cur: Şirketin 2026/9 raporu, nakit akış tablosu: -366.581.654 TL; KAP tablo | cfo_prev: Şirketin 2026/9 raporu, nakit akış tablosu: 1.488.232.248 TL; KAP tabl | cfo_fy25: 2025 yıllık raporu: 1.969.324.367 TL; içindeki finansal yatırım alımı "
+q3,2026,YKSLN,ina,228053376,237213376,"cfo_fy25: Şirketin 2025 yıllık raporu, nakit akış tablosu: 816.738.716 TL; KAP t"
+q3,2026,SNICA,ina,926901344,922731344,"cfo_fy25: Şirketin 2025 yıllık raporu, nakit akış tablosu: 163.654.711 TL; KAP t"
+q3,2026,PKENT,ina,420096939,305496939,cfo_fy25: 2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 y
+q3,2026,PKENT,capex,-469506067,-378646067,yat_fy25: 2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 y
+q3,2026,ALFAS,ina,2005631857,1777451856,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+q3,2026,FRMPL,ina,662664428,556974428,cfo_cur: Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-8 | cfo_prev: Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-2 | cfo_fy25: Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-2
+q3,2026,SANEL,ina,321063585,309533585,cfo_cur: Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-1
+q3,2026,AVPGY,ina,5041668090,4570238088,cfo_cur: Vergi ödemesi finansman bölümüne yazılmış; işletme nakdinden düşüldü ( | cfo_fy25: Vergi ödemesi finansman bölümüne yazılmış; işletme nakdinden düşüldü (
+q3,2026,KRSTL,ina,372123584,373553584,"cfo_cur: 2026/9 raporu, nakit akış tablosu: 190.916.496 TL; KAP tablosunda verg | cfo_prev: Aynı rapor: 740.353.675 TL"
+q3,2026,BUCIM,ina,2337975051,3191355054,cfo_prev: 2026/9 raporunun 2025/9 sütununda faiz geliri düzeltmesi (426.69) ters
+q3,2026,BIZIM,ina,2285953444,2309093444,faizli ortak kredisi işletme nakdinden çıkarıldı
+q3,2026,GOODY,ina,4560990040,3558630037,faizli ortak kredisi işletme nakdinden çıkarıldı
+q3,2026,DITAS,ina,1179580194,584100192,faizli ortak kredisi işletme nakdinden çıkarıldı
+q3,2026,ACSEL,ina,165354201,98954201,faizli ortak kredisi işletme nakdinden çıkarıldı
+q3,2026,KAREL,ina,3267846934,3105346933,faizli ortak kredisi işletme nakdinden çıkarıldı
+q3,2026,DGATE,ina,-375867191,-1660137195,faizli ortak kredisi işletme nakdinden çıkarıldı
+q3,2026,IHLGM,ina,-32299269,-422849270,faizli ortak kredisi işletme nakdinden çıkarıldı
+q3,2026,KLYPV,ina,7238083458,4713063450,faizli ortak kredisi işletme nakdinden çıkarıldı
+q3,2026,VRGYO,ina,3468541046,4373011049,faizli ortak kredisi işletme nakdinden çıkarıldı
+q3,2026,ADESE,kira,-6177104,-45789000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,AFYON,kira,0,-21609000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,AGROT,kira,0,-58184000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,AGYO,kira,0,-2843000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,AKSA,kira,-32882075,-36584000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,ALTNY,kira,0,-24312000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,ARTMS,kira,0,-10582667,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,ARZUM,kira,-87807520,-114578868,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,BAYRK,kira,-4117381,-5675000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,BESTE,kira,-904834,-2831000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,BIOEN,kira,-140694893,-176510001,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,BOSSA,kira,0,-17104000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,BUCIM,kira,0,-23275000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,BYDNR,kira,0,-168968001,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,CANTE,kira,-3073947,-57896000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,CGCAM,kira,0,-30824000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,CITAS,kira,0,-74201000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,CMBTN,kira,-389984664,-521342002,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,DAGI,kira,-292354434,-457169619,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,DESA,kira,-437010959,-601299527,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,DITAS,kira,0,-7862000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,EGEGY,kira,0,-26729000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,EGEPO,kira,0,-6699000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,EKOS,kira,0,-43245000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,EMPAE,kira,-760930,-27668000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,EPLAS,kira,0,-29063000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,HRKET,kira,0,-13401000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,ISKPL,kira,0,-19292000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,ISVEA,kira,0,-109385000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,KARCL,kira,0,-141793000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,KARTN,kira,-10127172,-13015000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,KFEIN,kira,0,-9503000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,KIMMR,kira,0,-538333002,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,KLSER,kira,0,-102671000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,KMPUR,kira,-2005756,-6252000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,KOPOL,kira,0,-112438000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,KPEKS,kira,0,-28631000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,KRDMD,kira,0,-56341000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,KRPLS,kira,-55692409,-111377000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,KRTEK,kira,0,-19914000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,LILAK,kira,0,-4098000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,LUKSK,kira,0,-9411000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,LXGYO,kira,0,-11811000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,MAKTK,kira,-24303911,-33630000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,MASFN,kira,0,-8911000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,MEDTR,kira,0,-7955500,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,METEN,kira,0,-764593002,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,MNDRS,kira,-1281437,-6551000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,ONCSM,kira,-2337200,-4800000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,ORGE,kira,-1370471,-3191000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,PATEK,kira,0,-32182000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,PCILT,kira,0,-10062000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,PGSUS,kira,-23136811711,-30418945098,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,PINSU,kira,-11627197,-102058000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,QUAGR,kira,-165998117,-234805001,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,RODRG,kira,0,-3220000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,SARAE,kira,0,-105804000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,SASA,kira,0,-57670000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,SKTAS,kira,-9492996,-17624000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,SSAAT,kira,0,-464020001,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,TARKM,kira,0,-22553000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,TGSAS,kira,0,-3531000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,TKNKA,kira,0,-257418001,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,TKNSA,kira,0,-1993717821,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,TNZTP,kira,0,-419878001,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,TUREX,kira,-50351980,-97126000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,UCAYM,kira,0,-87850000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,ULUUN,kira,-18223825,-26070000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,VEYAS,kira,0,-176956001,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,YEOTK,kira,0,-19145000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,ZEDUR,kira,0,-2081000,kira ödemesi dipnottan (Çağkan kira.csv)
+q3,2026,PKENT,favok,100993648,72643648,2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 yılı da yıllık rapordaki hâliyle alındı
+q3,2026,SAFKR,favok,468061108,493051108,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+q3,2026,BSOKE,favok,807989481,605369480,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+q3,2026,ENERY,favok,9035772615,9295072616,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+q3,2026,SISE,favok,15307736209,16674796213,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+q3,2026,TATGD,favok,1240650183,1328000183,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+q3,2026,BRKO,favok,192670961,213080961,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+q3,2026,BIZIM,netborc,1570984247,1596910005,faizli ortak kredisi net borca eklendi
+q3,2026,GOODY,netborc,454802663,2492510008,faizli ortak kredisi net borca eklendi
+q3,2026,DITAS,netborc,337933221,1562280005,faizli ortak kredisi net borca eklendi
+q3,2026,ACSEL,netborc,106955078,183110001,faizli ortak kredisi net borca eklendi
+q3,2026,MAGEN,netborc,10234078932,12862150041,faizli ortak kredisi net borca eklendi
+q3,2026,KAREL,netborc,8068517374,9136690029,faizli ortak kredisi net borca eklendi
+q3,2026,TCELL,netborc,40685852000,109945730353,net borç KAP'tan (Evo farklı)
+q3,2026,BRMEN,netborc,1915605,130540000,faizli ortak kredisi net borca eklendi
+q3,2026,BSOKE,netborc,2598125383,3826830012,faizli ortak kredisi net borca eklendi
+q3,2026,DGATE,netborc,19712901,1320220004,faizli ortak kredisi net borca eklendi
+q3,2026,DGNMO,netborc,7552457059,8474040027,faizli ortak kredisi net borca eklendi
+q3,2026,EKSUN,netborc,2172371302,3444560011,faizli ortak kredisi net borca eklendi
+q3,2026,IHLGM,netborc,143813013,1354500004,faizli ortak kredisi net borca eklendi
+q3,2026,KLYPV,netborc,14073249209,16598270053,faizli ortak kredisi net borca eklendi
+q3,2026,PAMEL,netborc,-6794109,640660002,faizli ortak kredisi net borca eklendi
+q3,2026,PRKAB,netborc,-973929628,3035710010,faizli ortak kredisi net borca eklendi
+q3,2026,VKING,netborc,2399169572,4628130015,faizli ortak kredisi net borca eklendi
+q3,2026,VRGYO,netborc,1453467128,1880580006,faizli ortak kredisi net borca eklendi
+yillik,2026,ENJSA,capex,-4317652017,-46260342152,"yat_cur: Rapor, yatırım faaliyetleri: imtiyaz sözleşmesiyle ilgili yatırım harc | yat_fy25: Aynı satır (+30128.94) | yat_prev: Aynı satır (+17405.76)"
+yillik,2026,ARASE,capex,-42012637,-5311802654,"yat_cur: Rapor, dipnot 6: dönem içi imtiyaz yatırım harcamaları eklendi (+3851. | yat_fy25: Aynı satır (+4691.03) | yat_prev: Aynı satır (+3272.52)"
+yillik,2026,VEYAS,capex,-824858479,-8202458503,"yat_cur: Rapor, yatırım faaliyetleri: imtiyaz yatırım harcamaları eklendi (+403 | yat_fy25: Aynı satır (+4897.85) | yat_prev: Aynı satır (+1550.45)"
+yillik,2026,LMKDC,capex,-1427086395,-1779996396,yat_cur: Rapor: maddi duran varlık alımları için verilen nakit avanslar eklendi | yat_fy25: Aynı satır (+85.52) | yat_prev: Aynı satır (+59.68)
+yillik,2026,EREGL,capex,-14342636000,-18736196014,yat_cur: Rapor: sabit kıymet avansları eklendi (+2526.80); ilişkili tarafa veri | yat_fy25: Aynı satır (+9551.60) | yat_prev: Aynı satır (+7684.84)
+yillik,2026,ISDMR,capex,-4593019000,-5606889003,yat_cur: Rapor: sabit kıymet avansları eklendi (+961.37) | yat_fy25: Aynı satır (+2192.30) | yat_prev: Aynı satır (+2139.80)
+yillik,2026,TRILC,capex,0,-351550001,yat_cur: KAP tablosu alımı satışla netleştirip satış satırına yazmış; brüt alım | yat_prev: Aynı düzeltme
+yillik,2026,THYAO,capex,-112715000000,17934000420,yat_cur: Diğer kısa ve uzun vadeli varlık alışı (70815) finansal yatırım (dipno | yat_fy25: Aynı satır (-98198) | yat_prev: Aynı satır (-38364)
+yillik,2026,KCAER,ina,2140638364,4648668372,cfo_cur: Raporda faiz gideri düzeltmesi ters işaretli (-1018.97; finansmanda al | cfo_fy25: Aynı düzeltme | cfo_prev: Aynı düzeltme
+yillik,2026,PLTUR,ina,1678963616,893673613,cfo_cur: Şirketin kendi raporu: filo alım ve satımları işletme nakdinin içinde  | cfo_fy25: Aynı esas: 681.98 + 1419.40 - 2581.29 | cfo_prev: Aynı esas
+yillik,2026,PLTUR,capex,-240388359,2531801650,yat_cur: Aynı esas: filo dışı alımlar | yat_fy25: Aynı esas | yat_prev: Aynı esas
+yillik,2026,AAGYO,ina,644517431,581177431,cfo_fy25: Evo'nun 2025 yıllık rakamı ara toplam; altındaki vergi (-63.34) düşüld
+yillik,2026,BKRGY,ina,-1512113237,-1520803237,cfo_fy25: Aynı düzeltme: vergi (-8.69)
+yillik,2026,GENKM,ina,35665970,-59334030,cfo_fy25: Aynı düzeltme: vergi (-91.49) ve kıdem (-3.51)
+yillik,2026,MASFN,ina,1804388458,1313198456,cfo_fy25: Aynı düzeltme: vergi (-491.19)
+yillik,2026,SOHOE,ina,42786375,-440543627,cfo_fy25: Aynı düzeltme: vergi (-52.95) ve diğer kalemler; net nakit değişiminde
+yillik,2026,SSAAT,ina,1801215480,1251475478,cfo_fy25: Aynı düzeltme: vergi (-506.45) ve kıdem (-43.29)
+yillik,2026,BOBET,ina,3285306782,1809066777,"cfo_cur: 2026/9 raporu, nakit akış tablosu: finansal yatırım alımları (-548.80) | cfo_prev: Aynı rapor: finansal yatırım alımları (-2025.04) yatırım bölümünde; 20"
+yillik,2026,EGEPO,ina,96059442,66189442,"cfo_cur: 2026/9 raporu, nakit akış tablosu: 77.279.786 TL; KAP tablosunda enfla"
+yillik,2026,KMPUR,ina,-385803486,-674073487,"cfo_prev: 2026/9 raporu, nakit akış tablosu: türev değer farkı (-288.26) yatırım"
+yillik,2026,DMSAS,ina,651272251,243032250,cfo_prev: 2026/9 raporunun 2025/9 sütununda faiz gideri (226.53) ve geliri (22.4
+yillik,2026,SOKM,ina,30827655760,25488195743,"cfo_fy25: 2025 yıllık raporunda ödenen faiz, kira ödemesinin içindeki kira faizi"
+yillik,2026,KUTPO,ina,1194285552,956545551,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,TRILC,ina,1571366574,833006572,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,ESEN,ina,1655244819,1824604820,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,NATEN,ina,1101600279,1270360280,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,MAGEN,ina,1517967445,1687337446,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,SAFKR,ina,266762228,289962228,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BFREN,ina,498451830,546091830,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BAHKM,ina,563646425,622106425,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,SURGY,ina,74265580,-132464421,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,TGSAS,ina,32363385,-56446615,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,SANFM,ina,393767423,313007423,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,AYDEM,ina,505491472,1373401475,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,MNDRS,ina,2400869448,2281209448,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,TTRAK,ina,11157719993,10279329990,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,PINSU,ina,445499268,487739268,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,OZYSR,ina,786106236,793366236,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,VANGD,ina,-134208,5055792,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,SEKUR,ina,-760836366,-625286366,"cfo_prev: 2025/9 raporunun ilk hâli; 2025 yıllık rapor bu esasta, 2026/9 raporun"
+yillik,2026,IHGZT,ina,-480901127,-447871127,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,YYAPI,ina,-256180262,-273370262,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,RYSAS,ina,-1790023043,-641513039,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,OZSUB,ina,-665439832,-584849832,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,MAKIM,ina,-96342958,-108082958,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,MIATK,ina,-655121371,-496551370,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,ARTMS,ina,490297885,503467885,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,KRONT,ina,298040033,292620033,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,SISE,ina,18284076064,19651146068,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BNTAS,ina,442758994,422898994,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BNTAS,capex,0,34660000,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,NUHCM,ina,2762071518,2404911517,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,NUHCM,capex,-1760939838,-1674449838,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,ASGYO,ina,-997077987,-1141247987,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,ASGYO,capex,-236565252,-259225252,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BRKO,ina,-1514450320,-1401000320,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BRKO,capex,-45975874,-78345874,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,DGNMO,ina,1584063011,-1486746999,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,DGNMO,capex,-153762900,-135752900,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BSOKE,ina,145194204,407224205,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BSOKE,capex,-646796733,-639696733,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BIOEN,ina,722029316,187919314,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BIOEN,capex,-841481039,-370341037,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,RODRG,ina,25213857,27363857,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,KIMMR,ina,1459716760,1841156761,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,TNZTP,ina,-302281881,319318121,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BESLR,ina,-466239609,980650396,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,BMSCH,ina,-222292829,-162032829,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,SUNTK,capex,-347049943,-331939943,"yat_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,SEGMN,ina,178055938,43175938,"cfo_fy25: Ödenen temettü 2026/9 raporunda işletme nakdinin içinde, 2025 yıllık r"
+yillik,2026,GRSEL,ina,2562063383,2675163383,"cfo_fy25: Ödenen temettü 2026/9 raporunda finansman bölümünde, 2025 yıllık rapor"
+yillik,2026,MTRKS,ina,447876163,464616163,"cfo_fy25: Ödenen temettü 2026/9 raporunda finansman bölümünde, 2025 yıllık rapor"
+yillik,2026,SONME,ina,25916850,89846850,"cfo_fy25: Ödenen temettü 2026/9 raporunda finansman bölümünde, 2025 yıllık rapor | cfo_prev: Vergi ödemesi 2025/9 sütununda finansman bölümünde; işletme nakdinden "
+yillik,2026,EDATA,ina,-100486514,32073486,"cfo_fy25: Finansal yatırım satışı 2026/9 raporunda işletme nakdinin içinde, 2025"
+yillik,2026,KRTEK,ina,320229361,218829361,"cfo_fy25: Banka faizi 2026/9 raporunda yatırım bölümünde, 2025 yıllık raporda iş"
+yillik,2026,ALCAR,ina,636820340,414470339,"cfo_prev: Aynı arsa satışı 2025/9 sütununda 1456.41, 2025 yıllık raporda 1234.06"
+yillik,2026,EUREN,ina,760361269,824101269,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20 | cfo_fy25: Finansal yatırım alımı 2026/9 raporunda yatırım bölümünde, 2025 yıllık"
+yillik,2026,A1YEN,ina,-358520028,176609974,"cfo_fy25: 2025 yıllık raporu: kur çevrim farkı işletme nakdinin içinde eksi, nak | cfo_prev: 2025/9 raporunun ilk hâli: kur çevrim farkı işletme nakdinin içinde ek"
+yillik,2026,KLKIM,ina,310460409,656990410,"cfo_cur: Şirketin 2026/9 raporu, nakit akış tablosu: -366.581.654 TL; KAP tablo | cfo_prev: Şirketin 2026/9 raporu, nakit akış tablosu: 1.488.232.248 TL; KAP tabl | cfo_fy25: 2025 yıllık raporu: 1.969.324.367 TL; içindeki finansal yatırım alımı "
+yillik,2026,YKSLN,ina,228053376,237213376,"cfo_fy25: Şirketin 2025 yıllık raporu, nakit akış tablosu: 816.738.716 TL; KAP t"
+yillik,2026,SNICA,ina,926901344,922731344,"cfo_fy25: Şirketin 2025 yıllık raporu, nakit akış tablosu: 163.654.711 TL; KAP t"
+yillik,2026,PKENT,ina,420096939,305496939,cfo_fy25: 2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 y
+yillik,2026,PKENT,capex,-469506067,-378646067,yat_fy25: 2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 y
+yillik,2026,ALFAS,ina,2005631857,1777451856,"cfo_prev: 2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 20"
+yillik,2026,FRMPL,ina,662664428,556974428,cfo_cur: Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-8 | cfo_prev: Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-2 | cfo_fy25: Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-2
+yillik,2026,SANEL,ina,321063585,309533585,cfo_cur: Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-1
+yillik,2026,AVPGY,ina,5041668090,4570238088,cfo_cur: Vergi ödemesi finansman bölümüne yazılmış; işletme nakdinden düşüldü ( | cfo_fy25: Vergi ödemesi finansman bölümüne yazılmış; işletme nakdinden düşüldü (
+yillik,2026,KRSTL,ina,372123584,373553584,"cfo_cur: 2026/9 raporu, nakit akış tablosu: 190.916.496 TL; KAP tablosunda verg | cfo_prev: Aynı rapor: 740.353.675 TL"
+yillik,2026,BUCIM,ina,2337975051,3191355054,cfo_prev: 2026/9 raporunun 2025/9 sütununda faiz geliri düzeltmesi (426.69) ters
+yillik,2026,BIZIM,ina,2285953444,2309093444,faizli ortak kredisi işletme nakdinden çıkarıldı
+yillik,2026,GOODY,ina,4560990040,3558630037,faizli ortak kredisi işletme nakdinden çıkarıldı
+yillik,2026,DITAS,ina,1179580194,584100192,faizli ortak kredisi işletme nakdinden çıkarıldı
+yillik,2026,ACSEL,ina,165354201,98954201,faizli ortak kredisi işletme nakdinden çıkarıldı
+yillik,2026,KAREL,ina,3267846934,3105346933,faizli ortak kredisi işletme nakdinden çıkarıldı
+yillik,2026,DGATE,ina,-375867191,-1660137195,faizli ortak kredisi işletme nakdinden çıkarıldı
+yillik,2026,IHLGM,ina,-32299269,-422849270,faizli ortak kredisi işletme nakdinden çıkarıldı
+yillik,2026,KLYPV,ina,7238083458,4713063450,faizli ortak kredisi işletme nakdinden çıkarıldı
+yillik,2026,VRGYO,ina,3468541046,4373011049,faizli ortak kredisi işletme nakdinden çıkarıldı
+yillik,2026,ADESE,kira,-6177104,-45789000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,AFYON,kira,0,-21609000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,AGROT,kira,0,-58184000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,AGYO,kira,0,-2843000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,AKSA,kira,-32882075,-36584000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,ALTNY,kira,0,-24312000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,ARTMS,kira,0,-10582667,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,ARZUM,kira,-87807520,-114578868,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,BAYRK,kira,-4117381,-5675000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,BESTE,kira,-904834,-2831000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,BIOEN,kira,-140694893,-176510001,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,BOSSA,kira,0,-17104000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,BUCIM,kira,0,-23275000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,BYDNR,kira,0,-168968001,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,CANTE,kira,-3073947,-57896000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,CGCAM,kira,0,-30824000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,CITAS,kira,0,-74201000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,CMBTN,kira,-389984664,-521342002,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,DAGI,kira,-292354434,-457169619,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,DESA,kira,-437010959,-601299527,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,DITAS,kira,0,-7862000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,EGEGY,kira,0,-26729000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,EGEPO,kira,0,-6699000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,EKOS,kira,0,-43245000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,EMPAE,kira,-760930,-27668000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,EPLAS,kira,0,-29063000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,HRKET,kira,0,-13401000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,ISKPL,kira,0,-19292000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,ISVEA,kira,0,-109385000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,KARCL,kira,0,-141793000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,KARTN,kira,-10127172,-13015000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,KFEIN,kira,0,-9503000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,KIMMR,kira,0,-538333002,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,KLSER,kira,0,-102671000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,KMPUR,kira,-2005756,-6252000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,KOPOL,kira,0,-112438000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,KPEKS,kira,0,-28631000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,KRDMD,kira,0,-56341000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,KRPLS,kira,-55692409,-111377000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,KRTEK,kira,0,-19914000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,LILAK,kira,0,-4098000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,LUKSK,kira,0,-9411000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,LXGYO,kira,0,-11811000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,MAKTK,kira,-24303911,-33630000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,MASFN,kira,0,-8911000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,MEDTR,kira,0,-7955500,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,METEN,kira,0,-764593002,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,MNDRS,kira,-1281437,-6551000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,ONCSM,kira,-2337200,-4800000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,ORGE,kira,-1370471,-3191000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,PATEK,kira,0,-32182000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,PCILT,kira,0,-10062000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,PGSUS,kira,-23136811711,-30418945098,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,PINSU,kira,-11627197,-102058000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,QUAGR,kira,-165998117,-234805001,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,RODRG,kira,0,-3220000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,SARAE,kira,0,-105804000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,SASA,kira,0,-57670000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,SKTAS,kira,-9492996,-17624000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,SSAAT,kira,0,-464020001,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,TARKM,kira,0,-22553000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,TGSAS,kira,0,-3531000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,TKNKA,kira,0,-257418001,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,TKNSA,kira,0,-1993717821,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,TNZTP,kira,0,-419878001,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,TUREX,kira,-50351980,-97126000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,UCAYM,kira,0,-87850000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,ULUUN,kira,-18223825,-26070000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,VEYAS,kira,0,-176956001,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,YEOTK,kira,0,-19145000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,ZEDUR,kira,0,-2081000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2026,PKENT,favok,100993648,72643648,2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 yılı da yıllık rapordaki hâliyle alındı
+yillik,2026,SAFKR,favok,468061108,493051108,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+yillik,2026,BSOKE,favok,807989481,605369480,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+yillik,2026,ENERY,favok,9035772615,9295072616,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+yillik,2026,SISE,favok,15307736209,16674796213,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+yillik,2026,TATGD,favok,1240650183,1328000183,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+yillik,2026,BRKO,favok,192670961,213080961,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+yillik,2026,BIZIM,netborc,1570984247,1596910005,faizli ortak kredisi net borca eklendi
+yillik,2026,GOODY,netborc,454802663,2492510008,faizli ortak kredisi net borca eklendi
+yillik,2026,DITAS,netborc,337933221,1562280005,faizli ortak kredisi net borca eklendi
+yillik,2026,ACSEL,netborc,106955078,183110001,faizli ortak kredisi net borca eklendi
+yillik,2026,MAGEN,netborc,10234078932,12862150041,faizli ortak kredisi net borca eklendi
+yillik,2026,KAREL,netborc,8068517374,9136690029,faizli ortak kredisi net borca eklendi
+yillik,2026,TCELL,netborc,40685852000,109945730353,net borç KAP'tan (Evo farklı)
+yillik,2026,BRMEN,netborc,1915605,130540000,faizli ortak kredisi net borca eklendi
+yillik,2026,BSOKE,netborc,2598125383,3826830012,faizli ortak kredisi net borca eklendi
+yillik,2026,DGATE,netborc,19712901,1320220004,faizli ortak kredisi net borca eklendi
+yillik,2026,DGNMO,netborc,7552457059,8474040027,faizli ortak kredisi net borca eklendi
+yillik,2026,EKSUN,netborc,2172371302,3444560011,faizli ortak kredisi net borca eklendi
+yillik,2026,IHLGM,netborc,143813013,1354500004,faizli ortak kredisi net borca eklendi
+yillik,2026,KLYPV,netborc,14073249209,16598270053,faizli ortak kredisi net borca eklendi
+yillik,2026,PAMEL,netborc,-6794109,640660002,faizli ortak kredisi net borca eklendi
+yillik,2026,PRKAB,netborc,-973929628,3035710010,faizli ortak kredisi net borca eklendi
+yillik,2026,VKING,netborc,2399169572,4628130015,faizli ortak kredisi net borca eklendi
+yillik,2026,VRGYO,netborc,1453467128,1880580006,faizli ortak kredisi net borca eklendi
+q3,2025,ENJSA,capex,-3727397096,-48243207239,yat_prev: Aynı satır (+17405.76) | yat_fy24: Aynı satır (+27110.05)
+q3,2025,ARASE,capex,-23943420,-8168853446,yat_prev: Aynı satır (+3272.52) | yat_fy24: Aynı satır (+4872.39)
+q3,2025,VEYAS,capex,0,-5776700019,yat_prev: Aynı satır (+1550.45) | yat_fy24: Aynı satır (+4226.25)
+q3,2025,LMKDC,capex,-1207862051,-1477952052,yat_prev: Aynı satır (+59.68) | yat_fy24: Aynı satır (+210.41)
+q3,2025,EREGL,capex,-24142628000,-32263248026,yat_prev: Aynı satır (+7684.84) | yat_fy24: Aynı satır (+435.78)
+q3,2025,ISDMR,capex,-7792014000,-11921414013,yat_prev: Aynı satır (+2139.80) | yat_fy24: Aynı satır (+1989.60)
+q3,2025,TRILC,capex,0,-127260000,yat_prev: Aynı düzeltme
+q3,2025,THYAO,capex,-65780000000,-27415999877,yat_prev: Aynı satır (-38364)
+q3,2025,KCAER,ina,1592710968,5410190980,cfo_prev: Aynı düzeltme | cfo_fy24: Aynı düzeltme
+q3,2025,PLTUR,ina,808387088,86297086,cfo_prev: Aynı esas
+q3,2025,PLTUR,capex,-758706387,341653617,yat_prev: Aynı esas
+q3,2025,BOBET,ina,952142329,2977182336,cfo_prev: Aynı rapor: finansal yatırım alımları (-2025.04) yatırım bölümünde; 20
+q3,2025,KMPUR,ina,-3877056114,-3588786113,"cfo_prev: 2026/9 raporu, nakit akış tablosu: türev değer farkı (-288.26) yatırım"
+q3,2025,DMSAS,ina,451619291,859859292,cfo_prev: 2026/9 raporunun 2025/9 sütununda faiz gideri (226.53) ve geliri (22.4
+q3,2025,SONME,ina,626958078,623948078,cfo_prev: Vergi ödemesi 2025/9 sütununda finansman bölümünde; işletme nakdinden 
+q3,2025,ALCAR,ina,550223259,772573260,"cfo_prev: Aynı arsa satışı 2025/9 sütununda 1456.41, 2025 yıllık raporda 1234.06"
+q3,2025,A1YEN,ina,216801558,234971558,cfo_prev: 2025/9 raporunun ilk hâli: kur çevrim farkı işletme nakdinin içinde ek
+q3,2025,KLKIM,ina,3087757104,2391777102,"cfo_prev: Şirketin 2026/9 raporu, nakit akış tablosu: 1.488.232.248 TL; KAP tabl"
+q3,2025,FRMPL,ina,264528062,261818062,cfo_prev: Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-2
+q3,2025,KRSTL,ina,929988577,906358577,cfo_prev: Aynı rapor: 740.353.675 TL
+q3,2025,BUCIM,ina,1442961279,589581276,cfo_prev: 2026/9 raporunun 2025/9 sütununda faiz geliri düzeltmesi (426.69) ters
+yillik,2025,ENJSA,capex,-3636449017,-33765393443,yat_fy25: Aynı satır (+30128.94)
+yillik,2025,ARASE,capex,-22466107,-4713496796,yat_fy25: Aynı satır (+4691.03)
+yillik,2025,VEYAS,capex,-9470479,-4907321198,yat_fy25: Aynı satır (+4897.85)
+yillik,2025,LMKDC,capex,-1206310395,-1291830408,yat_fy25: Aynı satır (+85.52)
+yillik,2025,EREGL,capex,-15338376000,-24889977403,yat_fy25: Aynı satır (+9551.60)
+yillik,2025,ISDMR,capex,-5354544000,-7546844322,yat_fy25: Aynı satır (+2192.30)
+yillik,2025,THYAO,capex,-80117000000,18081014425,yat_fy25: Aynı satır (-98198)
+yillik,2025,KCAER,ina,195395655,2182415947,cfo_fy25: Aynı düzeltme
+yillik,2025,PLTUR,ina,681983994,-479906177,cfo_fy25: Aynı esas: 681.98 + 1419.40 - 2581.29
+yillik,2025,PLTUR,capex,-50774226,2530516153,yat_fy25: Aynı esas
+yillik,2025,AAGYO,ina,91482280,28142271,cfo_fy25: Evo'nun 2025 yıllık rakamı ara toplam; altındaki vergi (-63.34) düşüld
+yillik,2025,BKRGY,ina,63418745,54728744,cfo_fy25: Aynı düzeltme: vergi (-8.69)
+yillik,2025,GENKM,ina,144485058,49485044,cfo_fy25: Aynı düzeltme: vergi (-91.49) ve kıdem (-3.51)
+yillik,2025,MASFN,ina,1336255304,845065232,cfo_fy25: Aynı düzeltme: vergi (-491.19)
+yillik,2025,SOHOE,ina,527027336,43697265,cfo_fy25: Aynı düzeltme: vergi (-52.95) ve diğer kalemler; net nakit değişiminde
+yillik,2025,SSAAT,ina,2189707854,1639967773,cfo_fy25: Aynı düzeltme: vergi (-506.45) ve kıdem (-43.29)
+yillik,2025,SOKM,ina,27706586010,22367125226,"cfo_fy25: 2025 yıllık raporunda ödenen faiz, kira ödemesinin içindeki kira faizi"
+yillik,2025,SEGMN,ina,-358283195,-493163215,"cfo_fy25: Ödenen temettü 2026/9 raporunda işletme nakdinin içinde, 2025 yıllık r"
+yillik,2025,GRSEL,ina,3520035577,3633135594,"cfo_fy25: Ödenen temettü 2026/9 raporunda finansman bölümünde, 2025 yıllık rapor"
+yillik,2025,MTRKS,ina,465893463,482633465,"cfo_fy25: Ödenen temettü 2026/9 raporunda finansman bölümünde, 2025 yıllık rapor"
+yillik,2025,SONME,ina,105062461,165982470,"cfo_fy25: Ödenen temettü 2026/9 raporunda finansman bölümünde, 2025 yıllık rapor"
+yillik,2025,EDATA,ina,-32346424,100213595,"cfo_fy25: Finansal yatırım satışı 2026/9 raporunda işletme nakdinin içinde, 2025"
+yillik,2025,KRTEK,ina,667954349,566554334,"cfo_fy25: Banka faizi 2026/9 raporunda yatırım bölümünde, 2025 yıllık raporda iş"
+yillik,2025,PAPIL,ina,177343275,-92296765,"cfo_fy25: Finansal yatırım alım satımı 2025 yıllık raporda yatırım bölümünde, 20"
+yillik,2025,EUREN,ina,45801474,883071597,"cfo_fy25: Finansal yatırım alımı 2026/9 raporunda yatırım bölümünde, 2025 yıllık"
+yillik,2025,A1YEN,ina,-295744696,257555385,"cfo_fy25: 2025 yıllık raporu: kur çevrim farkı işletme nakdinin içinde eksi, nak"
+yillik,2025,KLKIM,ina,2448211829,2511801838,cfo_fy25: 2025 yıllık raporu: 1.969.324.367 TL; içindeki finansal yatırım alımı 
+yillik,2025,YKSLN,ina,1006185161,1015345162,"cfo_fy25: Şirketin 2025 yıllık raporu, nakit akış tablosu: 816.738.716 TL; KAP t"
+yillik,2025,SNICA,ina,207619790,203449789,"cfo_fy25: Şirketin 2025 yıllık raporu, nakit akış tablosu: 163.654.711 TL; KAP t"
+yillik,2025,PKENT,ina,585862706,471262689,cfo_fy25: 2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 y
+yillik,2025,PKENT,capex,-464496166,-373636153,yat_fy25: 2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 y
+yillik,2025,FRMPL,ina,591357847,567927844,cfo_fy25: Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-2
+yillik,2025,AVPGY,ina,5350013227,5065803185,cfo_fy25: Vergi ödemesi finansman bölümüne yazılmış; işletme nakdinden düşüldü (
+yillik,2025,AGROT,kira,0,-250216037,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,ALTNY,kira,0,-24256004,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,BOSSA,kira,0,-22693003,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,EGEGY,kira,0,-27838004,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,EKOS,kira,-16452972,-37647006,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,HRKET,kira,0,-14664002,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,ISKPL,kira,0,-27911004,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,KAYSE,kira,-78706259,-83742012,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,KOPOL,kira,0,-90670013,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,KRDMD,kira,0,-3531001,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,KRTEK,kira,0,-12743002,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,LILAK,kira,0,-3554001,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,MAVI,kira,-2214275201,-2355946346,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,METEN,kira,0,-35546005,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,SASA,kira,0,-81137012,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,YONGA,kira,0,-217204032,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2025,ZEDUR,kira,0,-2880000,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2024,ENJSA,capex,-3315973812,-30426023351,yat_fy24: Aynı satır (+27110.05)
+yillik,2024,ARASE,capex,-17697003,-4890086920,yat_fy24: Aynı satır (+4872.39)
+yillik,2024,VEYAS,capex,0,-4226249928,yat_fy24: Aynı satır (+4226.25)
+yillik,2024,LMKDC,capex,-576371821,-786781817,yat_fy24: Aynı satır (+210.41)
+yillik,2024,EREGL,capex,-35082667000,-35518446993,yat_fy24: Aynı satır (+435.78)
+yillik,2024,ISDMR,capex,-14956147000,-16945746966,yat_fy24: Aynı satır (+1989.60)
+yillik,2024,KCAER,ina,3112620881,5413160842,cfo_fy24: Aynı düzeltme
+yillik,2024,MAVI,kira,-1755164358,-1867460968,kira ödemesi dipnottan (Çağkan kira.csv)
+yillik,2023,ENJSA,capex,-4943581579,-39634100951,yat_fy23: Aynı satır (+34690.52)
+yillik,2023,ARASE,capex,-35522806,-4901142718,yat_fy23: Aynı satır (+4865.62)
+yillik,2023,VEYAS,capex,-20794835,-4335084757,yat_fy23: Aynı satır (+4314.29)
+yillik,2023,EREGL,capex,-23165641000,-26640930937,yat_fy23: Aynı satır (+3475.29)
+yillik,2023,ISDMR,capex,-9722312000,-12562271949,yat_fy23: Aynı satır (+2839.96)
+yillik,2023,THYAO,capex,-25590000000,89830997912,yat_fy23: Aynı satır (-115421)
+yillik,2023,PLTUR,ina,997908671,807068674,cfo_fy23: Aynı esas: duran varlık alımı (-639.66) ve satışı (+448.82) işletme na
+yillik,2023,PLTUR,capex,-639661971,-1983,yat_fy23: Aynı esas
+yillik,2023,MAVI,kira,-1535484727,-1633725970,kira ödemesi dipnottan (Çağkan kira.csv)
