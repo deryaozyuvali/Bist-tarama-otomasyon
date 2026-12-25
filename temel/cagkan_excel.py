@@ -29,9 +29,9 @@ SARI = PatternFill("solid", fgColor="FFF2CC")
 HAZIRAN = "AYES BALAT BASCM EMKEL GUNDG INTEK KONTR KSTUR KUYAS ORMA PAPIL PEKGY SODSN SUMAS YBTAS YONGA".split()
 AGUSTOS, EKIM = ["BJKAS", "FENER", "GSRAY", "TSPOR"], ["KAYSE"]
 OZEL_EYLUL = ["ARENA", "BALSU", "BORSK", "DOCO", "MARTI", "MERKO", "MRGYO"]
-KIRA_TAHMIN = ["CITAS", "CMBTN", "EKOS", "KIMMR", "PGSUS", "TSGYO"]
+KIRA_TAHMIN = ["ARTMS", "CITAS", "CMBTN", "EKOS", "KIMMR", "MEDTR", "PGSUS", "TSGYO"]
 FAIZ_YOK = ["ALFAS", "BASGZ", "CLEBI", "MARBL", "NTGAZ", "PNSUT", "TATGD", "TBORG", "YKSLN"]
-KIRA_CFO_ICINDE = ["CITAS", "KIMMR"]    # kira, işletme nakdinden önceden düşülmüş: geri eklenip tek sütunda düşülür
+KIRA_CFO_ICINDE = ["CITAS", "KIMMR", "TMSN"]    # kira, işletme nakdinden önceden düşülmüş: geri eklenip tek sütunda düşülür
 
 NOT = {
     **{k: "2026/9 bilançosu yok, 2026/6 kullanıldı" for k in HAZIRAN},
@@ -43,7 +43,6 @@ NOT = {
     "KRDMD": "KRDMA ve KRDMB dahil, her grup kendi fiyatıyla",
     "KRPLS": "Kira eksik olabilir; FD/FCF 10'u geçebilir",
     "MARBL": "Kira eksik olabilir; FD/FCF 10'u geçebilir",
-    "TMSN": "Kira nakit akışının içinde, tutarı açıklanmamış",
     **{k: "Kira yükümlülüğü zaten net borcun dışında" for k in t.NET_BORC_DISI},
     "MEGMT": "Kirası net borcun dışında, ödemesi açıklanmamış",
     "TCELL": "Net borç KAP'tan; Evo 40.686 gösteriyor",
@@ -113,7 +112,7 @@ def satir(ws, i, x, r):
             girdi("Kira yükümlülüğü", x["borc"])
             if k in KIRA_CFO_ICINDE:
                 girdi("Kira ödemesi", x["kira_favok"])
-            elif k != "TMSN":
+            else:
                 girdi("Kira ödemesi", ceyrek(*x["kira_uc"]))
 
     yaz("FD", f"={c('Piyasa değeri')}+{c('Net borç')}-{c('Kira yükümlülüğü')}")
@@ -211,10 +210,10 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
             ("2025 son çeyreği tahmini", kod(KIRA_TAHMIN)),
             ("Kira faizi bulunamayan", kod(FAIZ_YOK) + ". Kira ödemesi yalnız anapara, yani eksik."),
             ("Son çeyrek kirası 0 alınan", kod(x["k"] for x in out if x["ceyrek_yok"] and x["k"] not in KIRA_TAHMIN)
-             + ". 2025 yıllık kira, 9 aylıktan düşük açıklanmış."),
+             + ". 2025 yıllık kira, yıl içindekinden fazla görünmüyor."),
             (kod(biten), "Bilanço gününde kira yükümlülüğü kalmamış; son 12 ayda ödenen kira düşüldü."),
             (kod(t.NET_BORC_DISI), "Kira yükümlülüğü net borcun dışında olduğu için FD'den ayrıca düşülmedi."),
-            ("CITAS, KIMMR", "Kira, işletme nakit akışından zaten düşülmüş. İki kez düşülmesin diye nakit akışına geri eklendi."),
+            (", ".join(KIRA_CFO_ICINDE), "Kira, işletme nakit akışından zaten düşülmüş. İki kez düşülmesin diye nakit akışına geri eklendi."),
         ]),
         ("Faiz", [
             (f"Faizi nakit akışının içinde ({len(faiz_ici)})", kod(faiz_ici)
@@ -227,7 +226,11 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
             ("KRDMA, KRDMB", "KRDMD satırında."),
         ]),
     ]
-    i = 2
+    assert len(out) + len(tum_holding) + len(finans) + len(fiyatsiz) + len(m.AYNI_SIRKET) == len(rows)
+    bolum_yaz(ws, 2, bolumler)
+
+
+def bolum_yaz(ws, i, bolumler):
     for baslik, maddeler in bolumler:
         i += 1
         m.koy(ws, i, 1, baslik, m.KALIN).fill = m.DOLGU
@@ -239,10 +242,10 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
                   hizala=Alignment(wrap_text=True, vertical="top", horizontal="left"))
             ws.row_dimensions[i].height = 13.5 * (1 + len(metin) // 128) if not metin.startswith("=") else 13.5
         i += 1
-    assert len(out) + len(tum_holding) + len(finans) + len(fiyatsiz) + len(m.AYNI_SIRKET) == len(rows)
 
 
-def main():
+def kitap():
+    """İki sayfalık çalışma kitabı, sıralı şirket listesi ve son satır no"""
     rows, _ = m.oku()
     out, holding, disarida = t.tara()
     out.sort(key=lambda x: (x["fd_fcf"] is None, x["fd_fcf"] or 0, x["fd_favok"] is None, x["fd_favok"] or 0, x["k"]))
@@ -258,9 +261,18 @@ def main():
     son = liste_sayfasi(ana, out, rows)
     aciklama_sayfasi(acik, out, holding, disarida, rows, son)
     for ws in (ana, acik):
-        ws.sheet_properties.pageSetUpPr = PageSetupProperties(fitToPage=True)
-        ws.page_setup.orientation = "landscape"
-        ws.page_setup.fitToHeight = 0
+        sayfa_ayari(ws)
+    return wb, out, son
+
+
+def sayfa_ayari(ws, yon="landscape"):
+    ws.sheet_properties.pageSetUpPr = PageSetupProperties(fitToPage=True)
+    ws.page_setup.orientation = yon
+    ws.page_setup.fitToHeight = 0
+
+
+def main():
+    wb, out, _ = kitap()
     wb.save(CIKTI)
     print(CIKTI, len(out), "şirket")
 

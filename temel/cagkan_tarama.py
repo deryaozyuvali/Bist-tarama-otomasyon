@@ -21,8 +21,16 @@ FAVOK = m.GIRDI.with_name("favok.csv")
 HOLDING = "23"                  # Evo sektörü; adında "Holding" geçenler de dışarıda
 ALAN = ("kira_cur", "kira_fy25", "kira_prev")
 
-# Ödemesi "borç ödemeleri" içinde; tutar 2026/9 dipnotundan (cur, fy25, prev)
-KIRA_ELLE = {"BYDNR": (-168.968, 0.0, -81.91)}
+# Elle girilen ödemeler (cur, fy25, prev)
+KIRA_ELLE = {
+    # "Borç ödemeleri" içinde; tutar 2026/9 dipnotundan
+    "BYDNR": (-168.968, 0.0, -81.91),
+    # 2025 yıllık tablodaki 195'lik satır kira borcuyla (97 -> 105) uyuşmuyor: 4. çeyrek = 2026 9 ayının üçte biri
+    "ARTMS": (-7.937, -7.937 / 3, 0.0),
+    # 2025 9 aylık ödeme ayrı açıklanmamış: yıllık ödemenin dörtte üçü sayıldı
+    "EKGYO": (-112.995, -219.198, -219.198 * 0.75),
+    "MEDTR": (-5.633, -9.29, -9.29 * 0.75),
+}
 
 # Kira faizini kira satırında değil "Ödenen Faiz" içinde gösterenler: o da kiradır (cur, fy25, prev).
 # Finansman gideri dipnotları (Evo); 2025 raporundaki tutarlar 9/2026 alım gücüne çevrildi (x1,2432).
@@ -55,6 +63,8 @@ FAVOK_KIRA = {
     "KIMMR": 393.53 + 144.803 + 96.159 + 127.901 / 3,
     # 9 ay (154,63 + faiz 74,20) x 4/3; 2025 4. çeyrek açıklanmamış
     "CITAS": (154.631 + 74.201) * 4 / 3,
+    # "Kira Ödemeleri" satırı işletme nakdinin içinde: 9A26 + 2025 - 9A25
+    "TMSN": 9.591 + 10.788 - 7.319,
 }
 DOCO_FAVOK = 310.83             # mn EUR, 2026/6 son 12 ay (Evo)
 # mn EUR; ödeme anapara + faiz (cur, fy25, prev). 2026/27 ilk yarı raporu s. 30-31, 35 (KAP 1697487) ve
