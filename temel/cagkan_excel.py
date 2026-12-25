@@ -54,8 +54,12 @@ NOT = {
     **{k: "2025 vergi ödemesi düşüldü (Evo'da düşülmemiş)" for k in VERGISIZ},
     "TRILC": "Yatırım brüt alım (Evo'da satışla netleşmiş)",
     "THYAO": "Yatırımdan finansal yatırım alımları çıkarıldı",
-    "KCAER": "Rapordaki ters faiz işareti düzeltildi",
+    **{k: "Rapordaki ters faiz işareti düzeltildi" for k in ["DMSAS", "KCAER"]},
+    "SOKM": "2025'te iki kez yazılan kira faizi düzeltildi",
     **{k: "Şirket raporu esas alındı (Evo'dan farklı)" for k in ["BOBET", "EGEPO", "KMPUR", "PLTUR"]},
+    # Faizi yazmayan ortak borcu: işletme nakdinde bırakıldı
+    "FRMPL": "FCF'in 139 mn'si ortağa borç artışı; onsuz FD/FCF 11,7",
+    "MANAS": "2026'da ortaklardan 616 mn borç girdi; onsuz FCF eksi",
 }
 
 
@@ -75,8 +79,19 @@ def ceyrek(c, f, p):
     return round(c, 3) if not (f or p) else f"={topla(c)}+MAX(0,{topla(f, -p)})"
 
 
+# "İlişkili Taraflara Diğer Borçlar" satırı (KAP, 2026/9), FD'nin %20'sini geçen ve dipnotunda faiz yazmayanlar
+FAIZSIZ = ("KONTR 5.132, DAPGM 1.946 (sermaye avansı), CUSAN 1.822, KUVVA 1.326, HUNER 1.228, TSPOR 1.004, ALVES 971, REEDR 939, "
+           "KZGYO 874, MANAS 740, AVGYO 354, EDATA 289, YKSLN 257, GATEG 211, BAYRK 184, SAMAT 79, ULAS 32")
+
+
 def bin_ayir(x):
     return f"{x:,.0f}".replace(",", ".")
+
+
+def azinlikla(x):
+    """Azınlık payı FD'ye eklenince FD/FCF'si 10'u geçen şirkette o oran"""
+    o = (x["fd"] + x["azinlik"]) / x["fcf"] if x["fd_fcf"] is not None else 0
+    return f"{o:.1f}".replace(".", ",") if o >= m.ESIK > x["fd_fcf"] else None
 
 
 def satir(ws, i, x, r):
@@ -92,6 +107,10 @@ def satir(ws, i, x, r):
     p = [NOT[k]] if k in NOT else []
     if x["fd"] > 0 and diger > 0.05 * x["fd"] and k != "MEGMT":
         p.append(f"Net borca girmeyen {bin_ayir(diger)} mn finansal borç var")
+    if x["kredi"]:
+        p.append(f"{bin_ayir(x['kredi'])} mn faizli ortak kredisi borç sayıldı")
+    if azinlikla(x):
+        p.append(f"Azınlık payı eklenirse FD/FCF {azinlikla(x)}")
     yaz("Kod", k, bicim=None)
     yaz("Şirket", r["unvan"], bicim=None)
     yaz("Not", "; ".join(p) or None, bicim=None, hizala=Alignment(horizontal="left", indent=1))
@@ -112,10 +131,11 @@ def satir(ws, i, x, r):
         girdi("İşletme nakit akışı", f"={m.DOCO['cfo_ttm']}*{KUR}")
         girdi("Yatırım harcaması", f"={m.DOCO['yat_ttm']}*{KUR}")
     else:
-        girdi("Net borç", x["net_borc"])
+        girdi("Net borç", f"={topla(x['net_borc'] - x['kredi'], x['kredi'])}" if x["kredi"] else x["net_borc"])
         girdi("FAVÖK", x["favok"])
         v = lambda a: m.z(m.sayi(r[a]))
         geri = [x["kira_favok"] - x["kira"]] if k in KIRA_CFO_ICINDE else []
+        geri += [-x["kredi_nakit"]] if x["kredi_nakit"] else []
         girdi("İşletme nakit akışı", "=" + topla(v("cfo_cur"), v("cfo_fy25"), -v("cfo_prev"), *geri))
         girdi("Yatırım harcaması", ceyrek(v("yat_cur"), v("yat_fy25"), v("yat_prev")))
         if not x["neden"]:      # kira düzeltmesi yapılamayan şirkette iki hücre boş
@@ -174,6 +194,8 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
     finans = [k for k, _, _ in disarida if k not in tum_holding + fiyatsiz + list(m.AYNI_SIRKET)]
     faiz_ici = [x["k"] for x in out if rows[x["k"]]["faiz_cfo_icinde"] or rows[x["k"]]["faiz_finansmanda_da"]]
     icinde = {x["k"] for x in out}
+    ortak, kredili = t.csv_oku(t.ORTAK), sorted((x for x in out if x["kredi"]), key=lambda x: -x["kredi"])
+    assert {x["k"] for x in kredili} == set(ortak)
     diger = ", ".join(f"{k} {bin_ayir(v)}" for k, v in m.DIGER_YUK.items() if k in icinde)
     s = lambda ad: f"'{ws.parent.worksheets[0].title}'!${H[ad]}${BAS + 1}:${H[ad]}${son}"
     donem = ("cur", "fy25", "prev")
@@ -194,10 +216,11 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
             ("FD/FAVÖK çıkan", f"=COUNT({s('FD/FAVÖK')})"),
         ]),
         ("Tanımlar", [
-            ("FD", "Piyasa değeri + net borç − kira yükümlülüğü. Azınlık payı eklenmedi."),
+            ("FD", "Piyasa değeri + net borç − kira yükümlülüğü. Azınlık payı eklenmedi. Eklense FD/FCF'si 10'u geçecek şirketler: "
+                   + "; ".join(f"{x['k']} {azinlikla(x)}" for x in sorted(out, key=lambda x: x["k"]) if azinlikla(x)) + "."),
             ("FAVÖK − kira", "Son 12 ayın FAVÖK'ü − son 12 ayın kira ödemesi."),
             ("FCF", "İşletme nakit akışı − yatırım harcaması − kira ödemesi. Ödenen faiz geri eklenmedi."),
-            ("Net borç", "Finansal borçlar (kira yükümlülüğü dahil) − nakit − kısa vadeli finansal yatırımlar. Bilançodaki "
+            ("Net borç", "Finansal borçlar (kira yükümlülüğü dahil) + faizli ortak kredileri − nakit − kısa vadeli finansal yatırımlar. Bilançodaki "
                          f"\"diğer finansal yükümlülükler\" dahil değil; büyük olanlar (mn TL): {diger}. "
                          "TCELL'de Evo uzun vadeli finansal yatırımları (69.260) da düşüyor; burada herkesle aynı tanım kullanıldı."),
             ("Kira yükümlülüğü", "Bilanço günündeki kira borcu bakiyesi. Net borcun içinde olduğu için FD'den çıkarılır."),
@@ -237,6 +260,9 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
             (kod(AVANS), "Yatırım harcamasına duran varlık avansları eklendi. " + eklenen(AVANS)),
             ("TRILC", "Yatırım harcaması brüt alım: " + uclu("TRILC", "yat") + ". Evo satışla netleşmiş tutarı gösteriyor."),
             ("THYAO", "Evo'nun yatırım satırındaki finansal yatırım alımları çıkarıldı; kalan: " + uclu("THYAO", "yat") + "."),
+            ("DMSAS", "2026/9 raporunun 2025/9 sütununda faiz işaretleri ters. Düzeltilen işletme nakit akışı: " + uclu("DMSAS", "cfo") + "."),
+            ("SOKM", "2025 yıllık raporunda ödenen faiz, kira ödemesinin içindeki kira faizini de içeriyor; işletme nakit akışı o kadar (5.339) "
+                     "yüksek görünüyor. Düzeltilen: " + uclu("SOKM", "cfo") + "."),
             ("KCAER", "Raporda faiz gideri işletme nakit akışına eklenecekken düşülmüş, finansmanda \"alınan faiz\" yazılmış. "
                       "Düzeltilen işletme nakit akışı: " + uclu("KCAER", "cfo") + "."),
             ("PLTUR", "Şirketin raporu esas alındı: filo alım ve satımları işletme nakit akışının içinde. Evo bunları yatırımda gösteriyor. "
@@ -245,6 +271,18 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
                                     "ve türev değer farkı (KMPUR) da içinde. " + "; ".join(f"{k} {uclu(k, 'cfo')}" for k in ["BOBET", "EGEPO", "KMPUR"]) + "."),
             (f"2025 vergi ödemesi ({len(VERGISIZ)} şirket)", "Evo'nun 2025 yıllık işletme nakit akışına ödenen vergi (bazılarında kıdem ödemesi de) girmemiş; düşüldü. "
                             "Düzeltilen 2025 rakamı: " + "; ".join(f"{k} {bin_ayir(m.sayi(rows[k]['cfo_fy25']))}" for k in VERGISIZ) + "."),
+        ]),
+        ("Faizli ortak kredileri", [
+            ("Kural", "Ana ortaktan ya da grup şirketinden alınan, dipnotunda faiz işlediği yazan ve FD'nin %5'ini geçen borç finansal borç sayıldı: "
+                      "net borca eklendi, işletme nakit akışına yazılmış hareketi oradan çıkarıldı."),
+            (f"Net borca eklenen ({len(kredili)} şirket)", "; ".join(
+                f"{x['k']} {bin_ayir(x['kredi'])} ({ortak[x['k']]['alacakli']}, {ortak[x['k']]['faiz']})" for x in kredili) + "."),
+            ("İşletme nakdinden çıkan, 12 ay", "; ".join(f"{x['k']} {bin_ayir(x['kredi_nakit'])}" for x in kredili if x["kredi_nakit"])
+             + ". Diğerlerinde kredi zaten finansman bölümünde."),
+            ("ADESE, BESLR, IHEVA", "Eklenmedi: gruptan alacakları borçlarından fazla."),
+            ("Dipnotta faizi yazmayan", "Eklenmedi, nakit akışındaki yeri de değiştirilmedi. FD'nin %20'sini geçenler (mn TL): " + FAIZSIZ
+             + ". GESAN (2.183) ve EUPWR'nin (1.418) raporunda bu borcun dipnotu yok. TRENJ ve TRMET'in 1.673 mn borcu kredi değil, maden "
+               "ruhsatının bedeli."),
         ]),
         ("Faiz", [
             (f"Faizi nakit akışının içinde ({len(faiz_ici)})", kod(faiz_ici)

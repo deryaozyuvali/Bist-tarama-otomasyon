@@ -56,3 +56,5 @@ BOBET,cfo_cur,309.78,858.58,"2026/9 raporu, nakit akış tablosu: finansal yatı
 BOBET,cfo_prev,-2692.38,-667.34,"Aynı rapor: finansal yatırım alımları (-2025.04) yatırım bölümünde; 2025 yıllık tutar zaten bu esasta"
 EGEPO,cfo_cur,107.15,77.28,"2026/9 raporu, nakit akış tablosu: 77.279.786 TL; KAP tablosunda enflasyon etkisi de içinde"
 KMPUR,cfo_prev,-78.65,209.62,"2026/9 raporu, nakit akış tablosu: türev değer farkı (-288.26) yatırım bölümünde"
+DMSAS,cfo_prev,-134.69,273.55,"2026/9 raporunun 2025/9 sütununda faiz gideri (226.53) ve geliri (22.41) düzeltmeleri ters işaretli; işaretleri çevrildi (+408.24)"
+SOKM,cfo_fy25,27706.59,22367.13,"2025 yıllık raporunda ödenen faiz, kira ödemesinin içindeki kira faizini de içeriyor (s. 51: 4294.94 x 1.2432); işletme nakdinden düşüldü (-5339.46)"

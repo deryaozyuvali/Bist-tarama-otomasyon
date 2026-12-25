@@ -6,12 +6,15 @@ Tanım (Çağkan'ın MPARK hesabı): kira borç değil işletme gideri; çarpan�
     FCF   = işletme nakit akışı - yatırım harcaması - kira ödemesi
     Akımlar son 12 ay. Kira faizi ödeme satırının dışındaysa (Ödenen Faiz) o da kiradır.
 Kira ödemesi ya da kira borcu açıklanmamış şirkette iki taraftan da düşülmez (tek taraflı düzeltme oranı bozar).
+Ortaktan ya da grup şirketinden alınan faizli kredi finansal borçtur: net borca eklenir, işletme nakdine yazılmışsa çıkarılır.
 Bankalar, sigorta, aracı kurum, diğer finans ve holdingler dışarıda.
 
 Girdi (mn TL, 2026/9 alım gücü): temel/ham/cagkan/girdi.csv ve favok.csv (Evo; 12 ay = 9A26 + 2025 - 9A25);
 kira.csv (ödeme Evo; borç KAP bilançosu; ikisinde de ayrı satır yoksa KAP'taki rapor PDF'inin dipnotları).
 kira.csv'de borcun 0 yazması: bilanço gününde kira borcu kalmadığı dipnottan görüldü.
 duzeltme.csv: işletme nakdi ya da yatırım satırı şirketin raporuyla tutmayanlar (oku() uygular).
+ortak_kredisi.csv: "İlişkili Taraflara Diğer Borçlar"da duran, dipnotunda faiz işlediği yazan krediler (FD'nin %5'inden büyükler;
+gruptan daha büyük alacağı olan ADESE, BESLR, IHEVA hariç). nakit_12ay: kredinin işletme nakdine yazılmış son 12 aylık hareketi.
 """
 import csv
 
@@ -19,6 +22,7 @@ import cagkan_fd_fcf as m
 
 KIRA = m.GIRDI.with_name("kira.csv")
 FAVOK = m.GIRDI.with_name("favok.csv")
+ORTAK = m.GIRDI.with_name("ortak_kredisi.csv")
 HOLDING = "23"                  # Evo sektörü; adında "Holding" geçenler de dışarıda
 ALAN = ("kira_cur", "kira_fy25", "kira_prev")
 
@@ -87,7 +91,7 @@ def csv_oku(yol):
 
 def tara():
     rows, sektor = m.oku()
-    kiralar, favok = csv_oku(KIRA), csv_oku(FAVOK)
+    kiralar, favok, ortak = csv_oku(KIRA), csv_oku(FAVOK), csv_oku(ORTAK)
     icinde, disarida = m.ayir(rows, sektor)
     holding = [k for k in icinde if rows[k]["sektor"] == HOLDING or "holding" in rows[k]["unvan"].lower()]
     out = []
@@ -124,11 +128,14 @@ def tara():
             borc = 0.0
         fv = DOCO_FAVOK * m.EUR_TL if k == "DOCO" else float(favok[k]["favok_ttm"])
         evo_net = m.DOCO["net_borc"] * m.EUR_TL if k == "DOCO" else m.sayi(rows[k]["net_borc"])
-        net_borc = NET_BORC_ELLE.get(k, evo_net)
+        kredi, kredi_nakit = (m.z(m.sayi(ortak.get(k, {}).get(a))) for a in ("borc", "nakit_12ay"))
+        net_borc = NET_BORC_ELLE.get(k, evo_net) + kredi
+        cfo = h["cfo"] - kredi_nakit
         fd = h["pd"] + net_borc - borc
-        fcf, fvk = h["cfo"] - h["yat"] - kira, fv - kira_f
+        fcf, fvk = cfo - h["yat"] - kira, fv - kira_f
         out.append(dict(k=k, unvan=rows[k]["unvan"], pd=h["pd"], net_borc=net_borc, borc=borc, fd=fd,
-                        favok=fv, kira_favok=kira_f, favok_net=fvk, cfo=h["cfo"], yat=h["yat"], kira=kira, fcf=fcf,
+                        favok=fv, kira_favok=kira_f, favok_net=fvk, cfo=cfo, yat=h["yat"], kira=kira, fcf=fcf,
+                        kredi=kredi, kredi_nakit=kredi_nakit,
                         neden=neden, azinlik=h["fd"] - h["pd"] - evo_net,
                         ceyrek_yok=ikisi_de and c > 0 and f <= p and k not in YILLIK_ICINDE and not yillik,
                         yillik=yillik and ikisi_de, kira_uc=(c, f, p),
