@@ -574,3 +574,5 @@ IDGYO,yat_prev,0.0,66.41,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık 
 AKSUE,cfo_prev,17.65,15.9,"2025/9 sütununda dönem başı kasa 43,8 mn TL, yıllık rapora göre 45,5; fark işletme nakdinden düşüldü (-1.75)"
 RNPOL,yat_cur,0.0,9.77,Rapor alımı satışla netleştirip yazmış; brüt alım duran varlık dipnotlarından (9.767.459 TL)
 MERKO,cfo_prev,-39.39,35.81,"Rapordaki tablo kullanılamıyor (ödenen faiz ters işaretli, fonlar işletme nakdinin içinde); işletme nakdi kasa, fon ve kredi bakiyesindeki değişimden hesaplandı (kasadaki değişim)"
+PLTUR,cfo_fy24,250.93,204.5,Aynı esas: filo alımı (-674.24) ve satışı (+627.81) işletme nakdinin içinde
+PLTUR,yat_fy24,821.02,146.78,Aynı esas: filo dışı alımlar (12.94) ve yatırım amaçlı gayrimenkul (133.84)

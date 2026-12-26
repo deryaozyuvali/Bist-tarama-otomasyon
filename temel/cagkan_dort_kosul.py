@@ -10,10 +10,15 @@ Ayrıca halka arzın üstünden en az 1 yıl geçmiş olmalı. FD/FCF'teki 10 s�
 ROIC sınırı kullanıcının kararı (25.12.2026, önceden %10); diğer ölçüler bizim.
 
 Girdi: cagkan_tarama.py'nin girdileri + ham/cagkan/gelir_dort_kosul.csv (son 12 ay; mn TL, su/bu mn USD) ve
-nakit_gecmis.csv (2023-2025; mn TL, 2026/9 alım gücü). İkisi de Evo'dan, yalnız FD/FCF'si 15'in altındakiler için.
+nakit_gecmis.csv (2024/9 ve 2023/9 işletme nakdi, yatırım, kira; 2024 ve 2023 kira; mn TL, 2026/9 alım gücü). İkisi de Evo'dan,
+yalnız FD/FCF'si 15'in altındakiler için; 2025/9 kirası ana tablodan. Son raporu 2026/6 olan EMKEL, KONTR ve MARTI'de /9 sütunları
+haziran dönemidir (MARTI'nin 2024/6'sı boş: şirketin raporu o sütuna 2023/6'yı yazmış).
 Rapora göre düzeltilenler (bkz. duzeltme.csv): nakit_gecmis.csv'de ARASE yatırım; KCAER, PLTUR ve MOPAS işletme nakdi
-(kasanın enflasyon kaybı 2023-24'te yalnız MOPAS'ta düzeltildi: ötekilerde 2. koşulun sonucunu değiştirmiyor);
+(PLTUR ve MOPAS'ta kasanın enflasyon kaybı); TKNSA ve MOPAS kira;
 gelir_dort_kosul.csv'de BTCIM ve TATGD satış, brüt kâr, gider (2025/9 ilk yayımlanan rapordan; dolar sütunları Evo'nun).
+2. koşulun eski iki yılına 26.12.2026'da listedeki 39 şirkette ve yalnız bu koşuldan kalan EMKEL'de ayrıca bakıldı: 2024 rakamları
+şirket raporlarıyla aynı; 2023 raporla karşılaştırılmadı, Evo'nun kendi içinde sınandı. Düzeltilmeden kalan satırlar sonucu
+değiştirmiyor. Artısı en ince olanlar: GATEG (1 ve 3 mn TL), BRKSN (44) ve SKYLP (49; fon satışı satırı çıkarılırsa eksi).
 """
 import argparse
 
@@ -51,7 +56,7 @@ def kosullar(roic_sinir=0.07, esik=m.ESIK, satis_sinir=-0.10, brut_sinir=-0.15):
         sermaye = s(r["ozkaynak"]) + x["net_borc"]
         roic = efk * (1 - vergi) / sermaye if efk > 0 and sermaye > 0 else 0.0
         kira = (lambda *a: a) if not x["neden"] else (lambda *a: ("", "", ""))
-        w = [pencere((r["cfo_prev"], r["cfo_fy24"], n["c249"]), (r["yat_prev"], r["yat_fy24"], n["y249"]), kira(n["k259"], n["k24"], n["k249"])),
+        w = [pencere((r["cfo_prev"], r["cfo_fy24"], n["c249"]), (r["yat_prev"], r["yat_fy24"], n["y249"]), kira(x["kira_uc"][2], n["k24"], n["k249"])),
              pencere((n["c249"], r["cfo_fy23"], n["c239"]), (n["y249"], r["yat_fy23"], n["y239"]), kira(n["k249"], n["k23"], n["k239"]))]
         satis, brut = buyume(g["su0"], g["su1"]), buyume(g["bu0"], g["bu1"])
         yield dict(x, roic=roic, w=w, satis=satis, brut=brut, arz=piyasa.get(x["k"], {}).get("halka_arz_tarihi", "")[:10],
