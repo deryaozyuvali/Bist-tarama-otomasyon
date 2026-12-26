@@ -16,4 +16,4 @@
   kalır ve 2025 son çeyreği yanlış çıkar. Yeni çeyrekte Evo'nun rakamını kullanmadan önce bütün şirketlerde şunlara bak:
   2025/9 sütunu ilk yayımlanan raporla aynı mı; kasanın enflasyon kaybı satırı dönem başı kasa × enflasyona uyuyor mu (uymuyorsa fark işletme
   nakdine karışmıştır); faiz, temettü, vergi, fon satırları iki raporda aynı bölümde ve doğru işaretle mi; kira satırı artı mı; KAP tablosu
-  rapor PDF'iyle aynı mı. 2026/9'da bunlar 228 şirkette düzeltme gerektirdi (nedenler `cagkan_excel.py`, `NEDEN`).
+  rapor PDF'iyle aynı mı. 2026/9'da bunlar 233 şirkette düzeltme gerektirdi (nedenler `cagkan_excel.py`, `NEDEN`).

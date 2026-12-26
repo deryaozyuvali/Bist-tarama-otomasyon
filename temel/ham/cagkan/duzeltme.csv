@@ -165,6 +165,9 @@ CEMZY,cfo_prev,1260.23,1272.24,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yı
 CONSE,cfo_prev,626.24,618.23,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
 GEREL,cfo_prev,-1559.91,-1550.26,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil; kira satırı artı (kira borcundaki artış, nakit değil); işletme nakdine eklendi (+18.00)"
 TOASO,cfo_prev,27217.63,23735.05,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+TUKAS,cfo_prev,-800.79,-782.84,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+PKART,cfo_prev,55.57,54.21,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
+ATAKP,cfo_prev,508.73,507.14,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
 FMIZP,cfo_prev,38.98,40.71,"2025/9 raporunun ilk hâli; 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
 SUMAS,cfo_prev,74.26,34.66,"2025/6 raporunun ilk hâli (x 1.32109); 2025 yıllık rapor bu esasta, 2026/6 raporundaki 2025/6 sütunu değil"
 RUBNS,yat_prev,0.0,14.62,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
@@ -173,6 +176,7 @@ MAKTK,yat_prev,4.78,4.12,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık 
 MAKTK,kira_prev,-43.215,-47.107,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
 EGEGY,kira_prev,-8.877,-25.119,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil"
 TMPOL,yat_fy25,22.94,24.1,2025 yıllık raporu: duran varlık alımı satış satırına yazılmış (-24.10); Evo'nun rakamı satışla netleşmiş
+EYGYO,kira_prev,-27.607,-3.44,2025/9 raporunun ilk hâli (x 1.29732): kira ödemesi 2.651.660 TL; 2026/9 raporundaki 2025/9 sütununda borç ödemesiyle yer değiştirmiş
 CGCAM,kira_fy25,,-23.771,"Şirketin 2025 yıllık raporu, nakit akış tablosu: kiralama ödemesi 19.121.467 TL (x 1.24317)"
 GZNMI,kira_fy25,-335.579,-273.931,2025 yıllık raporu: 269.937.511 TL ödeme - 49.588.481 TL giriş; 2026/9 raporu da net yazıyor (x 1.24317)
 GZNMI,kira_prev,-65.534,-180.5,"2025/9 raporunun ilk hâli (x 1.29732), aynı esasta net: 420.1 ödeme - 239.6 giriş"
@@ -184,6 +188,7 @@ KMPUR,cfo_fy25,866.07,1041.47,"Alınan faiz 2026/9 raporunda işletme nakdinin i
 HLGYO,cfo_prev,-7310.32,-7122,"Alınan faiz 2026/9 raporunda işletme nakdinin içinde, 2025/9 sütununda işletme nakdinin dışında; 2026/9 raporundaki bölüme göre alındı (+188.32)"
 SODSN,cfo_fy25,-24.34,-15.84,"Alınan faiz 2026/9 raporunda işletme nakdinin içinde, 2025 yıllık raporda işletme nakdinin dışında; 2026/9 raporundaki bölüme göre alındı (+8.50)"
 DOFRB,cfo_prev,-1029.33,-506.02,"Finansal yatırım alımı 2026/9 raporunda yatırım bölümünde, 2025/9 sütununda işletme nakdinin içinde; 2026/9 raporundaki bölüme göre alındı (+523.31)"
+FORTE,cfo_fy25,3572.95,3577.08,"Finansal yatırım alımı 2026/9 raporunda yatırım bölümünde, 2025 yıllık raporda işletme nakdinin içinde; 2026/9 raporundaki bölüme göre alındı (+4.13)"
 DOFRB,cfo_fy25,-503.19,-496.92,"Finansal yatırım alımı 2026/9 raporunda yatırım bölümünde, 2025 yıllık raporda işletme nakdinin içinde; 2026/9 raporundaki bölüme göre alındı (+6.27)"
 HOROZ,cfo_fy25,954.78,739.98,"Fonlar 2026/9 raporunda kasaya katılmıyor, alımı işletme nakdinin içinde, 2025 yıllık raporda kasanın içinde; 2026/9 raporundaki bölüme göre alındı (-214.80)"
 MAKIM,cfo_fy25,140.15,87.85,"Alınan faiz 2026/9 raporunda yatırım bölümünde, 2025 yıllık raporda işletme nakdinin içinde; 2026/9 raporundaki bölüme göre alındı (-10.50); finansal yatırım alımı 2026/9 raporunda işletme nakdinin içinde, 2025 yıllık raporda yatırım bölümünde; 2026/9 raporundaki bölüme göre alındı (-41.80)"

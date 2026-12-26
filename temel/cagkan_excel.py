@@ -51,7 +51,7 @@ NOT = {
     "KRDMD": "KRDMA ve KRDMB dahil, her grup kendi fiyatıyla",
     "MARBL": "Kira eksik olabilir",
     **{k: "Kira yükümlülüğü zaten net borcun dışında" for k in t.NET_BORC_DISI},
-    "MEGMT": "Kirası net borcun dışında, ödemesi açıklanmamış",
+    "MEGMT": "Kirası net borcun dışında, ödemesi açıklanmamış; 2025 raporundaki kur farkı satırı kasayla uyuşmuyor, FCF daha düşük olabilir",
     "TCELL": "Net borç KAP'tan; Evo 40.686 gösteriyor",
     **{k: "Yatırıma imtiyaz (şebeke) yatırımları dahil" for k in IMTIYAZ},
     # Faizi yazmayan ortak borcu: işletme nakdinde bırakıldı
