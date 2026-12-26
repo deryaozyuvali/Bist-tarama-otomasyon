@@ -131,95 +131,83 @@ MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,YUNSA,AYLIK,Piercing,B,BOĞA,TEYİT B
 MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ZEDUR,AYLIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-11-30,,4.02,5.86,3.63,5.86,Sonraki aylık kapanış > 5.86,3.63,3.63 altı formasyonu bozar
 MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ZOREN,AYLIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-11-30,,1.27,1.98,1.05,1.98,Sonraki aylık kapanış > 1.98,1.05,1.05 altı formasyonu bozar
 MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DURDO,AYLIK,Gravestone Doji,C,AYI,İZLE,2026-11-30,,5.65,6.89,5.39,5.39,Tek başına sinyal değil; izleme,6.89,6.89 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DZGYO,HAFTALIK,Evening Star,A,AYI,AYI TEYİDİ,2026-12-18,,7.0,8.03,6.52,6.52,Formasyon kendi içinde teyitli,8.03,8.03 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EGEGY,HAFTALIK,Yutan Ayı,A,AYI,AYI TEYİDİ,2026-12-18,,18.59,21.44,17.61,17.61,Formasyon kendi içinde teyitli,21.44,21.44 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ENERY,HAFTALIK,Yutan Ayı,A,AYI,AYI TEYİDİ,2026-12-18,,15.0,16.37,14.73,14.73,Formasyon kendi içinde teyitli,16.37,16.37 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,IEYHO,HAFTALIK,Yutan Ayı,A,AYI,AYI TEYİDİ,2026-12-18,,8.48,10.9,8.12,8.12,Formasyon kendi içinde teyitli,10.9,10.90 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,IHEVA,HAFTALIK,Yutan Ayı,A,AYI,AYI TEYİDİ,2026-12-18,,1.55,2.05,1.54,1.54,Formasyon kendi içinde teyitli,2.05,2.05 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ARENA,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-18,,10.09,10.57,9.5,10.57,Formasyon kendi içinde teyitli,9.5,9.50 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BEYAZ,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-18,,13.48,13.71,11.62,13.71,Formasyon kendi içinde teyitli,11.62,11.62 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,CLEBI,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-18,,1239.0,1254.0,1108.0,1254.0,Formasyon kendi içinde teyitli,1108.0,1108.00 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DGGYO,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-18,,21.68,22.18,18.5,22.18,Formasyon kendi içinde teyitli,18.5,18.50 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,HATEK,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-18,,5.9,6.29,5.3,6.29,Formasyon kendi içinde teyitli,5.3,5.30 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,PCILT,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-18,,28.02,28.1,24.08,28.1,Formasyon kendi içinde teyitli,24.08,24.08 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,PINSU,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-18,,6.23,6.26,5.77,6.26,Formasyon kendi içinde teyitli,5.77,5.77 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,RYGYO,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-18,,42.2,42.2,36.92,42.2,Formasyon kendi içinde teyitli,36.92,36.92 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SANEL,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-18,,30.0,30.4,24.2,30.4,Formasyon kendi içinde teyitli,24.2,24.20 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,TRILC,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-18,,0.63,0.64,0.58,0.64,Formasyon kendi içinde teyitli,0.58,0.58 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ULUFA,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-18,,1.42,1.43,1.35,1.43,Formasyon kendi içinde teyitli,1.35,1.35 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EMNIS,HAFTALIK,Hammer,B,BOĞA,BOĞA TEYİDİ,2026-12-11,2026-12-18,137.0,129.0,115.8,129.0,Teyit geldi: haftalık kapanış > 129.00,115.8,115.80 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ISGYO,HAFTALIK,Hammer,B,BOĞA,BOĞA TEYİDİ,2026-12-11,2026-12-18,16.41,16.17,14.68,16.17,Teyit geldi: haftalık kapanış > 16.17,14.68,14.68 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,PRZMA,HAFTALIK,Hammer,B,BOĞA,BOĞA TEYİDİ,2026-12-11,2026-12-18,4.93,4.65,3.56,4.65,Teyit geldi: haftalık kapanış > 4.65,3.56,3.56 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DOCO,HAFTALIK,Ayı Harami,B,AYI,TEYİT BEKLİYOR,2026-12-18,,13307.5,13540.0,12650.0,12650.0,Sonraki haftalık kapanış < 12650.00,13540.0,13540.00 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KNFRT,HAFTALIK,Dark Cloud,B,AYI,TEYİT BEKLİYOR,2026-12-18,,8.71,10.27,8.32,8.32,Sonraki haftalık kapanış < 8.32,10.27,10.27 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KTLEV,HAFTALIK,Dark Cloud,B,AYI,TEYİT BEKLİYOR,2026-12-18,,11.01,14.7,10.13,10.13,Sonraki haftalık kapanış < 10.13,14.7,14.70 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,QUICK,HAFTALIK,Shooting Star,B,AYI,TEYİT BEKLİYOR,2026-12-18,,46.96,50.95,46.8,46.8,Sonraki haftalık kapanış < 46.80,50.95,50.95 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,AFYON,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,10.02,10.62,9.97,10.62,Sonraki haftalık kapanış > 10.62,9.97,9.97 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ALCTL,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,58.55,63.75,57.3,63.75,Sonraki haftalık kapanış > 63.75,57.3,57.30 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ARASE,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,47.3,50.45,47.3,50.45,Sonraki haftalık kapanış > 50.45,47.3,47.30 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ARENA,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,10.09,10.57,9.84,10.57,Sonraki haftalık kapanış > 10.57,9.84,9.84 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BALAT,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,39.94,43.84,39.02,43.84,Sonraki haftalık kapanış > 43.84,39.02,39.02 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BRYAT,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,1184.0,1243.0,1162.0,1243.0,Sonraki haftalık kapanış > 1243.00,1162.0,1162.00 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BULGS,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,4.62,5.82,4.61,5.82,Sonraki haftalık kapanış > 5.82,4.61,4.61 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,CASA,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,39.0,39.08,35.52,39.08,Sonraki haftalık kapanış > 39.08,35.52,35.52 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,CEOEM,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,14.5,15.68,13.94,15.68,Sonraki haftalık kapanış > 15.68,13.94,13.94 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,CEOEM,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,14.5,15.51,14.1,15.51,Sonraki haftalık kapanış > 15.51,14.1,14.10 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DAGI,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,4.67,5.2,4.4,5.2,Sonraki haftalık kapanış > 5.20,4.4,4.40 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DOAS,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,103.9,110.8,103.6,110.8,Sonraki haftalık kapanış > 110.80,103.6,103.60 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EGEEN,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,4012.5,4180.0,4012.5,4180.0,Sonraki haftalık kapanış > 4180.00,4012.5,4012.50 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EKIM,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,13.63,14.85,13.33,14.85,Sonraki haftalık kapanış > 14.85,13.33,13.33 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EKIZ,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,33.56,35.94,33.12,35.94,Sonraki haftalık kapanış > 35.94,33.12,33.12 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EMKEL,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,5.06,5.92,4.78,5.92,Sonraki haftalık kapanış > 5.92,4.78,4.78 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ENJSA,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,104.8,110.4,100.0,110.4,Sonraki haftalık kapanış > 110.40,100.0,100.00 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,FADE,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,7.9,8.78,7.51,8.78,Sonraki haftalık kapanış > 8.78,7.51,7.51 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,FRMPL,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,16.06,17.31,15.67,17.31,Sonraki haftalık kapanış > 17.31,15.67,15.67 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,FROTO,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,63.15,66.85,59.75,66.85,Sonraki haftalık kapanış > 66.85,59.75,59.75 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GLYHO,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,13.78,14.31,13.5,14.31,Sonraki haftalık kapanış > 14.31,13.5,13.50 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GLYHO,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,13.78,14.3,13.61,14.3,Sonraki haftalık kapanış > 14.30,13.61,13.61 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GOKNR,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,10.35,10.99,9.91,10.99,Sonraki haftalık kapanış > 10.99,9.91,9.91 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GOLDA,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,5.26,5.82,5.23,5.82,Sonraki haftalık kapanış > 5.82,5.23,5.23 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,IEYHO,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,8.48,10.9,8.48,10.9,Sonraki haftalık kapanış > 10.90,8.48,8.48 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,IHAAS,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,8.98,10.03,8.94,10.03,Sonraki haftalık kapanış > 10.03,8.94,8.94 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,IHLAS,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,0.7,0.76,0.7,0.76,Sonraki haftalık kapanış > 0.76,0.7,0.70 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,INTEM,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,139.1,148.7,139.1,148.7,Sonraki haftalık kapanış > 148.70,139.1,139.10 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ISBIR,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,38.5,45.1,37.84,45.1,Sonraki haftalık kapanış > 45.10,37.84,37.84 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ISBTR,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,356000.0,359895.0,345000.0,359895.0,Sonraki haftalık kapanış > 359895.00,345000.0,345000.00 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ISGYO,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,16.41,16.41,15.6,16.41,Sonraki haftalık kapanış > 16.41,15.6,15.60 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ISMEN,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,25.26,26.0,24.92,26.0,Sonraki haftalık kapanış > 26.00,24.92,24.92 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,IZENR,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,3.35,3.95,3.24,3.95,Sonraki haftalık kapanış > 3.95,3.24,3.24 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,IZFAS,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,9.32,11.91,8.15,11.91,Sonraki haftalık kapanış > 11.91,8.15,8.15 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KCHOL,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,181.1,189.3,177.8,189.3,Sonraki haftalık kapanış > 189.30,177.8,177.80 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KENT,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,224.7,239.5,220.0,239.5,Sonraki haftalık kapanış > 239.50,220.0,220.00 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KENT,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,224.7,225.0,221.1,225.0,Sonraki haftalık kapanış > 225.00,221.1,221.10 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KLMSN,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,14.79,15.11,13.92,15.11,Sonraki haftalık kapanış > 15.11,13.92,13.92 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KONTR,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,1.79,1.99,1.75,1.99,Sonraki haftalık kapanış > 1.99,1.75,1.75 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KOTON,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,7.61,7.85,7.51,7.85,Sonraki haftalık kapanış > 7.85,7.51,7.51 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KSTUR,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,1300.0,1334.0,1209.0,1334.0,Sonraki haftalık kapanış > 1334.00,1209.0,1209.00 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KTSKR,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,43.18,46.58,41.86,46.58,Sonraki haftalık kapanış > 46.58,41.86,41.86 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,LRSHO,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,1.33,1.41,1.28,1.41,Sonraki haftalık kapanış > 1.41,1.28,1.28 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,LRSHO,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,1.33,1.4,1.31,1.4,Sonraki haftalık kapanış > 1.40,1.31,1.31 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,MMCAS,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,10.67,12.0,10.1,12.0,Sonraki haftalık kapanış > 12.00,10.1,10.10 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,MZHLD,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,3.37,3.93,3.25,3.93,Sonraki haftalık kapanış > 3.93,3.25,3.25 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,OTTO,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,72.15,80.0,72.05,80.0,Sonraki haftalık kapanış > 80.00,72.05,72.05 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,OYAYO,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,25.34,27.02,24.6,27.02,Sonraki haftalık kapanış > 27.02,24.6,24.60 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,OYLUM,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,6.13,6.13,5.4,6.13,Sonraki haftalık kapanış > 6.13,5.4,5.40 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,PLTUR,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,13.58,15.66,12.65,15.66,Sonraki haftalık kapanış > 15.66,12.65,12.65 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,PNSUT,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,8.08,8.35,7.98,8.35,Sonraki haftalık kapanış > 8.35,7.98,7.98 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SDTTR,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,9.76,10.92,9.31,10.92,Sonraki haftalık kapanış > 10.92,9.31,9.31 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SOKM,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,35.84,37.1,35.12,37.1,Sonraki haftalık kapanış > 37.10,35.12,35.12 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SUNTK,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,11.59,14.29,10.05,14.29,Sonraki haftalık kapanış > 14.29,10.05,10.05 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SUNTK,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,11.59,14.29,10.86,14.29,Sonraki haftalık kapanış > 14.29,10.86,10.86 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,TATEN,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,3.17,3.45,3.15,3.45,Sonraki haftalık kapanış > 3.45,3.15,3.15 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,TKNSA,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,10.84,11.99,10.82,11.99,Sonraki haftalık kapanış > 11.99,10.82,10.82 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,TLMAN,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,43.24,45.5,41.1,45.5,Sonraki haftalık kapanış > 45.50,41.1,41.10 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,TMSN,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,42.36,47.36,40.88,47.36,Sonraki haftalık kapanış > 47.36,40.88,40.88 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,TTKOM,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,41.98,44.16,40.48,44.16,Sonraki haftalık kapanış > 44.16,40.48,40.48 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ULKER,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,57.5,61.25,57.5,61.25,Sonraki haftalık kapanış > 61.25,57.5,57.50 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,YATAS,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,17.96,19.44,17.25,19.44,Sonraki haftalık kapanış > 19.44,17.25,17.25 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,YKSLN,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-18,,1.53,1.73,1.52,1.73,Sonraki haftalık kapanış > 1.73,1.52,1.52 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BLUME,HAFTALIK,Gravestone Doji,C,AYI,İZLE,2026-12-18,,30.58,33.98,29.74,29.74,Tek başına sinyal değil; izleme,33.98,33.98 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,CELHA,HAFTALIK,Gravestone Doji,C,AYI,İZLE,2026-12-18,,32.14,33.06,31.82,31.82,Tek başına sinyal değil; izleme,33.06,33.06 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DSTKF,HAFTALIK,Gravestone Doji,C,AYI,İZLE,2026-12-18,,120.5,148.8,111.6,111.6,Tek başına sinyal değil; izleme,148.8,148.80 üstü formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BMSTL,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-18,,33.4,33.62,31.16,33.62,Tek başına sinyal değil; izleme,31.16,31.16 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,QNBTR,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-18,,132.0,135.0,123.8,135.0,Tek başına sinyal değil; izleme,123.8,123.80 altı formasyonu bozar
-MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SAHOL,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-18,,74.3,74.9,72.1,74.9,Tek başına sinyal değil; izleme,72.1,72.10 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,HRKET,HAFTALIK,Yutan Ayı,A,AYI,AYI TEYİDİ,2026-12-25,,6.75,8.29,6.75,6.75,Formasyon kendi içinde teyitli,8.29,8.29 üstü formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,INTEK,HAFTALIK,Yutan Ayı,A,AYI,AYI TEYİDİ,2026-12-25,,164.0,204.1,157.3,157.3,Formasyon kendi içinde teyitli,204.1,204.10 üstü formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ATSYH,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,69.05,69.9,52.65,69.9,Formasyon kendi içinde teyitli,52.65,52.65 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BEGYO,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,2.6,2.79,2.18,2.79,Formasyon kendi içinde teyitli,2.18,2.18 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BIOEN,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,11.74,12.58,9.71,12.58,Formasyon kendi içinde teyitli,9.71,9.71 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DOGUB,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,29.72,32.52,25.6,32.52,Formasyon kendi içinde teyitli,25.6,25.60 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EYGYO,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,1.84,1.85,1.67,1.85,Formasyon kendi içinde teyitli,1.67,1.67 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GENKM,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,5.38,5.53,5.02,5.53,Formasyon kendi içinde teyitli,5.02,5.02 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GLYHO,HAFTALIK,Three Inside Up,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,15.81,15.95,13.5,15.95,Formasyon kendi içinde teyitli,13.5,13.50 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GOKNR,HAFTALIK,Morning Star,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,12.21,12.35,9.91,12.35,Formasyon kendi içinde teyitli,9.91,9.91 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GOKNR,HAFTALIK,Three Inside Up,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,12.21,12.35,9.91,12.35,Formasyon kendi içinde teyitli,9.91,9.91 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,HTTBT,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,24.34,24.86,21.88,24.86,Formasyon kendi içinde teyitli,21.88,21.88 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,INVEO,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,3.34,3.5,3.14,3.5,Formasyon kendi içinde teyitli,3.14,3.14 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KONKA,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,6.31,6.6,5.9,6.6,Formasyon kendi içinde teyitli,5.9,5.90 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KSTUR,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,1389.0,1402.0,1209.0,1402.0,Formasyon kendi içinde teyitli,1209.0,1209.00 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,MEDTR,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,18.16,18.16,15.36,18.16,Formasyon kendi içinde teyitli,15.36,15.36 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,RAYSG,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,89.45,93.35,73.1,93.35,Formasyon kendi içinde teyitli,73.1,73.10 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SANKO,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,19.6,19.6,18.3,19.6,Formasyon kendi içinde teyitli,18.3,18.30 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SELVA,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,0.83,0.86,0.74,0.86,Formasyon kendi içinde teyitli,0.74,0.74 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SEYKM,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,2.43,2.43,1.99,2.43,Formasyon kendi içinde teyitli,1.99,1.99 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SKTAS,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,1.23,1.23,1.05,1.23,Formasyon kendi içinde teyitli,1.05,1.05 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,TNZTP,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,19.29,19.76,16.3,19.76,Formasyon kendi içinde teyitli,16.3,16.30 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,VBTYZ,HAFTALIK,Yutan Boğa,A,BOĞA,BOĞA TEYİDİ,2026-12-25,,17.6,17.69,15.63,17.69,Formasyon kendi içinde teyitli,15.63,15.63 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GLYHO,HAFTALIK,Boğa Harami,B,BOĞA,BOĞA TEYİDİ,2026-12-18,2026-12-25,15.81,14.31,13.5,14.31,Teyit geldi: haftalık kapanış > 14.31,13.5,13.50 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GLYHO,HAFTALIK,Ters Hammer,B,BOĞA,BOĞA TEYİDİ,2026-12-18,2026-12-25,15.81,14.3,13.61,14.3,Teyit geldi: haftalık kapanış > 14.30,13.61,13.61 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GOKNR,HAFTALIK,Boğa Harami,B,BOĞA,BOĞA TEYİDİ,2026-12-18,2026-12-25,12.21,10.99,9.91,10.99,Teyit geldi: haftalık kapanış > 10.99,9.91,9.91 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ISGYO,HAFTALIK,Hammer,B,BOĞA,BOĞA TEYİDİ,2026-12-18,2026-12-25,17.3,16.41,15.6,16.41,Teyit geldi: haftalık kapanış > 16.41,15.6,15.60 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KSTUR,HAFTALIK,Hammer,B,BOĞA,BOĞA TEYİDİ,2026-12-18,2026-12-25,1389.0,1334.0,1209.0,1334.0,Teyit geldi: haftalık kapanış > 1334.00,1209.0,1209.00 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BAHKM,HAFTALIK,Dark Cloud,B,AYI,TEYİT BEKLİYOR,2026-12-25,,184.5,207.6,168.2,168.2,Sonraki haftalık kapanış < 168.20,207.6,207.60 üstü formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BIGEN,HAFTALIK,Ayı Harami,B,AYI,TEYİT BEKLİYOR,2026-12-25,,26.54,35.54,22.04,22.04,Sonraki haftalık kapanış < 22.04,35.54,35.54 üstü formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KNFRT,HAFTALIK,Shooting Star,B,AYI,TEYİT BEKLİYOR,2026-12-25,,9.02,9.7,8.69,8.69,Sonraki haftalık kapanış < 8.69,9.7,9.70 üstü formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SMART,HAFTALIK,Hanging Man,B,AYI,TEYİT BEKLİYOR,2026-12-25,,19.71,19.83,17.23,17.23,Sonraki haftalık kapanış < 17.23,19.83,19.83 üstü formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ADEL,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,18.71,21.48,17.66,21.48,Sonraki haftalık kapanış > 21.48,17.66,17.66 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ALBRK,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,6.7,7.15,6.62,7.15,Sonraki haftalık kapanış > 7.15,6.62,6.62 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ALVES,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,0.31,0.37,0.29,0.37,Sonraki haftalık kapanış > 0.37,0.29,0.29 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BIGCH,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,1.79,1.79,1.59,1.79,Sonraki haftalık kapanış > 1.79,1.59,1.59 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BOSSA,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,4.63,4.68,4.52,4.68,Sonraki haftalık kapanış > 4.68,4.52,4.52 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BVSAN,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,53.05,61.85,51.2,61.85,Sonraki haftalık kapanış > 61.85,51.2,51.20 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,CMBTN,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,883.0,914.0,826.5,914.0,Sonraki haftalık kapanış > 914.00,826.5,826.50 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DOKTA,HAFTALIK,Piercing,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,13.14,13.73,12.19,13.73,Sonraki haftalık kapanış > 13.73,12.19,12.19 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DURKN,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,4.72,6.36,4.21,6.36,Sonraki haftalık kapanış > 6.36,4.21,4.21 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EBEBK,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,64.7,67.9,62.65,67.9,Sonraki haftalık kapanış > 67.90,62.65,62.65 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EKIZ,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,34.08,34.08,30.6,34.08,Sonraki haftalık kapanış > 34.08,30.6,30.60 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ERSU,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,13.21,13.61,11.3,13.61,Sonraki haftalık kapanış > 13.61,11.3,11.30 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GARFA,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,19.01,20.22,17.67,20.22,Sonraki haftalık kapanış > 20.22,17.67,17.67 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ICBCT,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,9.34,10.32,8.97,10.32,Sonraki haftalık kapanış > 10.32,8.97,8.97 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,IHLGM,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,1.21,1.31,1.18,1.31,Sonraki haftalık kapanış > 1.31,1.18,1.18 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ISVEA,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,16.61,19.55,16.5,19.55,Sonraki haftalık kapanış > 19.55,16.5,16.50 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,MCARD,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,91.9,104.0,91.7,104.0,Sonraki haftalık kapanış > 104.00,91.7,91.70 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,MEPET,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,14.39,14.83,13.43,14.83,Sonraki haftalık kapanış > 14.83,13.43,13.43 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ORCAY,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,1.48,1.48,1.29,1.48,Sonraki haftalık kapanış > 1.48,1.29,1.29 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,OSMEN,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,3.8,4.25,3.65,4.25,Sonraki haftalık kapanış > 4.25,3.65,3.65 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,QNBFK,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,31.34,31.36,29.96,31.36,Sonraki haftalık kapanış > 31.36,29.96,29.96 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,RALYH,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,4.11,4.34,3.42,4.34,Sonraki haftalık kapanış > 4.34,3.42,3.42 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SEKFK,HAFTALIK,Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,2.43,2.46,2.22,2.46,Sonraki haftalık kapanış > 2.46,2.22,2.22 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SVGYO,HAFTALIK,Ters Hammer,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,2.51,2.89,2.37,2.89,Sonraki haftalık kapanış > 2.89,2.37,2.37 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,VAKBN,HAFTALIK,Boğa Harami,B,BOĞA,TEYİT BEKLİYOR,2026-12-25,,26.68,29.28,25.96,29.28,Sonraki haftalık kapanış > 29.28,25.96,25.96 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,A1YEN,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,1.18,1.2,1.09,1.2,Tek başına sinyal değil; izleme,1.09,1.09 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ATEKS,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,55.5,55.8,50.0,55.8,Tek başına sinyal değil; izleme,50.0,50.00 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,ATLAS,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,3.68,3.7,3.5,3.7,Tek başına sinyal değil; izleme,3.5,3.50 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,AVOD,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,1.5,1.54,1.31,1.54,Tek başına sinyal değil; izleme,1.31,1.31 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,BASCM,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,8.87,8.87,8.06,8.87,Tek başına sinyal değil; izleme,8.06,8.06 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DESA,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,6.2,6.25,5.89,6.25,Tek başına sinyal değil; izleme,5.89,5.89 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,DYOBY,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,7.36,7.52,7.01,7.52,Tek başına sinyal değil; izleme,7.01,7.01 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EGGUB,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,72.3,73.95,65.7,73.95,Tek başına sinyal değil; izleme,65.7,65.70 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EKSUN,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,3.59,3.68,3.35,3.68,Tek başına sinyal değil; izleme,3.35,3.35 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,EUHOL,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,3.97,4.12,3.56,4.12,Tek başına sinyal değil; izleme,3.56,3.56 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GARFA,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,19.01,19.06,17.67,19.06,Tek başına sinyal değil; izleme,17.67,17.67 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GSDDE,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,8.56,8.69,8.21,8.69,Tek başına sinyal değil; izleme,8.21,8.21 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,GUNDG,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,39.86,40.68,31.2,40.68,Tek başına sinyal değil; izleme,31.2,31.20 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,KOPOL,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,2.42,2.48,2.24,2.48,Tek başına sinyal değil; izleme,2.24,2.24 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,QNBTR,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,132.4,132.4,124.4,132.4,Tek başına sinyal değil; izleme,124.4,124.40 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,RODRG,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,10.1,10.35,8.6,10.35,Tek başına sinyal değil; izleme,8.6,8.60 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SERNT,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,4.32,4.37,3.49,4.37,Tek başına sinyal değil; izleme,3.49,3.49 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SILVR,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,1.12,1.15,0.99,1.15,Tek başına sinyal değil; izleme,0.99,0.99 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,SOKM,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,36.1,36.44,33.74,36.44,Tek başına sinyal değil; izleme,33.74,33.74 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,TEKTU,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,3.09,3.15,2.85,3.15,Tek başına sinyal değil; izleme,2.85,2.85 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,TSKB,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,8.68,8.89,8.06,8.89,Tek başına sinyal değil; izleme,8.06,8.06 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,USAK,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,0.35,0.35,0.34,0.35,Tek başına sinyal değil; izleme,0.34,0.34 altı formasyonu bozar
+MUM_TARAMA_2026-08-11_v1.7_STRICT_RAW_OHLC,VRGYO,HAFTALIK,Dragonfly Doji,C,BOĞA,İZLE,2026-12-25,,0.75,0.76,0.69,0.76,Tek başına sinyal değil; izleme,0.69,0.69 altı formasyonu bozar
