@@ -44,15 +44,15 @@ KIRA_ELLE = {
     # KAP nakit akışı "Faaliyet kiralama geri ödemeleri" (finansman). Eski raporlar 9/2026 alım gücüne çevrildi.
     "TKNSA": (-1291.493, "=-1048.042*1.2432", -600.701, "=-959.086*1.2432",
               "=-657.894*959.086/732.731*1.2432"),
-    # Yıllık tablolarda ayrı kira satırı yok: "Borç Ödemelerine İlişkin Nakit Çıkışları" kira sayıldı.
-    "SSAAT": (None, -431.4, None, -407.9, -264.7),
+    # Evo'nun yıllık tablolarında ayrı kira satırı yok; 2025 halka arz izahnamesinin ekindeki denetim raporundan (381,837 x 1,1297).
+    "SSAAT": (None, -431.362, None, -407.9, -264.7),
 }
 
 # DOCO: veri tabanındaki yatırım satırları hatalı. FCF_MASTER karnesi / yatırımcı sunumu, mn EUR.
 DOCO = dict(net_borc=-51.81, azinlik=111.87, cfo_ttm=252.27, yat_ttm=56.28, cfo_fy=244.08, yat_fy=51.94)
 
 # Yatırım alım satırı pozitif gelmiş (veri hatası): o yılın FCF'i boş bırakıldı.
-HATALI_YIL = {"PGSUS": ["2024", "2023"], "AKHAN": ["2025"], "CANTE": ["2025"], "ODAS": ["2025"]}
+HATALI_YIL = {"PGSUS": ["2024", "2023"]}
 
 # 2026/9 "Diğer Finansal Yükümlülükler" (mn TL, >200): veri tabanı net borcunda yok.
 DIGER_YUK = {"EKGYO": 29478.7, "DOKTA": 2293.8, "MEGMT": 1799.8, "PARSN": 932.3, "ENJSA": 862.6,

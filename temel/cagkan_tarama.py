@@ -5,6 +5,7 @@ Tanım (Çağkan'ın MPARK hesabı): kira borç değil işletme gideri; çarpan�
     FAVÖK = FAVÖK - kira ödemesi
     FCF   = işletme nakit akışı - yatırım harcaması - kira ödemesi
     Akımlar son 12 ay. Kira faizi ödeme satırının dışındaysa (Ödenen Faiz) o da kiradır.
+2025 yıllık raporda kira ödemesi yoksa ya da ilk 9 aydan küçükse son çeyrek, iki 9 aylık ödemenin küçük olanının üçte biri sayılır.
 Kira ödemesi ya da kira borcu açıklanmamış şirkette iki taraftan da düşülmez (tek taraflı düzeltme oranı bozar).
 Ortaktan ya da grup şirketinden alınan faizli kredi finansal borçtur: net borca eklenir, işletme nakdine yazılmışsa çıkarılır.
 Bankalar, sigorta, aracı kurum, diğer finans ve holdingler dışarıda.
@@ -12,8 +13,9 @@ Bankalar, sigorta, aracı kurum, diğer finans ve holdingler dışarıda.
 Girdi (mn TL, 2026/9 alım gücü): temel/ham/cagkan/girdi.csv ve favok.csv (Evo; 12 ay = 9A26 + 2025 - 9A25);
 kira.csv (ödeme Evo; borç KAP bilançosu; ikisinde de ayrı satır yoksa KAP'taki rapor PDF'inin dipnotları).
 kira.csv'de borcun 0 yazması: bilanço gününde kira borcu kalmadığı dipnottan görüldü.
-duzeltme.csv: üç dosyadaki rakamı şirketin raporuyla tutmayanlar (m.duzelt() uygular). Çoğu 2025/9: şirket bu rakamı 2026/9 raporunda
-değiştirmiş, 2025 yıllık raporu ise ilk yayımlanan hâle göre. 2025 son çeyreği doğru çıksın diye 2025/9 ilk rapordan alınır.
+duzeltme.csv: üç dosyadaki rakamı şirketin raporuyla tutmayan ya da dönemden döneme farklı yere yazılanlar (m.duzelt() uygular; nedenler
+cagkan_excel.NEDEN). Örnek: şirket 2025/9'u 2026/9 raporunda değiştirmiş, 2025 yıllık raporu ise ilk yayımlanan hâle göre; 2025 son çeyreği
+doğru çıksın diye 2025/9 ilk rapordan alınır. Yatırım = duran varlık ve gayrimenkul alımı; verilen avanslar hiçbir şirkette eklenmez.
 ortak_kredisi.csv: "İlişkili Taraflara Diğer Borçlar"da duran, dipnotunda faiz işlediği yazan krediler (FD'nin %5'inden büyükler;
 gruptan daha büyük alacağı olan ADESE, BESLR, IHEVA hariç). nakit_12ay: kredinin işletme nakdine yazılmış son 12 aylık hareketi.
 """
@@ -45,13 +47,12 @@ KIRA_FAIZ = {
     "DAGI": (-128.651, -153.218 * 1.2432, -154.317),
     "DESA": (-93.091, -123.489 * 1.2432, -82.324),
     "KIMMR": (-144.803, 0.0, 0.0),   # 2025/9'un ilk hâlinde faiz işletme nakdinin içinde
-    # 2025 yıllık dipnotu bulunamadı: 4. çeyrek = 2025 3. çeyrek
-    "CMBTN": (-102.703, -98.311 - 28.654, -98.311),
-    "PGSUS": (-5637.054, -4827.659 - 1645.079, -4827.659),
-    # Finansal borcun tamamı kira: ödenen faiz kira faizi sayıldı
-    "CITAS": (-74.201, 0.0, 0.0),
+    "CMBTN": (-102.703, -100.4 * 1.2432, -98.311),
+    "PGSUS": (-5637.054, -6623.31, -4827.659),   # euro bazlı: enflasyon düzeltmesi yok
+    # Finansal borcun tamamı kira: ödenen faiz kira faizi sayıldı; 2025 yıllığı halka arz izahnamesinin ekinden (x1,1297)
+    "CITAS": (-74.201, -52.721 * 1.1297, -41.624),
 }
-YILLIK_ICINDE = {"KIMMR"}       # 2025 işletme nakdi (yıllık ve 9 ay) kirayı zaten içeriyor: FCF'ten yalnız 2026 ödemesi düşülür
+YILLIK_ICINDE = {"KIMMR", "RODRG", "TNZTP"}  # 2025 işletme nakdi (yıllık ve 9 ay) kirayı zaten içeriyor: FCF'ten yalnız 2026 ödemesi düşülür
 CFO_ICINDE = {"TMSN", "CITAS"}  # kira ödemesi işletme nakdinin içinde: FCF'ten ayrıca düşülmez
 
 NET_BORC_DISI = {"BTCIM", "EGSER"}  # kira borcu "diğer finansal yükümlülükler"de, Evo net borcu bunu saymaz: FD'den ayrıca düşülmez
@@ -66,8 +67,11 @@ BORCU_ACIKLANMAMIS = {"ASELS", "ENKAI", "GOKNR", "RUZYE", "SERNT"}
 FAVOK_KIRA = {
     # 9 ay (393,53 + faiz 144,80) + 2025 4. çeyrek = 3. çeyrek (96,16 + faiz 127,90 / 3); yıllık dipnot bulunamadı
     "KIMMR": 393.53 + 144.803 + 96.159 + 127.901 / 3,
-    # 9 ay (154,63 + faiz 74,20) x 4/3; 2025 4. çeyrek açıklanmamış
-    "CITAS": (154.631 + 74.201) * 4 / 3,
+    # 9 ay (154,63 + faiz 74,20) + 2025 4. çeyrek: yıllık ödemenin dörtte biri (9 aylık tutar yazılmamış) + faiz
+    "CITAS": 154.631 + 74.201 + 150.258 * 1.1297 / 4 + 52.721 * 1.1297 - 41.624,
+    # 2025 4. çeyrek = 2026/9 raporundaki 2025/9 ödemesinin üçte biri; 2025 raporlarında ayrı yazılmamış
+    "RODRG": 3.22 + 2.693 / 3,
+    "TNZTP": 419.878 + 208.833 / 3,
     # "Kira Ödemeleri" satırı işletme nakdinin içinde: 9A26 + 2025 - 9A25
     "TMSN": 9.591 + 10.788 - 7.319,
 }
@@ -114,7 +118,10 @@ def tara():
         yillik = borc > 0 and not c and f > 0   # 2026 ödemesi ayrı açıklanmamış: 2025 yıllık ödeme alınır
         if yillik:
             c, f, p = (f if f >= p else 0.0), 0.0, 0.0
-        kira = c - p if k in YILLIK_ICINDE else c + max(0.0, f - p)
+        # 2025 yıllık ödeme yok ya da ilk 9 aydan küçük: son çeyrek, iki dönemin küçük olanının aylık ortalamasından
+        tahmin = c > 0 and p > 0 and f <= p and k not in YILLIK_ICINDE
+        ay = int(rows[k]["son_donem"][4:])
+        kira = c - p if k in YILLIK_ICINDE else c + (min(c, p) * (12 - ay) / ay if tahmin else max(0.0, f - p))
         # Ödeme açıklanmamış (çoğu "borç ödemeleri"nin içinde) ya da borcun yanında önemsiz: iki taraf da ham kalır
         if borc:
             neden = "" if k in CFO_ICINDE or max(kira, c) >= 0.05 * borc else "ödeme yok"
@@ -138,7 +145,8 @@ def tara():
                         favok=fv, kira_favok=kira_f, favok_net=fvk, cfo=cfo, yat=h["yat"], kira=kira, fcf=fcf,
                         kredi=kredi, kredi_nakit=kredi_nakit,
                         neden=neden, azinlik=h["fd"] - h["pd"] - evo_net,
-                        ceyrek_yok=ikisi_de and c > 0 and f <= p and k not in YILLIK_ICINDE and not yillik,
+                        ceyrek_yok=ikisi_de and c > 0 and f <= p and not tahmin and k not in YILLIK_ICINDE and not yillik,
+                        kira_tahmin=ay if tahmin and ikisi_de else 0,   # son çeyreği tahmin edilen: kaç aylık ödemeden
                         yillik=yillik and ikisi_de, kira_uc=(c, f, p),
                         fd_favok=fd / fvk if fvk > 0 and fd > 0 else None, fd_fcf=fd / fcf if fcf > 0 and fd > 0 else None))
     out.sort(key=lambda x: (x["fd_fcf"] is None, x["fd_fcf"] or 0, x["k"]))

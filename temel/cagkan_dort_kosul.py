@@ -11,7 +11,8 @@ ROIC sınırı kullanıcının kararı (25.12.2026, önceden %10); diğer ölç�
 
 Girdi: cagkan_tarama.py'nin girdileri + ham/cagkan/gelir_dort_kosul.csv (son 12 ay; mn TL, su/bu mn USD) ve
 nakit_gecmis.csv (2023-2025; mn TL, 2026/9 alım gücü). İkisi de Evo'dan, yalnız FD/FCF'si 15'in altındakiler için.
-Rapora göre düzeltilenler (bkz. duzeltme.csv): nakit_gecmis.csv'de ARASE yatırım, KCAER ve PLTUR işletme nakdi;
+Rapora göre düzeltilenler (bkz. duzeltme.csv): nakit_gecmis.csv'de ARASE yatırım; KCAER, PLTUR ve MOPAS işletme nakdi
+(kasanın enflasyon kaybı 2023-24'te yalnız MOPAS'ta düzeltildi: ötekilerde 2. koşulun sonucunu değiştirmiyor);
 gelir_dort_kosul.csv'de BTCIM ve TATGD satış, brüt kâr, gider (2025/9 ilk yayımlanan rapordan; dolar sütunları Evo'nun).
 """
 import argparse
