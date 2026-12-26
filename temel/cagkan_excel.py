@@ -77,6 +77,14 @@ NEDEN = [
     ("Artı yazılan kira", r"kira satırı artı", "Raporda kira satırı ödeme değil, kira borcundaki artış. Nakit girişi olmadığı için işletme nakit akışına geri yazıldı."),
     ("Ters işaret", r"ters işaretli|çevrildi|eksi yazılmış|artı yazılmış", "Raporda faiz, satış ya da amortisman satırının işareti ters; düzeltildi."),
     ("Başka bölüme yazılan vergi", r"vergi ödemesi", "Ödenen vergi yatırım ya da finansman bölümüne yazılmış; işletme nakit akışından düşüldü."),
+    ("Geri eklenmeyen faiz ve kur farkı", r"geri eklenmemiş|geri eklenmiş", "Dönem kârından düşülen faiz ya da kur farkı bir raporda işletme nakit akışına "
+                                         "geri eklenmiş, öbüründe eklenmemiş; bütün dönemlerde aynı hâle getirildi."),
+    ("Yıl sonunda küçülen kalem", r"ilk 9 aydakinden küçük|kira ödemesi ayrı gösterilmiyor", "2025 yıllık raporda yatırım ya da kira ödemesi ilk 9 aydakinden küçük; "
+                                  "aradaki fark yıllık raporda işletme nakit akışının içinde. Dönemler aynı hâle getirildi."),
+    ("Borçla uyuşmayan kredi ya da kira", r"kredi bakiyesi|kira borcunun hareketinden", "Nakit akışındaki kredi ya da kira satırı bilançodaki borcun hareketiyle "
+                                          "uyuşmuyor; fark işletme nakit akışına karışmış, düzeltildi."),
+    ("Nakit olmayan satır", r"nakit hareketi değil", "Birleşme etkisi, yedek, azınlık payı gibi satırlar yatırım ya da finansman bölümüne yazılmış; karşılığı işletme nakit "
+                            "akışına karışmış, düzeltildi."),
     ("Raporun kendi rakamı", r"", "Evo'nun ya da KAP tablosunun rakamı eksik, netleştirilmiş ya da raporla tutmuyor; şirketin raporundaki rakam alındı."),
 ]
 
@@ -95,6 +103,10 @@ def neden_gruplari():
     return grup
 
 
+# 2025 son çeyreğinde rapordaki kredi hareketi ile bilançodaki borcun değişimi tutmuyor; nedeni raporlardan bulunamadı
+KREDI_FARKI = ("AKFYE ASTOR BALSU BESLR BSOKE BUCIM CEMZY DGNMO DITAS DYOBY EDIP EGEEN EGPRO EGSER EMKEL EUPWR EUREN FZLGY GEDZA GESAN GLRMK HATSN HKTM "
+               "ISKPL IZFAS KBORU KENT KOCMT KRDMD KZBGY LKMNH MRSHL OBAMS REEDR RYGYO RYSAS SKTAS SRVGY TKNSA TTKOM ULKER ULUSE VBTYZ YYLGD ZEDUR").split()
+
 EK_NOT = [      # NOT'a eklenir; bir şirkette birden çok olabilir
     ("2025 son çeyrek kirası tahmini", KIRA_TAHMIN),
     ("İşletme nakdi kasadaki değişimden hesaplandı, FCF yaklaşık", sorted({d["kod"] for d in DUZELTME if re.search(KASA_FARKI, d["kaynak"].lower())})),
@@ -104,6 +116,11 @@ EK_NOT = [      # NOT'a eklenir; bir şirkette birden çok olabilir
     ("Kasanın enflasyon kaybı işletme nakdinin içinde, FCF o kadar düşük", KASA_ICINDE),
     ("2025 son çeyreğinde amortisman yok gibi, FAVÖK düşük görünebilir", AMORTISMAN),
     ("Şirketin kendi \"Düzeltilmiş FAVÖK\"ü kullanıldı", ["AKFIS"]),
+    ("2025 son çeyreğinin kredi hareketi bilançodaki borçla tam uyuşmuyor, FCF yaklaşık", KREDI_FARKI),
+    ("Kasa ve kredi bakiyesinden hesaplanırsa FD/FCF 5,8 ile 9 arası", ["KCAER"]),
+    ("2025 son çeyrek kirası eksik görünüyor, tam olsa FD/FCF 4 ile 5 arası", ["MOPAS"]),
+    ("2025 nakit akışı bilanço farklarından yazılmış, FCF'ye güvenilmez", ["RUBNS"]),
+    ("Şirket alımı ilk 9 ayda 503, 2025 yılının tamamında 331 mn yazılmış, FCF yaklaşık", ["OFSYM"]),
 ]
 SON_NOT = ("Rakamı düzeltildi (Düzeltmeler sayfası)", {d["kod"] for d in DUZELTME})
 

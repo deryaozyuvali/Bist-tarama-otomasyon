@@ -16,4 +16,10 @@
   kalır ve 2025 son çeyreği yanlış çıkar. Yeni çeyrekte Evo'nun rakamını kullanmadan önce bütün şirketlerde şunlara bak:
   2025/9 sütunu ilk yayımlanan raporla aynı mı; kasanın enflasyon kaybı satırı dönem başı kasa × enflasyona uyuyor mu (uymuyorsa fark işletme
   nakdine karışmıştır); faiz, temettü, vergi, fon satırları iki raporda aynı bölümde ve doğru işaretle mi; kira satırı artı mı; KAP tablosu
-  rapor PDF'iyle aynı mı. 2026/9'da bunlar 233 şirkette düzeltme gerektirdi (nedenler `cagkan_excel.py`, `NEDEN`).
+  rapor PDF'iyle aynı mı. 2026/9'da bunlar 255 şirkette düzeltme gerektirdi (nedenler `cagkan_excel.py`, `NEDEN`).
+- **2025 yıllık raporunu 9 aylıkla da karşılaştır** (255'in 46'sındaki hata böyle bulundu): kira, yatırım, ödenen faiz, borç ödemesi,
+  şirket alımı yıl sonunda 9 aydakinden küçük olamaz, küçükse fark işletme nakdindedir (SELVA, MERCN, KNFRT); kira yılda 9 aydakiyle aynıysa
+  son çeyrek başka satırdadır (DESA); faiz ve kur farkı iki raporda da geri eklenmiş mi (ARZUM, DARDL); bilançoda kredi var, finansmanda girişi
+  yok mu (SKYLP); ilişkili taraf ödemesi iki raporda aynı bölümde mi (EKGYO); "Diğer", "birleşme etkisi", yedek, azınlık payı satırları
+  nakit mi (FORTE, SANEL); sermaye artırımı bedelsiz mi (MERKO); satır bilançodaki değişimle ters işaretli mi (SURGY). Kredi akışını
+  bilançodaki borçla sınamak yalnız ipucu verir: kur farkını özkaynağa yazan (KCAER) ve dövizle rapor eden şirketlerde yanıltır.
