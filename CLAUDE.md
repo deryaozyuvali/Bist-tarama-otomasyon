@@ -23,3 +23,6 @@
   yok mu (SKYLP); ilişkili taraf ödemesi iki raporda aynı bölümde mi (EKGYO); "Diğer", "birleşme etkisi", yedek, azınlık payı satırları
   nakit mi (FORTE, SANEL); sermaye artırımı bedelsiz mi (MERKO); satır bilançodaki değişimle ters işaretli mi (SURGY). Kredi akışını
   bilançodaki borçla sınamak yalnız ipucu verir: kur farkını özkaynağa yazan (KCAER) ve dövizle rapor eden şirketlerde yanıltır.
+- **FAVÖK'te amortisman var mı, bak:** Evo'nun FAVÖK'ü esas faaliyet kârı + nakit akışındaki amortisman satırı. Bu satır KAP tablosunda yoksa
+  FAVÖK amortismansız çıkar; amortisman üç dönem için de dipnotlardan eklenir (2026/9'da ERBOS, KRTEK, PKENT, USAK, YAYLA). 2025 yıllık
+  amortismanının 9 aylıktan küçük olması tek başına hata değildir: kârdan düşülen amortisman da aynıysa FAVÖK doğrudur (`AMORTISMAN` listesi).

@@ -119,7 +119,7 @@ YKSLN,cfo_fy25,1006.19,993.96,"Şirketin 2025 yıllık raporu, nakit akış tabl
 SNICA,cfo_fy25,207.62,217.01,"Şirketin 2025 yıllık raporu, nakit akış tablosu: 163.654.711 TL; KAP tablosunda alınan faiz de eklenmiş (x 1.24317); kasanın enflasyon kaybı dönem başındaki kasaya göre hesaplandı, rapordaki satırla farkı işletme nakdine yazıldı (+13.56)"
 PKENT,cfo_fy25,585.86,471.26,2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 yılı da yıllık rapordaki hâliyle alındı
 PKENT,yat_fy25,464.5,373.64,2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 yılı da yıllık rapordaki hâliyle alındı
-PKENT,favok_ttm,100.99,72.64,2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 yılı da yıllık rapordaki hâliyle alındı
+PKENT,favok_ttm,100.99,170.31,"2026/9 raporunda 2025 rakamları enflasyona göre güncellenmemiş; 2025 yılı da yıllık rapordaki hâliyle alındı; nakit akış tablosunda amortisman satırı yok, Evo'nun FAVÖK'ü amortismansız; amortisman dipnotlardan eklendi: 2026/9 87.245.472 + 2025 90.856.575 - 2025/9 80.428.496 TL (+97.67)"
 ALFAS,cfo_prev,541.88,770.06,"2025/9 raporunun ilk hâli (x 1.29732); 2025 yıllık rapor bu esasta, 2026/9 raporundaki 2025/9 sütunu değil; ilk hâlde içinde olan temettü (-97.44) yıllık rapordaki gibi finansmana alındı"
 FRMPL,cfo_cur,468.56,383.59,Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-84.97)
 FRMPL,cfo_prev,397.26,394.55,Vergi ödemesi yatırım bölümüne yazılmış; işletme nakdinden düşüldü (-2.71)
@@ -576,3 +576,7 @@ RNPOL,yat_cur,0.0,9.77,Rapor alımı satışla netleştirip yazmış; brüt alı
 MERKO,cfo_prev,-39.39,35.81,"Rapordaki tablo kullanılamıyor (ödenen faiz ters işaretli, fonlar işletme nakdinin içinde); işletme nakdi kasa, fon ve kredi bakiyesindeki değişimden hesaplandı (kasadaki değişim)"
 PLTUR,cfo_fy24,250.93,204.5,Aynı esas: filo alımı (-674.24) ve satışı (+627.81) işletme nakdinin içinde
 PLTUR,yat_fy24,821.02,146.78,Aynı esas: filo dışı alımlar (12.94) ve yatırım amaçlı gayrimenkul (133.84)
+ERBOS,favok_ttm,234.58,349.46,"Nakit akış tablosunda amortisman satırı yok, Evo'nun FAVÖK'ü amortismansız; amortisman dipnotlardan eklendi: 2026/9 78.644.150 + 2025 114.861.406 x 1.24317 - 2025/9 82.136.175 x 1.29732 TL (+114.88)"
+KRTEK,favok_ttm,-80.85,106.91,"Nakit akış tablosunda amortisman satırı yok, Evo'nun FAVÖK'ü amortismansız; amortisman dipnotlardan eklendi: 2026/9 141.100.063 + 2025 153.391.661 x 1.24317 - 2025/9 111.021.673 x 1.29732 TL (+187.76)"
+USAK,favok_ttm,374.9,755.43,"Nakit akış tablosunda amortisman satırı yok, Evo'nun FAVÖK'ü amortismansız; amortisman dipnotlardan eklendi: 2026/9 411.340.460 + 2025 241.664.286 x 1.24317 - 2025/9 255.328.020 x 1.29732 TL (+380.53)"
+YAYLA,favok_ttm,-33.94,-18.53,"Nakit akış tablosunda amortisman satırı yok, Evo'nun FAVÖK'ü amortismansız; amortisman dipnotlardan eklendi: 2026/9 11.862.601 + 2025 12.927.251 x 1.24317 - 2025/9 12.527.861 TL (+15.41)"

@@ -39,8 +39,9 @@ KIRA_CFO_ICINDE = ["CITAS", "KIMMR", "RODRG", "TMSN", "TNZTP"]    # kira, işlet
 # Kasadaki paranın enflasyon kaybını ayrı satırda göstermeyenler: kayıp işletme nakdinin içinde kalıyor
 KASA_ICINDE = ("ADESE AKSUE ARFYE AYES BNTAS BRMEN DURDO EFOR EPLAS ERBOS ESCOM GOLDA IMASM KCAER KONKA KPEKS KRTEK LUKSK NIBAS "
                "ONRYT PENGD REEDR SAMAT SANEL SELVA SOKE SUMAS TGSAS ULUUN").split()
-# 2025 yıllık amortisman ilk 9 aydakine eşit ya da küçük: son çeyrek FAVÖK'ü en az %5 eksik görünüyor
-AMORTISMAN = ("ASUZU BEYAZ BINBN EDATA EMNIS ETILR IHEVA IHGZT IMASM ISSEN PAPIL REEDR RODRG RYGYO SANEL SELVA TUCLK").split()
+# 2025 yıllık amortisman ilk 9 aydakine eşit ya da küçük ve kârdan düşülen amortismanla aynı olduğu dipnotlardan görülemedi: son çeyreğin
+# FAVÖK'ü eksik olabilir. ASUZU BEYAZ EDATA EMNIS ETILR GRSEL IHEVA RYGYO'da gider dipnotları nakit akışındaki rakamı doğruluyor, FAVÖK doğru
+AMORTISMAN = ("BINBN IHGZT IMASM ISSEN PAPIL REEDR RODRG SANEL SELVA TUCLK").split()
 
 NOT = {
     **{k: "2026/9 bilançosu yok, 2026/6 kullanıldı" for k in HAZIRAN},
@@ -85,6 +86,8 @@ NEDEN = [
                                           "uyuşmuyor; fark işletme nakit akışına karışmış, düzeltildi."),
     ("Nakit olmayan satır", r"nakit hareketi değil", "Birleşme etkisi, yedek, azınlık payı gibi satırlar yatırım ya da finansman bölümüne yazılmış; karşılığı işletme nakit "
                             "akışına karışmış, düzeltildi."),
+    ("Eksik amortisman", r"amortisman dipnotlardan", "Nakit akış tablosunda amortisman satırı yok; Evo'nun FAVÖK'ü bu yüzden amortismansız. Amortisman, raporun "
+                         "dipnotlarından alınıp FAVÖK'e eklendi."),
     ("Raporun kendi rakamı", r"", "Evo'nun ya da KAP tablosunun rakamı eksik, netleştirilmiş ya da raporla tutmuyor; şirketin raporundaki rakam alındı."),
 ]
 
@@ -368,7 +371,7 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
             (f"Kasanın enflasyon kaybı ({len(KASA_ICINDE)})", "Kasadaki paranın enflasyon kaybını ayrı satırda göstermiyorlar; FCF o kadar düşük görünür. " + kod(KASA_ICINDE) + "."),
         ]),
         ("FAVÖK", [
-            (f"Amortismanı eksik görünen ({len(AMORTISMAN)})", "2025 yıllık amortisman, ilk 9 aydakine eşit ya da küçük; son çeyreğin FAVÖK'ü düşük çıkıyor. " + kod(AMORTISMAN) + "."),
+            (f"Amortismanı eksik görünen ({len(AMORTISMAN)})", "2025 yıllık amortisman, ilk 9 aydakine eşit ya da küçük ve gider dipnotlarından doğrulanamadı; son çeyreğin FAVÖK'ü düşük olabilir. " + kod(AMORTISMAN) + "."),
             ("AKFIS", "Şirketin raporda açıkladığı \"Düzeltilmiş FAVÖK\" kullanıldı."),
         ]),
         ("Faizli ortak kredileri", [
