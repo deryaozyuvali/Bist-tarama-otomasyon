@@ -10,6 +10,9 @@
   `temel/ham/cagkan/` içinde: `duzeltme.csv` (işletme nakdi, yatırım, kira, FAVÖK, net borç; her satırda kaynağı yazılı),
   `ortak_kredisi.csv` (net borca eklenen faizli ortak kredileri), `isletme_ici.csv` (işletme nakdinin içinde bırakılan fon alım satımı ve temettü;
   yalnız Not sütununda kullanılır). Azınlık payı FD'ye, duran varlık avansı yatırıma eklenmiyor; eklemek kullanıcının kararı.
+- **ROIC modeli Çağkan metodu değildir:** `temel/roic_model.py` ayrı bir videonun modeli; FD/FCF ve daralma koşulu katılmaz, hendek (kullanıcının kararı)
+  şimdilik bakılmaz. Evo'nun 2022-2025 esas faaliyet kârı ve özkaynağı KAP tablolarıyla tutuyor (2023 yıllık tablolar: `ham/kap/tablo_2023_12`, 137 şirket).
+  Faaliyet kârı tek başına yanıltabilir: konkordato, "diğer gider"e yazılan zarar ve vade farkı ROIC'te görünmez (`YANILTAN`, `digerli`).
 - **Hata her şirkette düzeltilir** (kullanıcının talimatı): Excel bütün evren için. "FD/FCF'si 10'a yakın değil" ya da "FCF'si zaten eksi"
   diye bulunan hata bırakılmaz; bırakılan bir şey varsa kullanıcıya söylenir.
 - **Son 12 ay = 2026/9 + 2025 − 2025/9.** Şirket 2025/9 rakamını 2026/9 raporunda değiştirmişse 2025 yıllık raporu eski hâle göre
