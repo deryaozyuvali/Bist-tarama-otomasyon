@@ -69,7 +69,9 @@ KAP_KIRA, KAP_ORTAK, KAP_TTM = {}, {}, {}
 
 
 def oku_kap_duzeltmeleri(klasor):
-    for ad, hedef, alan in (("cagkan_kira.csv", KAP_KIRA, "kira_borcu"), ("cagkan_ortak_kredisi.csv", KAP_ORTAK, "borc")):
+    # cagkan_kira_excel.csv: kira.csv'de olmayıp Çağkan Excel'inde (Cagkan_FD_FAVOK_FCF.xlsx) kira yükümlülüğü yazan şirketler
+    for ad, hedef, alan in (("cagkan_kira.csv", KAP_KIRA, "kira_borcu"), ("cagkan_kira_excel.csv", KAP_KIRA, "kira_borcu"),
+                            ("cagkan_ortak_kredisi.csv", KAP_ORTAK, "borc")):
         yol = os.path.join(klasor, ad)
         if os.path.exists(yol):
             with open(yol, encoding="utf-8") as f:

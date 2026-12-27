@@ -37,3 +37,10 @@ Bu kural video altındaki yorumlarda netleşti ve yayıncı onayladı:
 - BTCIM/EGSER: kira borcu "Finansal Borçlar" dışında; bu şirketlerde kira düşülmez. Büyük "diğer finansal yükümlülük"ler bayrakta.
 - `kap_ttm_duzeltme.csv`: son 12 ay ana ortaklık kârı KAP tablolarından (2026/9 + 2025 − 2025/9, 2025/9 ilk yayımlanan hâliyle) yeniden hesaplandı; 169 şirketten 10'unda EVO %5'ten fazla farklıydı, onlarda KAP rakamı kullanılıyor.
 - Çağkan düzeltmelerinin çoğu (işletme nakdi, yatırım, kira ödemesi, amortisman/FAVÖK) nakit akışıyla ilgili; yayıncı yöntemi nakit akışı kullanmadığı için etkisi yok.
+
+## Birleşik tarama (`birlesik_tarama.py`, 27.12.2026)
+Bu oturumun FD hesabı (kira hariç borç, geri alınan paylar adet × fiyat, KAP'tan düzeltilmiş kâr, temettü kârı aşamaz) ile MentalYatırım oturumunun (dal `claude/gifted-gauss-8srvtd`) dolar bazlı, %8 indirgemeli geri ödemesi birleşti.
+```
+python3 birlesik_tarama.py evo_ham_<t>.csv evo_temettu_usd_<t>.csv FD_Temettu_Birlesik_<t>.xlsx
+```
+`evo_temettu_usd_*.csv`: 2022-2026 temettüleri ödeme ayının ortalama USDTRY kuruyla dolara çevrilmiş, güncel PD ve kur (EVO). Karar yalnız 5/5 kâr + 5/5 temettü evreninde: GEÇTİ = büyümesiz de ≤10 yıl; SINIRDA = büyümesiz ≤15 ya da geçmiş büyümeyle ≤10 yıl. Kurallar Excel'in YONTEM sayfasında.
