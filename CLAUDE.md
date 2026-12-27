@@ -10,7 +10,8 @@
   `temel/ham/cagkan/` içinde: `duzeltme.csv` (işletme nakdi, yatırım, kira, FAVÖK, net borç; her satırda kaynağı yazılı),
   `ortak_kredisi.csv` (net borca eklenen faizli ortak kredileri), `isletme_ici.csv` (işletme nakdinin içinde bırakılan fon alım satımı ve temettü;
   Not sütununda ve adil değerin fon düzeltmesinde kullanılır). Azınlık payı FD'ye, duran varlık avansı yatırıma eklenmiyor; eklemek kullanıcının kararı.
-- **Adil değer (Rasyo, Nakit akışı, DCF):** `temel/cagkan_deger.py`, `cagkan_excel.py`'nin kitabına iki sayfa ekler; girdisi `temel/ham/cagkan/deger_girdi.csv`
+- **Excel'ler ayrı ayrı durur** (kullanıcının talimatı): yeni bir çalışma var olan Excel'e sayfa olarak eklenmez, kendi dosyasında verilir.
+- **Adil değer (Rasyo, Nakit akışı, DCF):** `temel/cagkan_deger.py` ayrı bir Excel üretir (`Cagkan_Adil_Deger.xlsx`); girdisi `temel/ham/cagkan/deger_girdi.csv`
   (sütunların kaynağı modülün başında, yeni çeyrekte yenilenir). Çağkan formül vermiyor: varsayımlar (FCF x 10, %10 reel getiri, sıfır büyüme) bizim ve bütün
   şirketlerde aynı; enflasyon beklentileri (2026 %30, 2027 %25, 2028 %20) kullanıcının. İştirak, azınlık payı ve kart komisyonu yalnız burada hesaba girer.
 - **Satışta ya da fon satırında nakit olmayan değer artışı olabilir:** ATATP ve ESCOM satışına yatırımlarının değer artışını yazıyor. Nakit akışındaki "finansal

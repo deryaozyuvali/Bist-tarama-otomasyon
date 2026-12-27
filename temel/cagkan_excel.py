@@ -10,7 +10,6 @@ from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, PatternFill
 from openpyxl.worksheet.properties import PageSetupProperties
 
-import cagkan_deger
 import cagkan_fd_fcf as m
 import cagkan_tarama as t
 
@@ -309,7 +308,7 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
 
     ws.column_dimensions["A"].width = 34
     ws.column_dimensions["B"].width = 125
-    m.koy(ws, 1, 1, "EUR/TL, 24.12.2026")
+    m.koy(ws, 1, 1, "EUR/TL, 24.12.2026 (yalnız DOCO)")
     m.koy(ws, 1, 2, m.EUR_TL, m.GIRDI_F, "0.0000", Alignment(horizontal="left"))
     bolumler = [
         ("Sayım", [
@@ -451,7 +450,7 @@ def bolum_yaz(ws, i, bolumler):
 
 
 def kitap():
-    """Çalışma kitabı (ana tablo, iki adil değer sayfası, düzeltmeler, açıklama), sıralı şirket listesi ve son satır no"""
+    """Üç sayfalık çalışma kitabı, sıralı şirket listesi ve son satır no"""
     rows, _ = m.oku()
     out, holding, disarida = t.tara()
     out.sort(key=lambda x: (x["fd_fcf"] is None, x["fd_fcf"] or 0, x["fd_favok"] is None, x["fd_favok"] or 0, x["k"]))
@@ -469,8 +468,7 @@ def kitap():
     son = liste_sayfasi(ana, out, rows)
     duzeltme_sayfasi(duz)
     aciklama_sayfasi(acik, out, holding, disarida, rows, son)
-    deger, hesap = cagkan_deger.sayfalar(wb, out, rows, H, BAS, son, KUR, bolum_yaz)
-    for ws in (ana, deger, hesap, duz, acik):
+    for ws in (ana, duz, acik):
         sayfa_ayari(ws)
     return wb, out, son
 
