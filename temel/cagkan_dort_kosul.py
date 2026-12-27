@@ -19,6 +19,8 @@ gelir_dort_kosul.csv'de BTCIM ve TATGD satış, brüt kâr, gider (2025/9 ilk ya
 2. koşulun eski iki yılına 26.12.2026'da listedeki 39 şirkette ve yalnız bu koşuldan kalan EMKEL'de ayrıca bakıldı: 2024 rakamları
 şirket raporlarıyla aynı; 2023 raporla karşılaştırılmadı, Evo'nun kendi içinde sınandı. Düzeltilmeden kalan satırlar sonucu
 değiştirmiyor. Artısı en ince olanlar: GATEG (1 ve 3 mn TL), BRKSN (44) ve SKYLP (49; fon satışı satırı çıkarılırsa eksi).
+27.12.2026: 2024 ve 2023'ün enflasyon satırları ayıklanınca da 39'un tamamı geçiyor; PKART'ın 2024/9'u 112'den 4-19'a iniyor
+(deger_girdi.csv'de yalnız 2024 ayıklandığı için -5).
 """
 import argparse
 

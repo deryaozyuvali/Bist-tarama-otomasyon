@@ -9,7 +9,13 @@
   `temel/cagkan_dort_kosul.py` dört koşulu geçenleri listeler (ROIC sınırı %7: kullanıcının kararı). Veri ve şirket raporuna göre yapılan düzeltmeler
   `temel/ham/cagkan/` içinde: `duzeltme.csv` (işletme nakdi, yatırım, kira, FAVÖK, net borç; her satırda kaynağı yazılı),
   `ortak_kredisi.csv` (net borca eklenen faizli ortak kredileri), `isletme_ici.csv` (işletme nakdinin içinde bırakılan fon alım satımı ve temettü;
-  yalnız Not sütununda kullanılır). Azınlık payı FD'ye, duran varlık avansı yatırıma eklenmiyor; eklemek kullanıcının kararı.
+  Not sütununda ve adil değerin fon düzeltmesinde kullanılır). Azınlık payı FD'ye, duran varlık avansı yatırıma eklenmiyor; eklemek kullanıcının kararı.
+- **Adil değer (Rasyo, Nakit akışı, DCF):** `temel/cagkan_deger.py`, `cagkan_excel.py`'nin kitabına iki sayfa ekler; girdisi `temel/ham/cagkan/deger_girdi.csv`
+  (sütunların kaynağı modülün başında, yeni çeyrekte yenilenir). Çağkan formül vermiyor: varsayımlar (FCF x 10, %10 reel getiri, sıfır büyüme) bizim ve bütün
+  şirketlerde aynı; enflasyon beklentileri (2026 %30, 2027 %25, 2028 %20) kullanıcının. İştirak, azınlık payı ve kart komisyonu yalnız burada hesaba girer.
+- **Satışta ya da fon satırında nakit olmayan değer artışı olabilir:** ATATP ve ESCOM satışına yatırımlarının değer artışını yazıyor. Nakit akışındaki "finansal
+  yatırımlardaki artış" satırı da fonun kâğıt üstündeki kazancını içerir: gerçek alım satım = satır + kâra yazılıp nakit akışında geri çıkarılmamış fon kazancı
+  (`isletme_ici.csv`, kaynak sütunu). KRVGD ve SSAAT'ın raporunda bu dağılım yok, satır olduğu gibi duruyor.
 - **Hata her şirkette düzeltilir** (kullanıcının talimatı): Excel bütün evren için. "FD/FCF'si 10'a yakın değil" ya da "FCF'si zaten eksi"
   diye bulunan hata bırakılmaz; bırakılan bir şey varsa kullanıcıya söylenir.
 - **Son 12 ay = 2026/9 + 2025 − 2025/9.** Şirket 2025/9 rakamını 2026/9 raporunda değiştirmişse 2025 yıllık raporu eski hâle göre

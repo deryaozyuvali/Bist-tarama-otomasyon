@@ -102,6 +102,7 @@ listeye girmek "al" demek değildir, elle inceleme listesini daraltır.
   `results/temel/2026-12-24/Cagkan_FD_FAVOK_FCF.xlsx`. Dört koşulu geçenler: `python3 temel/cagkan_dort_kosul.py`
   (eşik değiştirmek için `--roic 0.10 --fd-fcf 12`; veri FD/FCF 15'e kadar var).
   Veri ve rapora göre düzeltmeler (`duzeltme.csv`, `ortak_kredisi.csv`) `temel/ham/cagkan/` içinde.
+  Aynı kitabın "Adil değer" sayfası hisse başına değeri üç yöntemle verir (rasyo, nakit akışı, DCF): `temel/cagkan_deger.py`.
 - **Çalıştırma:** `python temel/temel_tarama.py --tarih 2026-11-25 [--wacc 0.10] [--fd-sna 10]`
 - **Çekirdek 4 kriter** (videoda "bu dördü tutuyorsa yatırım sinyalleri başlıyor"):
   K1 ROIC > WACC · K2 sürdürülebilir pozitif serbest nakit · K3 FD/SNA < 10 ·

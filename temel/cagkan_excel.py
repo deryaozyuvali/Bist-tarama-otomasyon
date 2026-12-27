@@ -10,6 +10,7 @@ from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, PatternFill
 from openpyxl.worksheet.properties import PageSetupProperties
 
+import cagkan_deger
 import cagkan_fd_fcf as m
 import cagkan_tarama as t
 
@@ -55,6 +56,10 @@ NOT = {
     "MEGMT": "Kirası net borcun dışında, ödemesi açıklanmamış; 2025 raporundaki kur farkı satırı kasayla uyuşmuyor, FCF daha düşük olabilir",
     "TCELL": "Net borç KAP'tan; Evo 40.686 gösteriyor",
     **{k: "Yatırıma imtiyaz (şebeke) yatırımları dahil" for k in IMTIYAZ},
+    # Satışa ya da brüt kâra yazılan, nakit olmayan değer artışı
+    "ATATP": "FAVÖK'ün 3.691 mn'si yatırımlarının değer artışı, nakit değil; onsuz FD/FAVÖK 13,8",
+    "ESCOM": "FAVÖK yatırımlarının değer artışından, nakit değil; onsuz eksi",
+    "YAPRK": "FAVÖK'ün 232 mn'si hayvanlarının değer artışı, nakit değil; onsuz FD/FAVÖK 75",
     # Faizi yazmayan ortak borcu: işletme nakdinde bırakıldı
     "MANAS": "2026'da ortaklardan 616 mn borç girdi; onsuz FCF eksi",
 }
@@ -304,7 +309,7 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
 
     ws.column_dimensions["A"].width = 34
     ws.column_dimensions["B"].width = 125
-    m.koy(ws, 1, 1, "EUR/TL, 24.12.2026 (yalnız DOCO)")
+    m.koy(ws, 1, 1, "EUR/TL, 24.12.2026")
     m.koy(ws, 1, 2, m.EUR_TL, m.GIRDI_F, "0.0000", Alignment(horizontal="left"))
     bolumler = [
         ("Sayım", [
@@ -365,7 +370,7 @@ def aciklama_sayfasi(ws, out, holding, disarida, rows, son):
         ]),
         ("İşletme nakit akışının içinde bırakılanlar", [
             ("", "Şirketler bu kalemleri farklı bölümlerde gösteriyor; raporlardaki yeri değiştirilmedi."),
-            (f"Fon alım satımı ({len(icerde('fon'))})", "Fon ve benzeri finansal yatırımların alımı FCF'i düşürür, satışı artırır. FCF'in en az %10'u kadar olanlarda onsuz oran "
+            (f"Fon alım satımı ({len(icerde('fon'))})", "Fon ve benzeri finansal yatırımların alımı FCF'i düşürür, satışı artırır. Fonun kâğıt üstündeki değer artışı alım sayılmadı. FCF'in en az %10'u kadar olanlarda onsuz oran "
              "Not sütununda. " + kod(icerde("fon")) + "."),
             (f"Temettü ({len(icerde('temettü'))})", "Ödenen temettü de düşülmüş. " + kod(icerde("temettü")) + "."),
             (f"Kasanın enflasyon kaybı ({len(KASA_ICINDE)})", "Kasadaki paranın enflasyon kaybını ayrı satırda göstermiyorlar; FCF o kadar düşük görünür. " + kod(KASA_ICINDE) + "."),
@@ -446,7 +451,7 @@ def bolum_yaz(ws, i, bolumler):
 
 
 def kitap():
-    """Üç sayfalık çalışma kitabı, sıralı şirket listesi ve son satır no"""
+    """Çalışma kitabı (ana tablo, iki adil değer sayfası, düzeltmeler, açıklama), sıralı şirket listesi ve son satır no"""
     rows, _ = m.oku()
     out, holding, disarida = t.tara()
     out.sort(key=lambda x: (x["fd_fcf"] is None, x["fd_fcf"] or 0, x["fd_favok"] is None, x["fd_favok"] or 0, x["k"]))
@@ -464,7 +469,8 @@ def kitap():
     son = liste_sayfasi(ana, out, rows)
     duzeltme_sayfasi(duz)
     aciklama_sayfasi(acik, out, holding, disarida, rows, son)
-    for ws in (ana, duz, acik):
+    deger, hesap = cagkan_deger.sayfalar(wb, out, rows, H, BAS, son, KUR, bolum_yaz)
+    for ws in (ana, deger, hesap, duz, acik):
         sayfa_ayari(ws)
     return wb, out, son
 
