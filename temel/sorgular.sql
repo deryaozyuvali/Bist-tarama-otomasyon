@@ -108,3 +108,50 @@ SELECT h.hisse_senedi_kodu kod, h.piyasa_degeri, h.son_fiyat, h.fiili_dolasim_or
 FROM hisse_senetleri h LEFT JOIN sektorler se ON se.id=h.sektor_id
 WHERE h.hisse_senedi_kodu IN (SELECT hisse_senedi_kodu FROM hisse_finansal_tablolari WHERE finansal_tablo_sablonu='default' AND yil>=2026)
 ORDER BY 1 LIMIT 300;
+
+-- ===================== ham/cagkan/rasyo_girdi.csv (cagkan_deger.py) =====================
+-- Tarihler (2026-12-24, 2026/9) yeni çeyrekte güncellenir. İlk sorguyu harf aralıklarıyla böl (A-F, G-N, O-Z): en fazla 300 satır döner.
+-- bas, gun, gun_fd ve çarpan ortancaları. İşi ya da muhasebesi değişenlerde (cagkan_deger.IS_DEGISTI, MALIYET) yalnız CSV'deki bas gününden sonrası:
+-- WHERE'e "AND tarih_europe_istanbul >= DATE '<bas>'" ekle. *20 sütunları: tarih < DATE '2020-03-01' ve PERCENTILE_CONT yerine AVG; onlar değişmez.
+SELECT hisse_senedi_kodu kod, MIN(CAST(tarih_europe_istanbul AS text)) bas, COUNT(*) gun,
+COUNT(CASE WHEN tarih_europe_istanbul >= DATE '2017-03-14' THEN 1 END) gun_fd,
+ROUND(CAST(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY CASE WHEN fd_favok>0 AND fd_favok<100 THEN fd_favok END) AS numeric),3) fd,
+COUNT(CASE WHEN fd_favok>0 AND fd_favok<100 THEN 1 END) fd_gun,
+ROUND(CAST(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY CASE WHEN fk>0 AND fk<100 THEN fk END) AS numeric),3) fk,
+COUNT(CASE WHEN fk>0 AND fk<100 THEN 1 END) fk_gun,
+ROUND(CAST(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY CASE WHEN pddd>0 AND pddd<50 THEN pddd END) AS numeric),3) pd,
+COUNT(CASE WHEN pddd>0 AND pddd<50 THEN 1 END) pd_gun
+FROM hisse_senedi_tarihsel_carpanlar
+WHERE tarih_europe_istanbul <= DATE '2026-12-24' AND EXTRACT(DOW FROM tarih_europe_istanbul) NOT IN (0,6) AND hisse_senedi_kodu < 'G'
+GROUP BY hisse_senedi_kodu ORDER BY kod LIMIT 300;
+
+-- fs, fs_gun: günlük FD/Satış (Evo'nun fd_s sütunu boş). <YAZILIM>: cagkan_deger.YAZILIM listesi. Her gün, o gün yayımlanmış son raporla eşlenir;
+-- 2021/12 ve 2022/12 dönemleri hariç (Evo'daki rakamları sonradan enflasyona göre düzeltilmiş, PD/DD ise ilk yayımlanan özkaynakla).
+WITH q AS (SELECT hisse_senedi_kodu k, yil, ay, CAST(yayinlanma_tarihi_utc AT TIME ZONE 'Europe/Istanbul' AS date) y,
+LEAD(CAST(yayinlanma_tarihi_utc AT TIME ZONE 'Europe/Istanbul' AS date)) OVER (PARTITION BY hisse_senedi_kodu ORDER BY yil, ay) y2
+FROM hisse_finansal_tablolari WHERE hisse_senedi_kodu IN (<YAZILIM>)),
+b AS (SELECT hisse_senedi_kodu k, yil, ay, SUM(CASE WHEN kalem='Ana Ortaklığa Ait Özkaynaklar' THEN CAST(try_donemsel AS numeric) END) ozk,
+SUM(CASE WHEN kalem='Finansal Borçlar' THEN CAST(try_donemsel AS numeric) END) borc,
+SUM(CASE WHEN kalem='Nakit ve Nakit Benzerleri' THEN CAST(try_donemsel AS numeric) END) nakit,
+SUM(CASE WHEN kalem='Finansal Yatırımlar' AND satir_no=2 THEN CAST(try_donemsel AS numeric) END) fy
+FROM hisse_finansal_tablolari_bilanco_kalemleri WHERE hisse_senedi_kodu IN (<YAZILIM>) GROUP BY hisse_senedi_kodu, yil, ay),
+s AS (SELECT hisse_senedi_kodu k, yil, ay, MAX(CASE WHEN kalem='Satış Gelirleri' THEN CAST(try_ttm AS numeric) END) satis
+FROM hisse_finansal_tablolari_gelir_tablosu_kalemleri WHERE hisse_senedi_kodu IN (<YAZILIM>) GROUP BY hisse_senedi_kodu, yil, ay),
+g AS (SELECT q.k, d.tarih_europe_istanbul t, (d.pddd*b.ozk + COALESCE(b.borc,0) - COALESCE(b.nakit,0) - COALESCE(b.fy,0))/NULLIF(s.satis,0) x
+FROM hisse_senedi_tarihsel_carpanlar d
+JOIN q ON q.k=d.hisse_senedi_kodu AND d.tarih_europe_istanbul>q.y AND d.tarih_europe_istanbul<=COALESCE(q.y2, DATE '2026-12-24')
+JOIN b ON b.k=q.k AND b.yil=q.yil AND b.ay=q.ay JOIN s ON s.k=q.k AND s.yil=q.yil AND s.ay=q.ay
+WHERE d.tarih_europe_istanbul<=DATE '2026-12-24' AND NOT (q.ay=12 AND q.yil IN (2021,2022)))
+SELECT k kod, COUNT(CASE WHEN x>0 AND x<100 THEN 1 END) fs_gun,
+ROUND(CAST(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY CASE WHEN x>0 AND x<100 THEN x END) AS numeric),3) fs FROM g GROUP BY k ORDER BY k LIMIT 50;
+
+-- vok, npp, satis (son 12 ay, mn TL). 2026/9 raporu olmayanlarda son dönem; DOCO'nun TL sütunları boş, eur_ttm x kur.
+SELECT hisse_senedi_kodu kod, MAX(CASE WHEN kalem='Sürdürülen Faaliyetler Vergi Öncesi Karı (Zararı)' THEN ROUND(CAST(try_ttm AS numeric)/1000000,3) END) vok,
+MAX(CASE WHEN kalem='Net Parasal Pozisyon Kazançları (Kayıpları)' THEN ROUND(CAST(try_ttm AS numeric)/1000000,3) END) npp,
+MAX(CASE WHEN kalem='Satış Gelirleri' THEN ROUND(CAST(try_ttm AS numeric)/1000000,3) END) satis
+FROM hisse_finansal_tablolari_gelir_tablosu_kalemleri WHERE yil=2026 AND ay=9 GROUP BY hisse_senedi_kodu ORDER BY kod LIMIT 300;
+
+-- ozk, top (son bilanço, mn TL)
+SELECT hisse_senedi_kodu kod, MAX(CASE WHEN kalem='Ana Ortaklığa Ait Özkaynaklar' THEN ROUND(CAST(try_donemsel AS numeric)/1000000,3) END) ozk,
+MAX(CASE WHEN kalem='Toplam Özkaynaklar' THEN ROUND(CAST(try_donemsel AS numeric)/1000000,3) END) top
+FROM hisse_finansal_tablolari_bilanco_kalemleri WHERE yil=2026 AND ay=9 GROUP BY hisse_senedi_kodu ORDER BY kod LIMIT 300;
