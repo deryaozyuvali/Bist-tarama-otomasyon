@@ -105,6 +105,8 @@ listeye girmek "al" demek değildir, elle inceleme listesini daraltır.
 - **ROIC modeli (Çağkan'dan ayrı; ROIC ve hendek videosunun sayısal kısmı):** `python3 temel/roic_model.py [--sinir 0.10]` listeyi yazar,
   `python3 temel/roic_excel.py` → `results/temel/2026-12-27/ROIC_Modeli.xlsx`. Bütün BIST, üç koşul: ROIC > %7, 5 dönemin en az 4'ünde üstünde
   (2022, 2023, 2024, 2025, son 12 ay), yeni para da yüksek getirili ya da kâr ortağa dağıtılıyor. Girdi ve düzeltmeler `temel/ham/roic/`.
+  `python3 temel/roic_atl.py` → `ROIC_ATL.xlsx`: geçenlerin altın bazlı ATL'ye uzaklığı, FD/FAVÖK ve FD/FCF'si. Yeni ATL dosyaları
+  `claude/colab-atl-ath-v4` dalında, `results/altin_atl_ath/`.
 - **Çalıştırma:** `python temel/temel_tarama.py --tarih 2026-11-25 [--wacc 0.10] [--fd-sna 10]`
 - **Çekirdek 4 kriter** (videoda "bu dördü tutuyorsa yatırım sinyalleri başlıyor"):
   K1 ROIC > WACC · K2 sürdürülebilir pozitif serbest nakit · K3 FD/SNA < 10 ·

@@ -196,15 +196,20 @@ def kitap():
     return wb, a
 
 
-if __name__ == "__main__":
-    wb, a = kitap()
-    CIKTI.parent.mkdir(parents=True, exist_ok=True)
+def kaydet(wb, cikti):
+    """Formülleri LibreOffice'e hesaplatıp kaydeder"""
     with tempfile.TemporaryDirectory() as gec:
-        ham = Path(gec) / "ham" / CIKTI.name
+        ham = Path(gec) / "ham" / cikti.name
         ham.parent.mkdir()
         wb.save(ham)
         subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", gec, str(ham)], check=True, capture_output=True, timeout=110)
-        shutil.copy(Path(gec) / CIKTI.name, CIKTI)
+        shutil.copy(Path(gec) / cikti.name, cikti)
+
+
+if __name__ == "__main__":
+    wb, a = kitap()
+    CIKTI.parent.mkdir(parents=True, exist_ok=True)
+    kaydet(wb, CIKTI)
     ws = openpyxl.load_workbook(CIKTI, data_only=True)["ROIC modeli"]
     hata, sut = 0, {9: "alt", 10: "artis", 11: "n_artis", 12: "yeni", 13: "pay", 16: "nakitli", 17: "digerli"}
     for i, x in enumerate(a, BAS + 1):
