@@ -29,3 +29,11 @@ Bu kural video altındaki yorumlarda netleşti ve yayıncı onayladı:
 - Paylar itfa edilip sermayeden düşülmüşse ödenmiş sermaye zaten azalmıştır. Ek düzeltme gerekmez.
 - Geri alınan paylar sonradan satılabilir (PCILT 05/2026, GRSEL 07/2025). Adet son KAP bildirimlerinden toplanmalı.
 - Adeti dosyada olmayan şirketlerde maliyet bedeli kullanılır ve bayrak düşülür. Önce aday listesindekilerin adedini doldur.
+
+## Çağkan oturumundan alınan KAP düzeltmeleri (27.12.2026)
+"Çağkan'ın şirket inceleme kriterleri" oturumu EVO rakamlarını KAP raporlarıyla karşılaştırdı (main: `temel/ham/cagkan/`, `temel/ham/kap/`). Bu taramayı etkileyenler alındı:
+- `cagkan_kira.csv`: bilanço/dipnottan gerçek kira yükümlülüğü. Önceden "kullanım hakkı varlığı" yaklaşık değer olarak kullanılıyordu; THYAO'da bu, 212 mlr TL banka borcunu da kira sayıyordu. Dosyada olmayan şirketlerde yaklaşım sürüyor (`Kira kaynağı` sütunu).
+- `cagkan_ortak_kredisi.csv`: ortaktan alınan faizli kredi finansal borca eklenir (evrende yalnız ACSEL).
+- BTCIM/EGSER: kira borcu "Finansal Borçlar" dışında; bu şirketlerde kira düşülmez. Büyük "diğer finansal yükümlülük"ler bayrakta.
+- `kap_ttm_duzeltme.csv`: son 12 ay ana ortaklık kârı KAP tablolarından (2026/9 + 2025 − 2025/9, 2025/9 ilk yayımlanan hâliyle) yeniden hesaplandı; 169 şirketten 10'unda EVO %5'ten fazla farklıydı, onlarda KAP rakamı kullanılıyor.
+- Çağkan düzeltmelerinin çoğu (işletme nakdi, yatırım, kira ödemesi, amortisman/FAVÖK) nakit akışıyla ilgili; yayıncı yöntemi nakit akışı kullanmadığı için etkisi yok.

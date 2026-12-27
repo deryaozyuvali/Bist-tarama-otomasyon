@@ -12,6 +12,7 @@ Girdi 2: FCF_MASTER xlsx (ANA sayfası: FCF TTM, statü, Funnel MIN)
 Kullanım: python3 fd_temettu_tarama.py <evo_ham.csv> <FCF_MASTER.xlsx> <cikti.xlsx>
 """
 import csv
+import os
 import sys
 
 import openpyxl
@@ -59,6 +60,30 @@ def oku_fcf(yol):
     return out
 
 
+# Çağkan oturumundan (main: temel/ham/cagkan/) gelen KAP düzeltmeleri, mn TL.
+# cagkan_kira.csv: bilanço/dipnottan gerçek kira yükümlülüğü; cagkan_ortak_kredisi.csv: ortaktan alınan faizli kredi.
+NET_BORC_DISI = {"BTCIM", "EGSER"}   # kira borcu "Finansal Borçlar"da değil; FB'den düşülmez
+DIGER_YUK = {"EKGYO": 29478.7, "DOKTA": 2293.8, "MEGMT": 1799.8, "PARSN": 932.3, "ENJSA": 862.6,
+             "KMPUR": 523.9, "VESTL": 448.0, "BSOKE": 404.5, "VESBE": 317.4, "RALYH": 301.1, "ECOGR": 264.7}
+KAP_KIRA, KAP_ORTAK, KAP_TTM = {}, {}, {}
+
+
+def oku_kap_duzeltmeleri(klasor):
+    for ad, hedef, alan in (("cagkan_kira.csv", KAP_KIRA, "kira_borcu"), ("cagkan_ortak_kredisi.csv", KAP_ORTAK, "borc")):
+        yol = os.path.join(klasor, ad)
+        if os.path.exists(yol):
+            with open(yol, encoding="utf-8") as f:
+                for r in csv.DictReader(f):
+                    if r.get(alan) not in (None, ""):
+                        hedef[r["kod"]] = float(r[alan])
+    # kap_ttm_duzeltme.csv: EVO'nun son 12 ay ana ortaklık kârı KAP'tan %5+ farklıysa KAP rakamı (ilk yayımlanan 2025/9 esası)
+    yol = os.path.join(klasor, "kap_ttm_duzeltme.csv")
+    if os.path.exists(yol):
+        with open(yol, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                KAP_TTM[r["kod"]] = (float(r["kap_np_ttm"]), r["neden"])
+
+
 def oku_geri_alim(yol):
     """Geri alınmış pay ADEDİ (KAP bildirimlerinden). Yoksa bilanço maliyet bedeli kullanılır."""
     try:
@@ -70,10 +95,22 @@ def oku_geri_alim(yol):
 
 def hesapla(r, fcf, geri_alim_adet=None, geri_alim_acik=None):
     kod = r["kod"]
+    ttm_not = None
+    if kod in KAP_TTM:
+        r = dict(r)
+        ttm_not = f"Net kâr TTM KAP'tan: EVO {r['np_ttm']:.0f} → {KAP_TTM[kod][0]:.0f} mn"
+        r["np_ttm"] = KAP_TTM[kod][0]
     ga = (geri_alim_adet or {}).get(kod)
     f = fcf.get(kod, {})
-    kira = min(r["rou"], r["fb"])                   # kira yükümlülüğü ≈ kullanım hakkı varlığı
-    fin_borc = r["fb"] - kira                        # banka kredisi + tahvil
+    # Kira yükümlülüğü: KAP bilanço/dipnotundaki gerçek tutar (Çağkan oturumu); yoksa ≈ kullanım hakkı varlığı.
+    if kod in NET_BORC_DISI:
+        kira, kira_kaynak = 0.0, "FB dışında"
+    elif kod in KAP_KIRA:
+        kira, kira_kaynak = min(KAP_KIRA[kod], r["fb"]), "KAP"
+    else:
+        kira, kira_kaynak = min(r["rou"], r["fb"]), "≈ kullanım hakkı"
+    ortak = KAP_ORTAK.get(kod, 0.0)                  # ortaktan alınan faizli kredi: gerçek finansal borç
+    fin_borc = r["fb"] - kira + ortak                # banka kredisi + tahvil + faizli ortak kredisi
     # Geri alınmış paylar: doğru yöntem ADET × güncel fiyat (= PD × adet / ödenmiş sermaye).
     # Bilançodaki tutar TMS29'la endekslenmiş MALİYET bedelidir; fiyat değiştikçe sapar.
     # Paylar itfa edilip sermayeden düşülmüşse ödenmiş sermaye zaten azalmıştır, düzeltme gerekmez.
@@ -130,6 +167,10 @@ def hesapla(r, fcf, geri_alim_adet=None, geri_alim_acik=None):
         bayrak.append(f"FCF statü {f.get('fcf_statu')}")
     if fcf_kapsama is not None and fcf_kapsama < 1:
         bayrak.append("FCF temettüyü karşılamıyor")
+    if ttm_not:
+        bayrak.append(ttm_not)
+    if kod in DIGER_YUK:
+        bayrak.append(f"Net borca girmeyen 'diğer finansal yükümlülük' {DIGER_YUK[kod]:,.0f} mn (Çağkan notu)".replace(",", "."))
     if not f and not YAYINCI:
         bayrak.append("FCF master'da yok")
     if r["gap"] and not ga:
@@ -208,7 +249,7 @@ def hesapla(r, fcf, geri_alim_adet=None, geri_alim_acik=None):
         "PD (mn)": r["pd"], "Geri alınan pay (mn)": round(geri_alim), "Bilançodaki geri alım maliyeti (mn)": abs(r["gap"]),
         "Geri alım yöntemi": ga_yontem, "Nakit (mn)": r["nakit"],
         "Nakit iskontosu": h, "Finansal borç (kira hariç, mn)": round(fin_borc),
-        "Kira yük. tahmini (mn)": round(kira), "FD düzeltilmiş (mn)": round(fd),
+        "Kira yükümlülüğü (mn)": round(kira), "Kira kaynağı": kira_kaynak, "Ortak kredisi (mn)": ortak, "FD düzeltilmiş (mn)": round(fd),
         "Net kâr TTM (mn)": r["np_ttm"], "Dağıtım oranı": round(payout, 2),
         "Temettü son 12 ay (mn)": r["d12"], "Temettü tahmini (mn)": round(tem_baz),
         "Kâr yılı (5)": r["n_kar"], "Temettü yılı (5)": r["n_tem"],
@@ -303,6 +344,7 @@ def main():
     YAYINCI = fcf_yol == "-"
     fcf = {} if YAYINCI else oku_fcf(fcf_yol)
     import os
+    oku_kap_duzeltmeleri(os.path.dirname(os.path.abspath(evo)))
     ga = oku_geri_alim(os.path.join(os.path.dirname(os.path.abspath(evo)), "geri_alim_adet.csv"))
     acik_yol = os.path.join(os.path.dirname(os.path.abspath(evo)), "geri_alim_acik.csv")
     acik = {}
