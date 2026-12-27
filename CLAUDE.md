@@ -11,12 +11,14 @@
   `ortak_kredisi.csv` (net borca eklenen faizli ortak kredileri), `isletme_ici.csv` (işletme nakdinin içinde bırakılan fon alım satımı ve temettü;
   Not sütununda ve adil değerin fon düzeltmesinde kullanılır). Azınlık payı FD'ye, duran varlık avansı yatırıma eklenmiyor; eklemek kullanıcının kararı.
 - **Excel'ler ayrı ayrı durur** (kullanıcının talimatı): yeni bir çalışma var olan Excel'e sayfa olarak eklenmez, kendi dosyasında verilir.
-- **Adil değer (dört rasyo, Nakit akışı, DCF):** `temel/cagkan_deger.py` iki ayrı Excel üretir: `Cagkan_Adil_Deger.xlsx` (bütün geçmişin ortanca çarpanları) ve
-  `Cagkan_Adil_Deger_2020_Oncesi.xlsx` (2020 Mart'tan önceki ortalamalar). Girdileri `temel/ham/cagkan/rasyo_girdi.csv` ve `deger_girdi.csv` (sütunların kaynağı modülün başında,
-  sorguları `temel/sorgular.sql`'de; yeni çeyrekte yenilenir). Şirketin türüne uygun rasyo yeşil hücre: gayrimenkulde PD/DD, yazılımda FD/Satış, ötekilerde FD/FAVÖK; F/K yalnız bilgi.
-  İşi değişen şirkette eski işinin çarpanları sayılmaz (`IS_DEGISTI`): yeni çeyrekte raporların 1. notuna ve satıştaki sıçramalara bak. Çağkan formül vermiyor: varsayımlar
-  (FCF x 10, %10 reel getiri, sıfır büyüme, çarpan sınırları) bizim ve bütün şirketlerde aynı; enflasyon beklentileri (2026 %30, 2027 %25, 2028 %20) kullanıcının.
-  İştirak, azınlık payı ve kart komisyonu yalnız burada hesaba girer.
+- **Adil değer (dört rasyo, Nakit akışı, DCF):** `temel/cagkan_deger.py` tek Excel üretir (`Cagkan_Adil_Deger.xlsx`); iki dönem kullanıcının isteğiyle aynı sayfada iki ana
+  sütun: "Tüm yıllar" (bütün geçmişin ortanca çarpanları) ve "2020 öncesi" (2020 Mart'tan önceki ortalamalar), ikisinin altında da rasyolar, Nakit akışı ve DCF.
+  Kullanıcıya verilen Excel'de şirket adından sonra ATL'ye uzaklık var: `--atl` (kod,uzaklik,tarih CSV'si, kullanıcının özel ATL listesinden) ve depo dışında bir `--cikti` ile.
+  Depo herkese açık olduğu için ATL listesi, puanlar ve o sütunlu Excel depoya konmaz. Girdileri `temel/ham/cagkan/rasyo_girdi.csv` ve `deger_girdi.csv` (sütunların kaynağı
+  modülün başında, sorguları `temel/sorgular.sql`'de; yeni çeyrekte yenilenir). Şirketin türüne uygun rasyo yeşil hücre: gayrimenkulde PD/DD, yazılımda FD/Satış, ötekilerde
+  FD/FAVÖK; F/K yalnız bilgi. İşi değişen şirkette eski işinin çarpanları sayılmaz (`IS_DEGISTI`): yeni çeyrekte raporların 1. notuna ve satıştaki sıçramalara bak. Çağkan formül
+  vermiyor: varsayımlar (FCF x 10, %10 reel getiri, sıfır büyüme, çarpan sınırları) bizim ve bütün şirketlerde aynı; enflasyon beklentileri (2026 %30, 2027 %25, 2028 %20)
+  kullanıcının. İştirak, azınlık payı ve kart komisyonu yalnız burada hesaba girer.
 - **Satışta ya da fon satırında nakit olmayan değer artışı olabilir:** ATATP ve ESCOM satışına yatırımlarının değer artışını yazıyor. Nakit akışındaki "finansal
   yatırımlardaki artış" satırı da fonun kâğıt üstündeki kazancını içerir: gerçek alım satım = satır + kâra yazılıp nakit akışında geri çıkarılmamış fon kazancı
   (`isletme_ici.csv`, kaynak sütunu). KRVGD ve SSAAT'ın raporunda bu dağılım yok, satır olduğu gibi duruyor.
