@@ -72,6 +72,12 @@ def main():
         tavanli = d0 < d0_ham
         bas, son = (uy[0] + uy[1]) / 2, (uy[3] + uy[4]) / 2
         g = max(G_ALT, min(G_UST, (son / bas) ** (1 / 3) - 1)) if bas > 0 and son > 0 else 0.0
+        # Temettü sıçraması: 2026, 2022-25 ortalamasının 4 katından fazlaysa tek seferlik olabilir
+        # ("bir kez makyajlanır, 10 yıl makyajlanamaz"); sıçramanın üstüne büyüme eklenmez.
+        ort4 = sum(uy[:4]) / 4
+        sicrama = ort4 > 0 and d0_ham > 4 * ort4
+        if sicrama:
+            g = 0.0
         dd_usd = fd / kur
         gb0 = geri_odeme(dd_usd, d0, 0.0)
         gbg = geri_odeme(dd_usd, d0, g)
@@ -97,6 +103,8 @@ def main():
         bayrak = s["Bayraklar"]
         if tavanli:
             bayrak = (bayrak + " | " if bayrak else "") + f"2026 temettüsü kârın {d0_ham / np_usd:.1f} katı; taban kârla sınırlandı"
+        if sicrama:
+            bayrak = (bayrak + " | " if bayrak else "") + f"Temettü sıçraması: 2026, 2022-25 ortalamasının {d0_ham / ort4:.0f} katı; büyüme 0 alındı"
         if g >= G_UST - 1e-9:
             bayrak = (bayrak + " | " if bayrak else "") + "Büyüme %15 tavanında (TL→USD ve kısa kayıt şişirebilir)"
         out.append({
@@ -140,6 +148,7 @@ YONTEM = [
     ("Temettü", "2022-2026 takvim yılları, Aralık 2026'da ödenecek açıklananlar dahil. Her ödeme, ödeme ayının ortalama USDTRY kuruyla dolara çevrildi (EVO mumlar_gunluk_gh)."),
     ("Taban temettü", "2026 temettüsü (USD), son 12 ay kârını (bugünkü kurla USD) aşamaz. Aşan kısım tekrarlanmaz sayılır."),
     ("Büyüme", "g = (2025-26 ortalaması / 2022-23 ortalaması)^(1/3) − 1, yıllık −%10 ile +%15 arası. Geçmiş büyüme gelecek tahmini değildir; yayıncı iş modelinden 10 yıllık projeksiyon istiyor."),
+    ("Temettü sıçraması", "2026 temettüsü 2022-25 ortalamasının 4 katından fazlaysa tek seferlik olabilir; o şirkette büyüme 0 alınır (karar büyümesiz sütuna kalır) ve bayrak düşülür."),
     ("Geri ödeme", "FD (USD), tabandan başlayıp g ile büyüyen ve %8 ile indirgenen temettülerle kaç yılda ödeniyor. %8 MentalYatırım'ın varsayımı; yayıncı oran vermedi. Büyümesiz ve %8 iskontoyla sonsuz akışın değeri tabanın 12,5 katı: FD/taban > 12,5 olan hiçbir sürede ödeyemez (>40)."),
     ("Karar", "Yalnız ana evrende (2021-25 her yıl kâr, 2022-26 her yıl temettü). GEÇTİ: büyümesiz de ≤10 yıl. SINIRDA: büyümesiz ≤15 ya da geçmiş büyümeyle ≤10 yıl. Diğer segmentler en fazla TAKİP: temettü güveni yoksa FD/net kâr ≤10, temettü serisi kesintiliyse büyümesiz geri ödeme ≤10."),
     ("Basit ölçü", "FD/Temettü basit (Video 1) = FD / taban temettü, indirgemesiz; karşılaştırma için."),
