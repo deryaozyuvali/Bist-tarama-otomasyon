@@ -92,7 +92,8 @@ def veri():
     # 12.2 ve 8.2: satış kararı elle, grafikten (kullanıcı). Buradaki yalnız işin bozulduğunu haber verir
     kotu = d.ceyrek == "iki çeyrek kötü"
     d["bak"] = np.where(kotu & (d.getiri > 0), "Bak: iş bozuluyor, fiyatı yükselmiş", np.where(kotu, "Bak: iş bozuluyor", np.where(d.ceyrek.isna() | d.doviz.fillna(False).astype(bool), "ölçülmedi", None)))
-    d = d.join(bakim_yatirimi.hesapla())
+    d = d.join(bakim_yatirimi.hesapla(d.yat, d.bakim))
+    d["nd_k"] -= d.eksik_yat.fillna(0) / .10 / d.pay_mn   # 6.4: karamsar hesapta şirket en az yıprandığı kadar yatırım yapar (kullanıcının kararı)
     dn = pd.read_csv(HAM / "katman/denetci.csv", index_col="kod").reindex(d.index)
     d["denetci"] = np.where(dn.gorus.notna(), dn.gorus, np.where(dn.okundu == 1, "çekince bulunmadı", "okunamadı"))
     d["uyari"], d["soru"] = d.apply(uyarilar, axis=1), d.apply(sorular, axis=1)
@@ -140,8 +141,8 @@ def sorular(x):
         s.append("büyümeye para kalmıyor")
     if x.nd_n > 0 and pd.isna(x.hissedar):
         s.append("dövizle rapor ediyor ya da verisi eksik, hissedara kalan nakit ölçülmedi")
-    if x.nd_n > 0 and x.yat_oran < .5 and not x.yat >= .5 * x.bakim:
-        s.append("yatırımı yıpranmasının yarısından az, nakdi geçici olarak yüksek olabilir")
+    if x.nd_n > 0 and x.yat_oran < .5:
+        s.append("yatırımı yıpranmasının yarısından az, normal nakit değeri yüksek görünüyor olabilir")
     if x.kasadan is True:
         s.append("dağıttığı üç yılda kalan nakdinden çok, farkı kasasından ödüyor")
     if x.suphe:
@@ -306,11 +307,12 @@ KURAL = [
     ("Derin değer", "Katman 11. Karar: ayrı liste. Sık bedelli yapan ve net varlığı eriyen elenir."),
     ("Değer nasıl hesaplandı", None),
     ("Temettü değeri", "Normal: istenen reel getiri %7, büyüme şirketin kendi büyümesi, en çok %3. Kötü: %10 ve sıfır büyüme."),
-    ("Nakit değeri", "Yazarların değil bizim eklememiz. Normal: üç yılın ortalama serbest nakdi / %7. Kötü: ortalama ile son 12 ayın küçüğü / %10. İkisinde de büyüme yok; net borç düşülür, iştirak ve yatırımlar eklenir (kötüde bilanço değerinin %40'ı). TCELL ve TTKOM'da devlete lisans borcu da düşülür. Aynı değer ikinci bir yoldan da bulunur: faizden sonra hissedara kalan nakit / aynı getiri (katman 14). İkisinin küçüğü yazılır."),
+    ("Nakit değeri", "Yazarların değil bizim eklememiz. Normal: üç yılın ortalama serbest nakdi / %7. Kötü: ortalama ile son 12 ayın küçüğü / %10. İkisinde de büyüme yok; net borç düşülür, iştirak ve yatırımlar eklenir (kötüde bilanço değerinin %40'ı). Kötüde ayrıca şirket eskiyeni yeniliyormuş gibi sayılır: üç yılda yatırım yıpranmadan azsa fark nakitten düşülür (karar). TCELL ve TTKOM'da devlete lisans borcu da düşülür. Aynı değer ikinci bir yoldan da bulunur: faizden sonra hissedara kalan nakit / aynı getiri (katman 14). İkisinin küçüğü yazılır."),
     ("Faizden sonra hissedara kalan", "Net borçtaki reel azalış + ödenen temettü + geri alım - ortaklardan alınan para. 2024, 2025 ve son 12 ayın ortalaması. Serbest nakit bankaya gidecek faizi içerir, bu içermez."),
     ("Güvenlik payı", "\"Var\": normal değer fiyatın en az 1,5 katı, kötü değer en az fiyat kadar. \"Sınırda\": kötü değer fiyatın 0,9-1 katı. Sınırlar yukarıda, değiştirebilirsin."),
     ("Satış için grafiğe bak", "Son iki çeyreğin ikisinde de reel FAVÖK geçen yılın en az %20 altında. Teknik sinyal değildir: işin bozulduğunu haber verir, grafiğe bakıp kararı sen verirsin. Dövizle rapor edende ve çeyreği eksik olanda ölçülmedi."),
-    ("Yatırım / yıpranma, 3 yıl", "Duran varlık alımı / amortisman (kira payı düşülmüş). 0,5'in altındaysa şirket eskiyeni yenilemiyor olabilir; nakdi bugün yüksek görünür, sonra düşer. Baraj gibi uzun ömürlü ve yeniden değerlenmiş varlıkta amortisman abartılıdır. Dağıtım şirketi şebeke yatırımını başka satıra yazar (ARASE)."),
+    ("Yatırım / yıpranma, 3 yıl", "Duran varlık alımı / amortisman (kira payı düşülmüş). 0,5'in altındaysa şirket eskiyeni yenilemiyor olabilir; nakdi bugün yüksek görünür, sonra düşer. Baraj gibi uzun ömürlü ve yeniden değerlenmiş varlıkta amortisman abartılıdır. ARASE şebeke yatırımını başka satıra yazar, nakdinden zaten düşülmüştür; oranı bu yüzden boş."),
+    ("Elindeki hisseye ekleme", "Karar: ilk kötü çeyrekte alma nedenin duruyorsa ekleyebilirsin. Üst üste ikinci kötü çeyrekten sonra (\"Bak\" yazanlar) ekleme yapma, işin düzeldiği ilk çeyreği bekle. Tek hisse portföyün %20'sini geçmesin. Yalnız fiyatın düşmesi bu kurala girmez."),
     ("Sıralama", "Güvenlik payı olan üstte. Aynı sonuçtakiler içinde, fiyatı düşenlerde net borcu olmayan önde; sonra uyarısı az olan."),
     ("Uyarılar (elemez)", None),
     ("borç FAVÖK'ün 2 katından çok", "Net borç / FAVÖK 2'nin üstünde."),

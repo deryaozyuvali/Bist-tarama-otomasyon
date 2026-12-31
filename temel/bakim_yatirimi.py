@@ -19,6 +19,7 @@ import pandas as pd
 from temettu_degeri import tufe
 
 HAM = Path(__file__).resolve().parent / "ham/katman"
+YATIRIM_ISLETMEDE = {"ARASE"}   # şebeke yatırımı işletme bölümünde, serbest nakitten zaten düşülmüş; tablodaki yatırım satırı eksik
 KALEM = {"am": ("AdjustmentsForDepreciationAndAmortisationExpense",), "yt": ("PurchaseOfPropertyPlantEquipmentAndIntangibleAssetsClassified",), "kira": ("PaymentsOfLeaseLiabilities",)}
 
 
@@ -77,10 +78,14 @@ def yaz(k):
     pd.DataFrame({a: ("; ".join(sorted(v[0])), v[1]) for a, v in s.items()}, index=["gorus", "okundu"]).T.to_csv(HAM / "denetci.csv", index_label="kod")
 
 
-def hesapla():
-    d = pd.read_csv(HAM / "yatirim.csv", index_col="kod")
-    am, yt = d[["am24", "am25", "am26"]].mean(axis=1), d[["yt24", "yt25", "yt26"]].mean(axis=1)
-    return pd.DataFrame({"am_ort": am, "yt_ort": yt, "yat_oran": np.where(am > 0, yt / am, np.nan), "eksik_yat": (am - yt).clip(lower=0)})
+def hesapla(yat, bakim):
+    """yat, bakim: son 12 ayın düzeltilmiş yatırımı ve yıpranması (isletme_sermayesi); 2024 ve 2025 KAP tablosundan. Tablosu olmayanda yalnız son 12 ay."""
+    d = pd.read_csv(HAM / "yatirim.csv", index_col="kod").reindex(yat.index)
+    d["am26"], d["yt26"] = bakim.fillna(d.am26), yat.fillna(d.yt26)
+    am, yt = d[["am24", "am25", "am26"]].clip(lower=0).mean(axis=1), d[["yt24", "yt25", "yt26"]].clip(lower=0).mean(axis=1)
+    y = pd.DataFrame({"yat_oran": np.where(am > 0, yt / am, np.nan), "eksik_yat": (am - yt).clip(lower=0)}, index=d.index)
+    y.loc[y.index.isin(YATIRIM_ISLETMEDE), ["yat_oran", "eksik_yat"]] = [np.nan, 0]
+    return y
 
 
 if __name__ == "__main__":
@@ -88,12 +93,8 @@ if __name__ == "__main__":
         yaz(Path(sys.argv[1]))
     import katman_excel
     d = katman_excel.veri()
-    y = hesapla().reindex(d.index)
     g = pd.read_csv(HAM / "denetci.csv", index_col="kod")
-    print("ölçülen", int(y.yat_oran.notna().sum()), "| yatırımı yıpranmanın yarısından az", int((y.yat_oran < .5).sum()), "| denetçi raporu okunan", int(g.okundu.sum()), "| çekinceli", " ".join(g[g.gorus.notna()].index))
-    a = d[d.k1 | d.k2]
-    a = a[[katman_excel.sonuc(x) <= 3 for _, x in a.iterrows()]]
-    for k, x in a.iterrows():
-        e = y.eksik_yat[k]
-        f = lambda v, r: v / x.fiyat - e / r / x.pay_mn / x.fiyat
-        print(f"{k:6s} yatırım/yıpranma {y.yat_oran[k]:5.2f}  eksik {e:7.1f}  nakit/fiyat {x.nd_n / x.fiyat:5.2f} {x.nd_k / x.fiyat:5.2f}  yıpranma kadar yatırsa {f(x.nd_n, .07):5.2f} {f(x.nd_k, .10):5.2f}  {g.gorus.get(k) if g.okundu.get(k) else 'görüş sayfası okunamadı'}")
+    print("ölçülen", int(d.yat_oran.notna().sum()), "| yatırımı yıpranmanın yarısından az", int((d.yat_oran < .5).sum()), "| denetçi raporu okunan", int(g.okundu.sum()), "| çekinceli", " ".join(g[g.gorus.notna()].index))
+    a = d[(d.k1 | d.k2) & (d.nd_n / d.fiyat >= 1)]
+    ek = a.eksik_yat.fillna(0) / .10 / a.pay_mn
+    print(pd.DataFrame({"yatırım/yıpranma": a.yat_oran, "eksik": a.eksik_yat, "nakit/fiyat": a.nd_n / a.fiyat, "kötü, önce": (a.nd_k + ek) / a.fiyat, "kötü": a.nd_k / a.fiyat, "denetçi": a.denetci}).round(2).to_string())

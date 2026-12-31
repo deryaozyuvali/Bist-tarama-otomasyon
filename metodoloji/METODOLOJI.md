@@ -63,7 +63,7 @@ Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da ekleme
 | 6.1 | UYARI (perakende) | Eksi işletme sermayesiyle çalışan şirketin reel satışı küçülüyor: aldığı vade geri ödenir | Fikir [Y], ölçü [B] |
 | 6.2 | UYARI (perakende) | Marjda 1 puan düşüş, kira sonrası FAVÖK'ün yarısından fazlasını götürüyor | Fikir [Y], ölçü [B] |
 | 6.3 | SORU (perakende) | Nakdin ne kadarı işletme sermayesinden: %30-40 olağan, üstünde kâr değil vade besliyor | [Y] |
-| 6.4 | SORU | Üç yılın duran varlık yatırımı, yıpranmanın (kira hariç amortisman) yarısından az: serbest nakit geçici olarak yüksek olabilir | Fikir [Y, gıda perakende #4], ölçü ve bütün sektörlere yayma [B] |
+| 6.4 | PUAN | Karamsar nakit değerinde şirket en az yıprandığı kadar yatırım yapmış sayılır: üç yılın yatırımı yıpranmadan (kira hariç amortisman) azsa fark nakitten düşülür (kullanıcı, 31.12.2026). Yatırımı yıpranmanın yarısından az olana ayrıca not düşülür | Fikir [Y, gıda perakende #4], ölçü ve bütün sektörlere yayma [B] |
 | 6.5 | SORU (perakende) | Marj nasıl arttı: fiyat artırarak, tedarikçiyi sıkıştırarak mı (kısa ömürlü), maliyet ve verimlilikle mi (kalıcı) | [Y] |
 | 6.6 | SORU (perakende) | "Tedarikçimize yatırım yaptık" ya da "mağaza optimizasyonu" sözü geçiyor mu: ilki kısalan vade, ikincisi zarar eden mağaza demek olabilir | [Y] |
 | 7.1 | UYARI | Son 5 yılın ikisinde ya da daha çoğunda bedelli sermaye artırımı | Fikir [Y], eşik [B] |
@@ -72,7 +72,7 @@ Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da ekleme
 | 7.4 | SORU | Bedellinin parası nereye gitti: yatırım mı, ortağın avansının mahsubu mu | [Y] |
 | 7.5 | UYARI | Döviz açığı bir yıllık FAVÖK'ten ve aktifin %5'inden büyük, yurt dışı satışı yarıdan az ya da bilinmiyor | Fikir [Y], ölçü [B] |
 | 8.1 | İLKE | Her hisse için tek sayfa: neden aldım, hangi rakam bozulursa yanılmışım | [Y] |
-| 8.2 | UYARI (eldeki hissede) | Çeyreklik reel FAVÖK üst üste ikinci kez geçen yılın altında: gerekçe yeniden sınanır, düşerken ekleme yapılmaz. Ölçü: iki çeyreğin ikisi de en az %20 düşük | Fikir [Y], ölçü [B] |
+| 8.2 | UYARI (eldeki hissede) | Çeyreklik reel FAVÖK geçen yılın en az %20 altında. İlk kötü çeyrek: gerekçe yeniden sınanır, duruyorsa ekleme yapılabilir. Üst üste ikinci: ekleme yapılmaz, işin düzeldiği ilk çeyrek beklenir. Yalnız fiyatın düşmesi bu kurala girmez (kullanıcı, 31.12.2026) | Fikir [Y], ölçü [B], orta yol karar |
 | 8.3 | İLKE | Sabır, vadeye göre baştan yazılır: bir yıllık alımda bir-iki kötü çeyrek yeter, uzun vadelide yetmez. Aynı ölçü almayı beklerken de işler: iyi haberler birikince listeye alınır | [Y] |
 | 9.1 | PUAN | Güvenlik payı = değer / fiyat, kötü senaryoyla (Ke %10, büyüme 0) 1'in, normal senaryoyla 1,5'in üstünde. Temettü yöntemi uymayan şirkette değer, normal yılın serbest nakdinden: üç yıl ortalaması / %7; kötüde ortalama ile son yılın küçüğü / %10, büyüme yok | Fikir [Y], ölçü ve nakit yöntemi [B] |
 | 9.2 | İLKE | Tek başına düşük çarpan güvenlik payı değildir | [Y + B] |
@@ -157,9 +157,9 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **2.3'e etkisi:** Perakendecide ödenen faizin içinde vade farkı ve kira var; faiz karşılama uyarısı orada tek başına kullanılmaz.
 - **Yazardan, sonradan eklenen:** Yatırım satışın %2-3'ü olağan. İyi bir mağaza parasını yaklaşık 2,5 yılda çıkarır. Çok hızlı büyüyenin sonradan mağaza kapatma ihtimali yüksek. Büyüyemeyen perakendeci borçlanır, düşüş hızlı olur.
   Oturmuş büyük zincirde marj ortalamasına döner (sınanmadı). Fiyatı BIM belirler. Pazar doydukça ayıran şey verimlilik yatırımı olacak. "Şimdi al sonra öde" büyürse tahsilat süresini uzatabilir.
-- **6.4'ün sonucu:** `temel/bakim_yatirimi.py`, KAP tablolarından. Ölçülen 439 şirketin 80'inde üç yılın yatırımı yıpranmanın yarısından az. Güvenlik payı olanlardan BAKAB (0,41), BRKSN (0,42), AYDEM (0,18).
-  Yıpranma kadar yatırım yapsalardı nakit değeri / fiyat, normal ve kötü: BAKAB 1,10 ve 0,77 (şimdi 3,13 ve 2,19); BRKSN 0,84 ve 0,67 (1,80 ve 1,34); AYDEM 0,85 ve eksi (4,61 ve 1,71).
-  AYDEM'de amortisman yeniden değerlenmiş santrallerden geliyor, gerçek ihtiyaç daha az olabilir. ARASE'nin oranı yanıltıcı: şebeke yatırımını işletme bölümüne yazıyor, serbest nakdinden zaten düşülmüş.
+- **6.4'ün sonucu:** `temel/bakim_yatirimi.py`; 2024 ve 2025 KAP tablolarından, son 12 ay düzeltilmiş rakamdan. Ölçülen 441 şirketin 74'ünde üç yılın yatırımı yıpranmanın yarısından az. Güvenlik payını kaybedenler: BAKAB (oran 0,42; karamsar değer / fiyat 2,19'dan 0,78'e),
+  BRKSN (0,42; 1,34'ten 0,67'ye), AYDEM (0,18; 1,71'den eksiye). Normal değer değişmedi. Tablosu olmayanda yalnız son 12 ay kullanılır.
+  AYDEM'de amortisman yeniden değerlenmiş santrallerden geliyor, gerçek ihtiyaç daha az olabilir. ARASE kural dışında: şebeke yatırımını işletme bölümüne yazıyor, serbest nakdinden zaten düşülmüş.
 
 ### Katman 7: Sermaye yapısı (6-27 Haziran 2026, dört yazı) ve döviz borcu notu (tarih yok)
 
@@ -177,7 +177,7 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **Özü:** Fikir veriyle güncellenir; kötü haber fiyata yavaş girer.
 - **Hesap:** `temel/bayes.py`, veri `temel/ham/bayes/` (639 şirketin çeyreklik FAVÖK'ü, sekiz dönem).
 - **BIST sonucu:** Yön doğru, etki küçük. Çeyreklik reel FAVÖK'ü yarıdan çok düşen, sonraki iki dönemde piyasanın 4,3 puan gerisinde kaldı. İlk kötü çeyrek −1,4 puan, üst üste ikinci −4,2; ikinciden sonra üçüncünün de kötü gelme ihtimali %73. Üst üste iki iyi çeyrek +5,1.
-- **Yazarla ayrıldığımız yer:** Yazar uzun vadeli alımda kötü bir-iki çeyreği ekleme fırsatı da sayıyor; 8.2 "düşerken ekleme yapılmaz" diyor. Kastedilen fiyatın değil işin düşmesi.
+- **Yazarla ayrıldığımız yer:** Yazar uzun vadeli alımda kötü bir-iki çeyreği ekleme fırsatı da sayıyor. Karar orta yol (8.2): ilkinde olabilir, ikincisinden sonra düzelme beklenir. Söz konusu olan fiyatın değil işin düşmesi.
 - **BIST sonucu, bir yıl tutunca:** Ekleme ilk kötü çeyrekten sonra yapılsaydı piyasayla aynı (−0,5 puan); ikinciden sonra −4,9; net borcu yoksa −2,1, net borçluysa −8,4. İki kötüden sonra düzelen ilk çeyrek beklenseydi +3,5. Farklar küçük, süre bir yıl: çok yıllık vade sınanamadı.
 
 ### Katman 9: Güvenlik marjı (19 Mayıs 2026)
@@ -243,7 +243,7 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **BIST sonucu, asıl kazanç:** Üç yılın serbest nakdi artı olan 176 şirketin 64'ünde (%36) hissedara kalan eksi. Net borcu FAVÖK'ün 4 katını aşanlarda bu %65, net nakitlilerde %21.
 - **BIST sonucu, getiri:** İki yılda ayırma gücü zayıf: 2024 sonunda en yüksek verimli dörtte bir reel -%62, en düşük -%65; sıra korelasyonu 0,10 (serbest nakitte 0,02). %75'ten çok kaybedenler %18'e %30. 2023 verimiyle 2024 getirisi: en düşük -%20, en yüksek -%2.
 - **BIST sonucu, "borçlanıp temettü ödemezler":** Tutmuyor. Dağıttığı, FAVÖK'ünün %10'unu geçen 71 şirketin 48'inde hissedara kalan dağıtılana yetmemiş, 35'i net borçlu (FROTO 0,90, BRISA 0,61, DOAS 0,23, TTRAK 0,18; AKSA, SISE, TOASO, ENJSA eksi).
-- **Listeye etkisi:** Güvenlik payı olanlar 18'den 10'a, 1.2 kararıyla FROTO da çıkınca 9'a indi: NTGAZ (temettüyle); ARASE, MACKO, MERIT, PCILT, BAKAB, BRKSN, YUNSA, AYDEM (nakitle). Düşen sekizi: MAVI, SOKM, LOGO, BRISA, BIZIM, SILVR, SNICA, KARSN. MERIT'in değeri iştirak ve yatırımlarından.
+- **Listeye etkisi:** Güvenlik payı olanlar 18'den 10'a, 1.2 kararıyla FROTO da çıkınca 9'a indi (6.4 kararıyla sonra 6'ya: BAKAB, BRKSN, AYDEM de çıktı): NTGAZ (temettüyle); ARASE, MACKO, MERIT, PCILT, BAKAB, BRKSN, YUNSA, AYDEM (nakitle). Düşen sekizi: MAVI, SOKM, LOGO, BRISA, BIZIM, SILVR, SNICA, KARSN. MERIT'in değeri iştirak ve yatırımlarından.
 - **Sınır:** Şirket alımı, uzun vadeli fona giden para, yeni mağaza kiraları ve kur farkı da net borcu değiştirir; hızlı büyüyen şirketi cezalandırır (MAVI, SOKM). Dövizle rapor edenlerde ölçülmedi (CLEBI), onlarda yalnız ilk yol var.
 
 ## Yazılarla karşılaştırma (31.12.2026)
@@ -279,5 +279,5 @@ Bize metin olarak gelmeyenler: yazıların tablo, grafik ve resimleri (Gordon ç
 | Katman 13 ile 2: düşen fiyat | **Karar (31.12.2026), kullanıcı:** 13.1 uyarı kalır; düşen hissede net borcu olmayan öne alınır |
 | Katman 14 ile 9 (nakit yöntemi) | **Uygulandı, itiraza açık:** eski yöntem net borcu düşüyor ama brüt borcun faizini görmüyordu; iki yolun küçüğü alınıyor |
 | Katman 14 ile 1.2: temettü neyle karşılanmalı | **Karar (31.12.2026), kullanıcı:** faizden sonra kalanla da karşılaştırılır; FROTO ve AKSA temettü listesinden çıktı. Bizim ayrıntımız: kural yalnız net borçluya uygulanıyor, kasasından ödeyene not düşülüyor (NTGAZ 0,98, EGPRO, BASGZ, MAVI, TBORG); herkese uygulansa beşi de çıkardı |
-| Katman 6 ile 9: yatırımını kısan şirketin nakdi | **Açık.** 6.4 şimdilik yalnız not. Öneri: kötü senaryoda yatırım en az yıpranma kadar sayılsın. O zaman BAKAB, BRKSN ve AYDEM güvenlik payını kaybeder, geriye NTGAZ, ARASE, MACKO, MERIT, PCILT, YUNSA kalır |
-| Katman 8: iş kötüyken ekleme (8.2) | **Açık.** Öneri: ilk kötü çeyrekte gerekçe duruyorsa eklenebilir; ikinci kötüden sonra eklenmez, ilk düzelen çeyrek beklenir. %20 tavanı (12.3) her durumda geçerli |
+| Katman 6 ile 9: yatırımını kısan şirketin nakdi | **Karar (31.12.2026), kullanıcı:** karamsar hesapta yatırım en az yıpranma kadar sayılır (6.4). BAKAB, BRKSN ve AYDEM güvenlik payını kaybetti; kalan 6: NTGAZ, ARASE, MACKO, MERIT, PCILT, YUNSA |
+| Katman 8: iş kötüyken ekleme (8.2) | **Karar (31.12.2026), kullanıcı: orta yol.** İlk kötü çeyrekte gerekçe duruyorsa eklenebilir; ikinci kötüden sonra eklenmez, ilk düzelen çeyrek beklenir. %20 tavanı (12.3) her durumda geçerli |
