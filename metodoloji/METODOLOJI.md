@@ -261,9 +261,9 @@ Bize metin olarak gelmeyenler: yazıların tablo, grafik ve resimleri (Gordon ç
 |---|---|
 | Çağkan ve GEM ile ilişki | Sıfırdan kuruluyor; kullanıcı itiraz ederse değişir |
 | Reel Ke | **Karar (31.12.2026): %7**, kullanıcı. Yazarın %42 örneği %25 enflasyonda reel %13,6 eder |
-| Ke ile risksiz getiri | **Gerilim, açık.** Yazar Ke'nin uzun vadeli risksiz getirinin üstünde olmasını istiyor. 10 yıllık tahvil Aralık 2026 sonunda %37,7: reel %7'yi ancak 10 yıllık ortalama enflasyon %28,7 olursa verir, daha düşükse tahvil daha çok kazandırır. %7'nin savunması: bugünkü reel faiz kalıcı değil, uzun vadeli normal oran alınır (yazar da aşırı faiz dönemlerinde bunu öneriyor). Önlem: 1.6a |
+| Ke ile risksiz getiri | **Karar (31.12.2026), kullanıcı: %7 kalır**, tahvil karşılaştırması bilinerek. Gerilim sürüyor: Yazar Ke'nin uzun vadeli risksiz getirinin üstünde olmasını istiyor. 10 yıllık tahvil Aralık 2026 sonunda %37,7: reel %7'yi ancak 10 yıllık ortalama enflasyon %28,7 olursa verir, daha düşükse tahvil daha çok kazandırır. %7'nin savunması: bugünkü reel faiz kalıcı değil, uzun vadeli normal oran alınır (yazar da aşırı faiz dönemlerinde bunu öneriyor). Önlem: 1.6a |
 | Adil değer Excel'i | O çalışma reel %10 kullanıyor; değiştirilmedi |
-| Şirkete göre değişen risk primi (beta) | Açık. Şimdilik herkese aynı Ke |
+| Şirkete göre değişen risk primi (beta) | **Karar (31.12.2026), kullanıcı:** herkese aynı Ke; borç ve öteki riskler uyarı olarak görünür |
 | Katman 1 ile 2: borç | Katman 1 borca bakmıyordu. 2.3 ona uyarı olarak eklendi: "dayanıklı" dörtten FROTO uyarı aldı (net borç / FAVÖK 3,1; faizi 1,9 kat karşılıyor; FAVÖK 2024'e göre −%22). AKSA ve SUNTK da aldı |
 | Katman 1 ile 2: düşen fiyat | Katman 1 yüksek verimi tuzak sayıyor, katman 2 düşen fiyatı fırsat. Çelişki değil: ayıran, nakit akışının bozulup bozulmadığı (2.2) |
 | Borç kuralı eleme mi uyarı mı | **Karar (31.12.2026, şimdilik): her yerde uyarı**, kullanıcı. Öneri düşen hissede elemeydi; yeni bir katman borç konusunu açarsa yeniden bakılır. Katman 7 açtı: ölçülü borcun zararı görülmedi, 3'ün üstü kötü. **Karar (31.12.2026): uyarı kalır**, kullanıcı |
@@ -277,7 +277,7 @@ Bize metin olarak gelmeyenler: yazıların tablo, grafik ve resimleri (Gordon ç
 | Katman 8 ve 11: ne zaman satılır | Çelişki değil, iki ayrı listenin iki kuralı: ana listede gerekçe bozulunca, derin değerde iş düzelince |
 | Katman 12 ile 5 ve 11: kazananı satma | **Karar (31.12.2026), kullanıcı:** %20'yi aşan kısım dağıtılır. Satışı kullanıcı grafikten, elle takip eder. Sistemin işi iki çeyrektir bozulan şirketi haber vermek (8.2, 12.2; Excel'de "Satış için grafiğe bak"). Otomatik teknik kural kurulmaz |
 | Katman 13 ile 2: düşen fiyat | **Karar (31.12.2026), kullanıcı:** 13.1 uyarı kalır; düşen hissede net borcu olmayan öne alınır |
-| Katman 14 ile 9 (nakit yöntemi) | **Uygulandı, itiraza açık:** eski yöntem net borcu düşüyor ama brüt borcun faizini görmüyordu; iki yolun küçüğü alınıyor |
+| Katman 14 ile 9 (nakit yöntemi) | **Karar (31.12.2026), kullanıcı: kalır.** eski yöntem net borcu düşüyor ama brüt borcun faizini görmüyordu; iki yolun küçüğü alınıyor |
 | Katman 14 ile 1.2: temettü neyle karşılanmalı | **Karar (31.12.2026), kullanıcı:** faizden sonra kalanla da karşılaştırılır; FROTO ve AKSA temettü listesinden çıktı. Bizim ayrıntımız: kural yalnız net borçluya uygulanıyor, kasasından ödeyene not düşülüyor (NTGAZ 0,98, EGPRO, BASGZ, MAVI, TBORG); herkese uygulansa beşi de çıkardı |
 | Katman 6 ile 9: yatırımını kısan şirketin nakdi | **Karar (31.12.2026), kullanıcı:** karamsar hesapta yatırım en az yıpranma kadar sayılır (6.4). BAKAB, BRKSN ve AYDEM güvenlik payını kaybetti; kalan 6: NTGAZ, ARASE, MACKO, MERIT, PCILT, YUNSA |
 | Katman 8: iş kötüyken ekleme (8.2) | **Karar (31.12.2026), kullanıcı: orta yol.** İlk kötü çeyrekte gerekçe duruyorsa eklenebilir; ikinci kötüden sonra eklenmez, ilk düzelen çeyrek beklenir. %20 tavanı (12.3) her durumda geçerli |
