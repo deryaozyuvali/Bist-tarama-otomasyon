@@ -4,7 +4,7 @@
 
 1. Fiyat bozuldu : son iki yılın reel getirisi (temettü ve bölünmeye göre düzeltilmiş kapanış, TÜFE'den arındırılmış) eksi `dusus` ya da kötüsü
 2. İş sağlam     : son 12 ay FAVÖK'ü reel olarak 2024'ün en az %90'ı ve serbest nakit akışı artı
-3. Zorla satış yok: net borç / FAVÖK en çok 2; kısa vadeli finansal borç, nakit + serbest nakit akışından küçük; FAVÖK / ödenen faiz en az 3
+3. Borç uyarısı (elemez; kullanıcının kararı), şunlardan biri tutmazsa: net borç / FAVÖK en çok 2; kısa vadeli finansal borç, nakit + serbest nakit akışından küçük; FAVÖK / ödenen faiz en az 3
 Eşikler bizim. Girdi: temel/ham/fiyat_varlik/girdi.csv (Evo; p24 31.12.2024, p26 30.12.2026 kapanışı; f24, f25 yıllık, f259 ve f26 son 12 ay
 FAVÖK, 2026/9 alım gücüyle TL; dövizle rapor edenlerin eski TL rakamı enflasyona göre taşınmadığından onlarda fd24, fd26: kendi parası), temel/ham/bilanco.csv ve nakit.csv (son bilanço), serbest nakit akışı cagkan_tarama.tara() (banka, sigorta,
 finans, holding dışarıda; GYO da burada çıkarılır). FAVÖK'ü Evo'da amortismansız olan beş şirket (AMORTISMANSIZ) sayılmaz.
@@ -37,6 +37,8 @@ def hesapla():
     d["kv_karsilik"] = (d.nakit.fillna(0) + d.fcf.clip(lower=0)) - d.kv_fin_borc.fillna(0)
     d["faiz_kat"] = d.f26 / -d.odenen_faiz.where(d.odenen_faiz < 0)
     d["dayanir"] = (d.borc_favok <= 2) & (d.kv_karsilik >= 0) & ((d.faiz_kat >= 3) | d.faiz_kat.isna())
+    d["borc_uyarisi"] = [", ".join(ad for ad, var in (("borç yüksek", not b <= 2), ("kısa vade karşılıksız", k < 0), ("faiz ağır", f < 3)) if var)
+                         for b, k, f in zip(d.borc_favok, d.kv_karsilik, d.faiz_kat)]
     return d
 
 
@@ -48,13 +50,12 @@ def main():
     dus = d[d.getiri <= -a.dusus]
     print("sınanan", len(d), "| ortanca iki yıllık reel getiri", round(d.getiri.median(), 3), "| reel kaybettiren", int((d.getiri < 0).sum()))
     print(f"fiyatı reel %{a.dusus * 100:.0f} ve fazla düşen", len(dus), "| FAVÖK'ü de bozulan ya da nakit üretmeyen", int((~dus.is_saglam).sum()),
-          "| işi sağlam", int(dus.is_saglam.sum()), "| işi sağlam ama borcu dayanıksız", int((dus.is_saglam & ~dus.dayanir).sum()),
-          "| üçünü de geçen", int((dus.is_saglam & dus.dayanir).sum()))
-    s = ["sektor", "getiri", "favok_deg", "borc_favok", "faiz_kat", "bedelli_5y"]
+          "| işi sağlam", int(dus.is_saglam.sum()), "| bunlarda borç uyarısı olan", int((dus.is_saglam & ~dus.dayanir).sum()),
+          "| borç uyarısı olmayan", int((dus.is_saglam & dus.dayanir).sum()))
+    s = ["sektor", "getiri", "favok_deg", "borc_favok", "faiz_kat", "borc_uyarisi", "bedelli_5y"]
     pd.set_option("display.width", 200)
     pd.set_option("display.max_rows", 200)
-    print("\nÜçünü de geçenler\n", dus[dus.is_saglam & dus.dayanir].sort_values("getiri")[s].round(2).to_string())
-    print("\nİşi sağlam, borcu dayanıksız\n", dus[dus.is_saglam & ~dus.dayanir].sort_values("getiri")[s].round(2).to_string())
+    print("\nFiyatı bozulan, işi sağlam (önce uyarısızlar)\n", dus[dus.is_saglam].sort_values(["dayanir", "getiri"], ascending=[False, True])[s].round(2).to_string())
 
 
 if __name__ == "__main__":

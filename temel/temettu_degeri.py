@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 import cagkan_tarama
+import fiyat_varlik
 
 GIRDI = Path(__file__).resolve().parent / "ham/temettu/girdi.csv"
 # 2026/12: 2025 sonu x 1,30 (kullanıcının 2026 enflasyon beklentisi); aradaki aylar oransal
@@ -64,6 +65,7 @@ def main():
     a = a.parse_args()
     d = hesapla(a.ke, a.g_tavan)
     d["deger_fiyat_10"] = hesapla(0.10, a.g_tavan).deger_fiyat   # dayanıklılık: reel %10 istense de fiyatın üstünde mi
+    d["borc_uyarisi"] = fiyat_varlik.hesapla().borc_uyarisi   # katman 2, kural 2.3: elemez
     print("finans dışı, 2024'ten beri ödeyen:", len(d))
     q = d[d.d26 > 0]
     adim = [("2026'da ödeyen", q)]
@@ -76,7 +78,7 @@ def main():
         q = yeni
     for ad, x in adim:
         print(f"{len(x):4d}  {ad}")
-    s = ["sektor", "pb", "verim", "verim_n", "yil", "dagitim", "roe_ort", "roe_son", "g", "g_fiyat", "deger_fiyat", "deger_fiyat_10"]
+    s = ["sektor", "pb", "verim", "verim_n", "yil", "dagitim", "roe_ort", "roe_son", "g", "g_fiyat", "deger_fiyat", "deger_fiyat_10", "borc_uyarisi"]
     pd.set_option("display.width", 220)
     pd.set_option("display.max_rows", 300)
     print("\nTemettüsü kâr ve nakitle karşılananlar, değer/fiyat sırasıyla")

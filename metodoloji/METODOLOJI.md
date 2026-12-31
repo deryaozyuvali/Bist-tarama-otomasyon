@@ -4,7 +4,7 @@ Okunan yazılardan katman katman kuruluyor. Her yazı bir katman. Yazıların me
 cümlelerimizle kurallar, kaynağı ve verilen kararlar yazılır. Sıfırdan kuruluyor: Çağkan ve GEM çalışmaları kural kaynağı değil,
 sonradan karşılaştırma için. Onların hazır verisi kullanılır.
 
-Kural türleri: **ELEME** (geçemeyen çıkar) · **PUAN** (sıralar) · **SORU** (elle bakılır) · **İLKE** (düşünme biçimi)
+Kural türleri: **ELEME** (geçemeyen çıkar) · **PUAN** (sıralar) · **UYARI** (elemez, yanına yazılır) · **SORU** (elle bakılır) · **İLKE** (düşünme biçimi)
 Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da eklememiz
 
 ## Zihniyet
@@ -33,7 +33,7 @@ Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da ekleme
 | 1.9 | İLKE | Özkaynak kârlılığı Ke'nin altındaysa kârı şirkette tutmak değer yakar: o şirkette büyüme artı değil eksidir | Formülün sonucu [B] |
 | 2.1 | PUAN | Fiyat bozulması: iki yıllık reel getiri eksi %40 ya da kötüsü | Fikir [Y], ölçü [B] |
 | 2.2 | ELEME (düşen hissede) | İş sağlam: son 12 ay FAVÖK'ü 2024'ün reel olarak en az %90'ı, serbest nakit akışı artı (dövizle rapor edende kendi parasıyla) | Fikir [Y], ölçü [B] |
-| 2.3 | ELEME (düşen hissede), ötekilerde bayrak | Şirket zorla satışa düşmez: net borç / FAVÖK ≤ 2; kısa vadeli finansal borç ≤ nakit + serbest nakit; FAVÖK / ödenen faiz ≥ 3 | Fikir [Y], ölçü [B] |
+| 2.3 | UYARI (hiçbir yerde elemez) | Şirket zorla satışa düşmez: net borç / FAVÖK ≤ 2; kısa vadeli finansal borç ≤ nakit + serbest nakit; FAVÖK / ödenen faiz ≥ 3 | Fikir [Y], ölçü [B] |
 | 2.4 | İLKE | Yatırımcı zorla satışa düşmez: kredili alım yok, yakında lazım olacak para hisseye konmaz | Yazıdaki şartın bizdeki karşılığı [B] |
 | 2.5 | SORU | Satan neden satıyor? Zorunlu satış (kredi kapatma, fon çıkışı, endeksten çıkma) mı, işi bilen biri mi? | [B] |
 | 2.6 | SORU | Hissede vade yok. Fiyatı değere ne yaklaştıracak: temettü, geri alım, borç azalması? | [B] |
@@ -58,7 +58,7 @@ Katman 1 yönteminin uygulanmadığı yerler: kârının çoğunu şirkette tutu
 - **Kaynak:** Kısa yazı (İngilizce); yazar adı ve tarihi bekleniyor.
 - **Hesap:** `python3 temel/fiyat_varlik.py [--dusus 0.40]`, veri `temel/ham/fiyat_varlik/girdi.csv` (31.12.2024 - 30.12.2026).
 - **BIST sonucu:** 377 şirketin (finans, holding, GYO dışı) ortanca iki yıllık reel getirisi −%63. Reel %40 ve fazla düşen 297 şirketin 239'unda
-  iş de bozulmuş ya da nakit yok, 58'inde iş sağlam, bunların 21'inde borç da dayanıklı. İşi sağlam oranı düşenlerde %20, ötekilerde %41.
+  iş de bozulmuş ya da nakit yok, 58'inde iş sağlam, bunların 21'inde borç uyarısı yok, 37'sinde var. İşi sağlam oranı düşenlerde %20, ötekilerde %41.
 - **Sınırı:** Yazının varlığı vadeli kredi: vadesinde anapara döner. Hissede böyle bir gün yok (2.6). Yazı ayrıca ayakta kalanın hikâyesi;
   aynı işi yapıp satmaya zorlananlar anlatılmıyor.
 - **Eksik:** Geçmişte bu kuralın kazandırıp kazandırmadığı sınanmadı. Perakendecide ödenen faizin içinde kira ve vade farkı olabilir
@@ -73,6 +73,6 @@ Katman 1 yönteminin uygulanmadığı yerler: kârının çoğunu şirkette tutu
 | Ke ile risksiz getiri | **Gerilim, açık.** Yazar Ke'nin uzun vadeli risksiz getirinin üstünde olmasını istiyor. 10 yıllık tahvil Aralık 2026 sonunda %37,7: reel %7'yi ancak 10 yıllık ortalama enflasyon %28,7 olursa verir, daha düşükse tahvil daha çok kazandırır. %7'nin savunması: bugünkü reel faiz kalıcı değil, uzun vadeli normal oran alınır (yazar da aşırı faiz dönemlerinde bunu öneriyor). Önlem: 1.6a |
 | Adil değer Excel'i | O çalışma reel %10 kullanıyor; değiştirilmedi |
 | Şirkete göre değişen risk primi (beta) | Açık. Şimdilik herkese aynı Ke |
-| Katman 1 ile 2: borç | Katman 1 borca bakmıyordu. 2.3 ona bayrak olarak eklendi: "dayanıklı" dörtten FROTO kaldı (net borç / FAVÖK 3,1; faizi 1,9 kat karşılıyor; FAVÖK 2024'e göre −%22). AKSA ve SUNTK da kaldı |
+| Katman 1 ile 2: borç | Katman 1 borca bakmıyordu. 2.3 ona uyarı olarak eklendi: "dayanıklı" dörtten FROTO uyarı aldı (net borç / FAVÖK 3,1; faizi 1,9 kat karşılıyor; FAVÖK 2024'e göre −%22). AKSA ve SUNTK da aldı |
 | Katman 1 ile 2: düşen fiyat | Katman 1 yüksek verimi tuzak sayıyor, katman 2 düşen fiyatı fırsat. Çelişki değil: ayıran, nakit akışının bozulup bozulmadığı (2.2) |
-| Borç kuralı eleme mi bayrak mı | Açık. Düşen hissede eleme, ötekilerde bayrak önerildi; kullanıcı onaylamadı |
+| Borç kuralı eleme mi uyarı mı | **Karar (31.12.2026, şimdilik): her yerde uyarı**, kullanıcı. Öneri düşen hissede elemeydi; yeni bir katman borç konusunu açarsa yeniden bakılır |
