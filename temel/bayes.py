@@ -46,6 +46,21 @@ def main():
     e = t.assign(kotu=t.d <= -.2, iyi=t.d >= .2)
     print("\ndönem dönem: kötü ve iyi çeyreğin ardından fark (ortanca)\n", pd.DataFrame({"kötü": e[e.kotu].groupby("donem").r.median(), "iyi": e[e.iyi].groupby("donem").r.median()}).round(3).T.to_string())
 
+    uzun(t)
+
+
+def uzun(t):
+    """Kural 8.2 ve 8.3: kötü çeyrekten sonra eklenip yaklaşık bir yıl (dört dönem) tutulsaydı; fark aynı dönemin hisse ortancasından"""
+    p = pd.read_csv(HAM / "bayes/fiyat.csv", index_col="kod")
+    n24 = pd.read_csv(HAM / "hissedar_nakdi/akim.csv", index_col="kod").n24
+    f, D = list(p.columns), [x[0] for x in DONEM]
+    t = t.drop(columns="grup").reset_index(names="kod")
+    t["yil"] = [p[f[D.index(d) + 4]].get(k) / p[f[D.index(d)]].get(k) - 1 if D.index(d) + 4 < len(f) else np.nan for k, d in zip(t.kod, t.donem)]
+    t["yil"] -= t.groupby("donem").yil.transform("median")
+    n, kotu, once = t.kod.map(n24), t.d <= -.2, t.onceki <= -.2
+    g = {"ilk kötü": kotu & (t.onceki > -.2), "ikinci kötü": kotu & once, "ikinci kötü, net borcu yok": kotu & once & (n <= 0), "ikinci kötü, net borçlu": kotu & once & (n > 0), "kötüden sonra düzelen": (t.d >= 0) & once}
+    print("\nbir yıl tutulsa\n", pd.DataFrame({k: {"n": t[m].yil.notna().sum(), "fark": t[m].yil.median(), "geride kalan": (t[m].yil.dropna() < 0).mean()} for k, m in g.items()}).T.round(3).to_string())
+
 
 if __name__ == "__main__":
     main()

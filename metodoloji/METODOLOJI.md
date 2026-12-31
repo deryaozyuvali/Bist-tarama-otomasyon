@@ -177,7 +177,8 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **Özü:** Fikir veriyle güncellenir; kötü haber fiyata yavaş girer.
 - **Hesap:** `temel/bayes.py`, veri `temel/ham/bayes/` (639 şirketin çeyreklik FAVÖK'ü, sekiz dönem).
 - **BIST sonucu:** Yön doğru, etki küçük. Çeyreklik reel FAVÖK'ü yarıdan çok düşen, sonraki iki dönemde piyasanın 4,3 puan gerisinde kaldı. İlk kötü çeyrek −1,4 puan, üst üste ikinci −4,2; ikinciden sonra üçüncünün de kötü gelme ihtimali %73. Üst üste iki iyi çeyrek +5,1.
-- **Yazarla ayrıldığımız yer:** Yazar uzun vadeli alımda kötü bir-iki çeyreği ekleme fırsatı da sayıyor. 8.2 "düşerken ekleme yapılmaz" diyor, çünkü BIST'te ikinci kötü çeyrekten sonra düşüş sürdü.
+- **Yazarla ayrıldığımız yer:** Yazar uzun vadeli alımda kötü bir-iki çeyreği ekleme fırsatı da sayıyor; 8.2 "düşerken ekleme yapılmaz" diyor. Kastedilen fiyatın değil işin düşmesi.
+- **BIST sonucu, bir yıl tutunca:** Ekleme ilk kötü çeyrekten sonra yapılsaydı piyasayla aynı (−0,5 puan); ikinciden sonra −4,9; net borcu yoksa −2,1, net borçluysa −8,4. İki kötüden sonra düzelen ilk çeyrek beklenseydi +3,5. Farklar küçük, süre bir yıl: çok yıllık vade sınanamadı.
 
 ### Katman 9: Güvenlik marjı (19 Mayıs 2026)
 
@@ -279,3 +280,4 @@ Bize metin olarak gelmeyenler: yazıların tablo, grafik ve resimleri (Gordon ç
 | Katman 14 ile 9 (nakit yöntemi) | **Uygulandı, itiraza açık:** eski yöntem net borcu düşüyor ama brüt borcun faizini görmüyordu; iki yolun küçüğü alınıyor |
 | Katman 14 ile 1.2: temettü neyle karşılanmalı | **Karar (31.12.2026), kullanıcı:** faizden sonra kalanla da karşılaştırılır; FROTO ve AKSA temettü listesinden çıktı. Bizim ayrıntımız: kural yalnız net borçluya uygulanıyor, kasasından ödeyene not düşülüyor (NTGAZ 0,98, EGPRO, BASGZ, MAVI, TBORG); herkese uygulansa beşi de çıkardı |
 | Katman 6 ile 9: yatırımını kısan şirketin nakdi | **Açık.** 6.4 şimdilik yalnız not. Öneri: kötü senaryoda yatırım en az yıpranma kadar sayılsın. O zaman BAKAB, BRKSN ve AYDEM güvenlik payını kaybeder, geriye NTGAZ, ARASE, MACKO, MERIT, PCILT, YUNSA kalır |
+| Katman 8: iş kötüyken ekleme (8.2) | **Açık.** Öneri: ilk kötü çeyrekte gerekçe duruyorsa eklenebilir; ikinci kötüden sonra eklenmez, ilk düzelen çeyrek beklenir. %20 tavanı (12.3) her durumda geçerli |
