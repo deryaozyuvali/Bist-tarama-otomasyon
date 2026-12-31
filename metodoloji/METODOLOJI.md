@@ -45,8 +45,8 @@ Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da ekleme
 | 1.8 | SORU | Kâr artıyor mu, eriyor mu? Eriyen kârda sabit büyüme varsayımı tutmaz | [B] |
 | 1.9 | İLKE | Özkaynak kârlılığı Ke'nin altındaysa kârı şirkette tutmak değer yakar: o şirkette büyüme artı değil eksidir | Formülün sonucu [B] |
 | 1.10 | SORU | Hisse başı temettünün geçmiş artış hızı, hesaptaki g ile uyuşuyor mu; temettüsü zikzak çizende bu formül kullanılmaz | [Y] |
-| 2.1 | PUAN | Fiyat bozulması: iki yıllık reel getiri eksi %40 ya da kötüsü | Fikir [Y], ölçü [B] |
-| 2.2 | ELEME (düşen hissede) | İş sağlam: son 12 ay FAVÖK'ü 2024'ün reel olarak en az %90'ı, serbest nakit akışı artı (dövizle rapor edende kendi parasıyla) | Fikir [Y], ölçü [B] |
+| 2.1 | PUAN (giriş şartı değil; kullanıcı, 31.12.2026) | Fiyat bozulması: iki yıllık reel getiri eksi %40 ya da kötüsü | Fikir [Y], ölçü [B] |
+| 2.2 | AYIRMA (ana listede elemez, gruplar; kullanıcı, 31.12.2026) | İş sağlam: son 12 ay FAVÖK'ü 2024'ün reel olarak en az %90'ı, serbest nakit akışı artı (dövizle rapor edende kendi parasıyla) | Fikir [Y], ölçü [B] |
 | 2.3 | UYARI (hiçbir yerde elemez) | Şirket zorla satışa düşmez: net borç / FAVÖK ≤ 2; kısa vadeli finansal borç ≤ nakit + serbest nakit; FAVÖK / ödenen faiz ≥ 3 | Fikir [Y], ölçü [B] |
 | 2.4 | İLKE | Yatırımcı zorla satışa düşmez: kredili alım yok, yakında lazım olacak para hisseye konmaz | Yazıdaki şartın bizdeki karşılığı [B] |
 | 2.5 | SORU | Satan neden satıyor? Zorunlu satış (kredi kapatma, fon çıkışı, endeksten çıkma) mı, işi bilen biri mi? | [B] |
@@ -253,7 +253,7 @@ Bize metin olarak gelmeyenler: yazıların tablo, grafik ve resimleri (Gordon ç
 
 ## Excel
 
-`python3 temel/katman_excel.py` -> `results/temel/2026-12-31/Katmanli_Hisse_Secimi.xlsx`: Ana liste, Nakdi eksi olanlar, Derin değer, Bütün şirketler, Kurallar. Öteki Excel'lerden ayrı durur (kullanıcının kararı).
+`python3 temel/katman_excel.py` -> `results/temel/2026-12-31/Katmanli_Hisse_Secimi.xlsx`: Ana liste, Ucuz çıkmayanlar, Nakdi eksi olanlar, Derin değer, Bütün şirketler, Kurallar. Öteki Excel'lerden ayrı durur (kullanıcının kararı).
 
 ## Kararlar ve çelişkiler
 
@@ -281,3 +281,5 @@ Bize metin olarak gelmeyenler: yazıların tablo, grafik ve resimleri (Gordon ç
 | Katman 14 ile 1.2: temettü neyle karşılanmalı | **Karar (31.12.2026), kullanıcı:** faizden sonra kalanla da karşılaştırılır; FROTO ve AKSA temettü listesinden çıktı. Bizim ayrıntımız: kural yalnız net borçluya uygulanıyor, kasasından ödeyene not düşülüyor (NTGAZ 0,98, EGPRO, BASGZ, MAVI, TBORG); herkese uygulansa beşi de çıkardı |
 | Katman 6 ile 9: yatırımını kısan şirketin nakdi | **Karar (31.12.2026), kullanıcı:** karamsar hesapta yatırım en az yıpranma kadar sayılır (6.4). BAKAB, BRKSN ve AYDEM güvenlik payını kaybetti; kalan 6: NTGAZ, ARASE, MACKO, MERIT, PCILT, YUNSA |
 | Katman 8: iş kötüyken ekleme (8.2) | **Karar (31.12.2026), kullanıcı: orta yol.** İlk kötü çeyrekte gerekçe duruyorsa eklenebilir; ikinci kötüden sonra eklenmez, ilk düzelen çeyrek beklenir. %20 tavanı (12.3) her durumda geçerli |
+| Giriş kapısı: 2.1 ve 2.2 ana listeye girişi kesiyordu | **Karar (31.12.2026), kullanıcı:** ana liste, güvenlik payı (9.1) olan herkes; ölçü aynı. 2.1 belgede puan olduğu hâlde Excel'de şart yapılmıştı: payı olan 22 şirketin 16'sı görünmüyordu. Üç grup: 1) işi sağlam (7: NTGAZ MERIT PCILT TUPRS YUNSA ARASE MACKO), 2) işi geriliyor (9: AFYON BNTAS ULUUN GSDDE LILAK TEZOL GOKNR PGSUS DYOBY), 3) ayrı incelenmeli: gayrimenkul, kısa geçmiş, eksik FAVÖK (6: AKSGY EDIP AAGYO KRTEK MCARD SSAAT). Kapıdan geçip ucuz çıkmayan 59 şirket ayrı sayfada |
+| Holding adlı işletmeler | Adında holding geçen ama kendi işini yapanlar (DEVA, PETKM, TAVHL, TKFEN) ile holdingler nakit ölçüsüne girmiyor: ucuz olup olmadıkları bilinmiyor. **Açık:** kendi işini yapanlar eklensin mi |
