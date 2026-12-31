@@ -193,3 +193,8 @@ WHERE yil=2026 AND ay=9 AND kalem IN ('Yurt Dışı Satışlar','Yurt İçi Sat�
 WITH g AS (SELECT kod, zaman_utc, LN(kapanis / NULLIF(LAG(kapanis) OVER (PARTITION BY kod ORDER BY zaman_utc), 0)) r FROM mumlar_gunluk_gh WHERE zaman_utc >= '2023-12-28 12:00' AND zaman_utc < '2026-12-30 12:00'
 AND kapanis > 0 AND kod IN (SELECT hisse_senedi_kodu FROM hisse_senetleri)) SELECT kod, ROUND(CAST(STDDEV(CASE WHEN zaman_utc < '2024-12-31 12:00' THEN r END) AS numeric),5) s24,
 ROUND(CAST(STDDEV(CASE WHEN zaman_utc >= '2025-12-31 12:00' THEN r END) AS numeric),5) s26 FROM g GROUP BY kod ORDER BY kod LIMIT 300;
+-- ham/hissedar_nakdi/akim.csv (katman 14): bilançodan 'Net Borç' n23, n24, n25 (ay=12), n259, n26 (ay=9); nakit akışından h = 'Ödenen Temettüler' + pay geri alımı + pay satışı + 'Pay ve Diğer Özkaynağa Dayalı Araçların İhracından
+-- Kaynaklanan Nakit Girişleri', o = 'Ödenen Faiz', a = 'Alınan Faiz' (bütün bölümler); 24 ve 25: try_donemsel (ay=12), 26: 2026/9 try_ttm. Hepsi / 1e6. gecmis.csv: n22 (2022/12), h23 (2023/12), aynı kalemler.
+SELECT hisse_senedi_kodu kod, ROUND(SUM(CASE WHEN yil=2023 AND ay=12 THEN try_donemsel END)/1000000.0,1) n23, ROUND(SUM(CASE WHEN yil=2024 AND ay=12 THEN try_donemsel END)/1000000.0,1) n24,
+ROUND(SUM(CASE WHEN yil=2025 AND ay=9 THEN try_donemsel END)/1000000.0,1) n259, ROUND(SUM(CASE WHEN yil=2025 AND ay=12 THEN try_donemsel END)/1000000.0,1) n25, ROUND(SUM(CASE WHEN yil=2026 AND ay=9 THEN try_donemsel END)/1000000.0,1) n26
+FROM hisse_finansal_tablolari_bilanco_kalemleri WHERE kalem='Net Borç' AND yil>=2023 AND ay IN (9,12) GROUP BY hisse_senedi_kodu ORDER BY hisse_senedi_kodu LIMIT 300;

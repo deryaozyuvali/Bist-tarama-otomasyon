@@ -28,6 +28,7 @@ Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da ekleme
 16. Sağlam şirket ucuzluğu ile hurda ucuzluğu iki ayrı iştir: listesi, payı ve çıkış kuralı ayrı tutulur. [B, katman 11]
 17. Satmak da bir karardır ve bedeli görünmez. Yükseldi diye satılmaz, düştü diye tutulmaz; ikisinde de işe bakılır. [Y + B, katman 12]
 18. Borç, geçen yılın kârıyla değil yarının yenilemesiyle ödenir. Yenileme, şirketin değeri borcun çok üstündeyken kolaydır. [Y, katman 13]
+19. Serbest nakit şirketindir, hissedarın değil. Hissedarınki faiz ödendikten sonra kalandır; borçlanarak gelen para kazanç sayılmaz. [Y, katman 14]
 
 ## Kurallar
 
@@ -78,6 +79,9 @@ Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da ekleme
 | 12.2 | UYARI (eldeki hissede) | Fiyatı yükselmiş ama FAVÖK'ü iki çeyrektir düşen hisse: ilk satış adayı | [B] |
 | 12.3 | İLKE | Tek hissenin ağırlığı büyüyünce fazlası dağıtılır; tavan %20 (öneri, karar bekliyor) | [B] |
 | 13.1 | UYARI | (Piyasa değeri + net borç) / net borç 2'nin altında | Fikir [Y], eşik [B] |
+| 14.1 | PUAN | 9.1'deki nakit değeri iki yoldan bulunur, küçüğü alınır: (a) serbest nakit / getiri - net borç, (b) faizden sonra hissedara kalan / getiri (borç düşülmez, net nakit eklenir) | (b) [Y], küçüğünü almak [B] |
+| 14.2 | UYARI | Üç yılın serbest nakdi artı, faizden sonra hissedara kalanı eksi | Fikir [Y], ölçü [B] |
+| 14.3 | UYARI | Net borçlu şirketin üç yılda ödediği temettü ve geri alım, hissedara kalandan fazla | [B] |
 
 Katman 1 yönteminin uygulanmadığı yerler: kârının çoğunu şirkette tutup hızlı büyüyenler (1.5 yüzünden haksız yere pahalı çıkar), GYO ve holding
 (kâr çoğu kez nakit olmayan değer artışı), banka ve sigorta (enflasyon muhasebesi yok; nominal hesap ister, henüz yapılmadı).
@@ -204,6 +208,20 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
   Yani BIST'te borç / FAVÖK daha iyi ayırdı; değer / borç onun yanına ekleniyor, yerine geçmiyor. FAVÖK'ünün 2 katından çok borçlu olup yastığı da ince olanların %17'si bedelli yaptı, kalın olanların %6'sı.
 - **Bugün:** 247 net borçlu şirketin 77'si 13.1'e takılıyor. Borç / FAVÖK'ü 2'nin altında olduğu hâlde takılanlar: ALVES, BESLR, BIZIM, KOTON, SUWEN, TKNSA.
 
+### Katman 14: Hissedara düşen serbest nakit (jfjgfjk'nin Hatıra Defteri; tarih yok)
+
+- **Özü:** Hisseyi uzun vadede faizden sonra hissedara kalan nakit belirler. Yazar klasik formüldeki net borçlanmayı atıyor: borç alınca zengin olunmaz. Kısa yol: net borçtaki azalış + temettü + geri alım - bedelli.
+  Değer = gelecek yılki tutar / (özsermaye maliyeti - büyüme). Aşırı borçlu şirkette hissedar nakdi yerine serbest nakit ve sermaye maliyeti kullanılmalı.
+- **Not:** Hesapları doğru (120 / 0,20 = 600). Kısa yolda "net borçtaki değişim" azalış olarak okunmalı, artış değil. Vergi: nakit akış tablosundan gidilirse ödenen vergi zaten faizin vergi avantajını içerir, faiz bir daha (1 - vergi) ile çarpılmaz.
+  Örnekteki %20 büyüme enflasyonun altındaysa şirket reel olarak küçülüyordur; biz bu yüzden reel hesaplıyoruz.
+- **Bizim eklediğimiz [B]:** Kısa yol 2026/9 alım gücüyle hesaplanınca kendiliğinden reel faizi düşer: borçlunun borcu, nakitlinin nakdi enflasyonla erir. Nakit değeri artık iki yoldan bulunuyor, küçüğü yazılıyor (14.1).
+- **Hesap:** `temel/hissedar_nakdi.py` (`temel/ham/hissedar_nakdi/`). 2020 ve öncesinin net borcu Evo'da yok, "uzun vadede belirler" iddiası sınanamadı.
+- **BIST sonucu, asıl kazanç:** Üç yılın serbest nakdi artı olan 176 şirketin 64'ünde (%36) hissedara kalan eksi. Net borcu FAVÖK'ün 4 katını aşanlarda bu %65, net nakitlilerde %21.
+- **BIST sonucu, getiri:** İki yılda ayırma gücü zayıf: 2024 sonunda en yüksek verimli dörtte bir reel -%62, en düşük -%65; sıra korelasyonu 0,10 (serbest nakitte 0,02). %75'ten çok kaybedenler %18'e %30. 2023 verimiyle 2024 getirisi: en düşük -%20, en yüksek -%2.
+- **BIST sonucu, "borçlanıp temettü ödemezler":** Tutmuyor. Dağıttığı, FAVÖK'ünün %10'unu geçen 71 şirketin 48'inde hissedara kalan dağıtılana yetmemiş, 35'i net borçlu (FROTO 0,90, BRISA 0,61, DOAS 0,23, TTRAK 0,18; AKSA, SISE, TOASO, ENJSA eksi).
+- **Listeye etkisi:** Güvenlik payı olanlar 18'den 10'a indi: NTGAZ, FROTO (temettüyle); ARASE, MACKO, MERIT, PCILT, BAKAB, BRKSN, YUNSA, AYDEM (nakitle). Düşen sekizi: MAVI, SOKM, LOGO, BRISA, BIZIM, SILVR, SNICA, KARSN. MERIT'in değeri iştirak ve yatırımlarından.
+- **Sınır:** Şirket alımı, uzun vadeli fona giden para, yeni mağaza kiraları ve kur farkı da net borcu değiştirir; hızlı büyüyen şirketi cezalandırır (MAVI, SOKM). Dövizle rapor edenlerde ölçülmedi (CLEBI), onlarda yalnız ilk yol var.
+
 ## Excel
 
 `python3 temel/katman_excel.py` -> `results/temel/2026-12-31/Katmanli_Hisse_Secimi.xlsx`: Ana liste, Nakdi eksi olanlar, Derin değer, Bütün şirketler, Kurallar. Öteki Excel'lerden ayrı durur (kullanıcının kararı).
@@ -230,3 +248,5 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 | Katman 8 ve 11: ne zaman satılır | Çelişki değil, iki ayrı listenin iki kuralı: ana listede gerekçe bozulunca, derin değerde iş düzelince |
 | Katman 12 ile 5 ve 11: kazananı satma | **Açık.** Yazı kazananı hiç satma diyor; BIST'te dağıtmak kazandırdı, katman 11 de düzelince sat diyor. Öneri: 12.1-12.3, yani işi iyi gideni sat değil, yalnız %20'yi aşan kısmını dağıt; derin değer listesi ayrı |
 | Katman 13 ile 2: düşen fiyat | **Açık.** Katman 2 düşen fiyatı fırsat sayıyor, katman 13 aynı düşüşün borcu yenilemeyi zorlaştırdığını söylüyor. İkisi de doğru: ayıran borç. Öneri: 13.1 uyarı; düşen hissede net borcu olmayan öne alınır |
+| Katman 14 ile 9 (nakit yöntemi) | **Uygulandı, itiraza açık:** eski yöntem net borcu düşüyor ama brüt borcun faizini görmüyordu; iki yolun küçüğü alınıyor |
+| Katman 14 ile 1.2: temettü neyle karşılanmalı | **Açık.** 1.2 temettüyü faizden önceki nakitle karşılaştırıyor. FROTO o yüzden geçiyor, oysa üç yılda kalanı dağıttığının 0,90'ı ve borcu FAVÖK'ünün 3,1 katı. Öneri: karşılaştırma faizden sonra kalanla yapılsın; FROTO o zaman temettü listesinden çıkar |

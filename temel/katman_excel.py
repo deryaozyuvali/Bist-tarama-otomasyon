@@ -7,7 +7,7 @@ Bütün şirketler, Kurallar. Fiyat hücreleri mavi: elle değiştirilince değe
 Değer, iki yöntem (hisse başına):
 - Temettü (katman 1): yalnız 1.1 ve 1.2'yi geçenlerde. Normal: Ke %7, kendi büyümesi (en çok %3). Kötü: Ke %10, büyüme 0.
 - Nakit [bizim; katman 6 ve 10'daki "normal yılın nakdi" fikri]: normal = üç yılın ortalama serbest nakdi / %7, kötü = ortalama ile son 12 ayın küçüğü / %10; ikisinde de büyüme yok,
-  sonra - net borç + iştirak ve yatırım (kötüde bilanço değerinin %40'ı, 11.1 gibi) - azınlık - diğer borç (cagkan_deger.py'nin kalemleri) - devlete lisans ve imtiyaz borcu (4.2).
+  İki yoldan hesaplanır, küçüğü alınır (katman 14, hissedar_nakdi.py). Firma yolunda sonra - net borç + iştirak ve yatırım (kötüde bilanço değerinin %40'ı, 11.1 gibi) - azınlık - diğer borç (cagkan_deger.py'nin kalemleri) - devlete lisans ve imtiyaz borcu (4.2).
 """
 import re
 import subprocess
@@ -26,6 +26,7 @@ import cagkan_deger
 import derin_deger
 import doviz_pozisyonu
 import fiyat_varlik
+import hissedar_nakdi
 import temettu_degeri
 
 CIKTI = Path(__file__).resolve().parent.parent / "results/temel/2026-12-31/Katmanli_Hisse_Secimi.xlsx"
@@ -36,7 +37,8 @@ PERAKENDE = "Gıda Perakendeciliği"
 NORMAL, KOTU, SINIR = 1.5, 1.0, 0.9
 
 
-def nakit_degeri():
+def nakit_degeri(dovizli):
+    akis = hissedar_nakdi.akim()
     out, G, R = cagkan_deger.hazirla()
     pay = pd.read_csv(HAM / "katman/pay.csv", index_col="kod").pay_mn
     z, s = cagkan_deger.m.z, {}
@@ -47,8 +49,15 @@ def nakit_degeri():
         son = x["fcf"] - z(g["fcf_komisyon"]) - z(g["fcf_fon"])
         ek = h["istirak"] - max(0, z(x["azinlik"])) - z(g["diger_borc"]) - DEVLET_BORCU.get(k, 0)
         borc = x["net_borc"] - z(x["borc"])
-        s[k] = {"unvan": x["unvan"], "fcf_ort": h["ort"], "fcf_son": son, "istirak": h["istirak"], "nd_n": (h["ort"] / .07 - borc + ek) / n if h["ort"] > 0 else np.nan,
-                "nd_k": (min(h["ort"], son) / .10 - borc + ek - .6 * h["istirak"]) / n if h["ort"] > 0 else np.nan, "fcf25": g["fcf25"], "fcf24": g["fcf24"]}
+        ort, e40 = h["ort"], ek - .6 * h["istirak"]
+        # 1. yol, firma: serbest nakit / getiri - net borç. 2. yol, hissedar (katman 14): faizden sonra kalan / getiri; borç düşülmez, net nakit varsa eklenir
+        n1, k1 = (ort / .07 - borc + ek, min(ort, son) / .10 - borc + e40) if ort > 0 else (np.nan, np.nan)
+        o, o26 = (akis.ort_h.get(k, np.nan), akis.s26.get(k, np.nan)) if k not in dovizli else (np.nan, np.nan)
+        n2, k2 = o / .07 + max(0, -borc) + ek, min(o, o26) / .10 + max(0, -borc) + e40
+        k1, k2 = np.fmin(n1, k1), np.fmin(n2, k2)   # eksi nakitte %10'a bölmek kötüyü normalden iyi göstermesin
+        odeme = -(akis.loc[k, ["h24", "h25", "h26"]].fillna(0).mean()) if k in akis.index else 0.0
+        s[k] = {"odeme": odeme, "unvan": x["unvan"], "fcf_ort": ort, "fcf_son": son, "istirak": h["istirak"], "hissedar": o, "hissedar_son": o26, "suphe": bool(akis.suphe.get(k, False)), "firma_n": n1 / n, "hissedar_n": n2 / n,
+                "nd_n": np.nan if pd.isna(n1) else np.fmin(n1, n2) / n, "nd_k": np.nan if pd.isna(k1) else np.fmin(k1, k2) / n, "fcf25": g["fcf25"], "fcf24": g["fcf24"]}
     return pd.DataFrame(s).T.infer_objects()
 
 
@@ -66,7 +75,7 @@ def veri():
     d = f.join(dd[["pddd", "nvd", "pd_nvd", "fd_nf", "sektor_c", "erime", "doviz", "son4"]], how="left")
     d["sektor"] = pd.read_csv(HAM / "piyasa.csv", index_col="kod").sektor.reindex(d.index)
     d = d.join(fv[["getiri", "favok_deg", "is_saglam", "fcf", "borc_favok", "borc_uyarisi", "faiz_kat", "odenen_faiz", "f26", "dayanir"]])
-    d = d.join(a[["w", "m", "k", "kr", "bf24", "s24", "s26", "yat", "bakim", "nis", "net_borc", "deger_borc", "uzaklik"]]).join(nakit_degeri()).join(temettu())
+    d = d.join(a[["w", "m", "k", "kr", "bf24", "s24", "s26", "yat", "bakim", "nis", "net_borc", "deger_borc", "uzaklik"]]).join(nakit_degeri(set(dd.index[dd.doviz.fillna(False).astype(bool)]))).join(temettu())
     b = pd.read_csv(HAM / "sermaye_yapisi/bedelli.csv", index_col="kod")
     d["bedelli"] = b[[f"b{i}" for i in range(22, 27)]].notna().sum(axis=1).reindex(d.index).fillna(0).astype(int)
     q = pd.read_csv(HAM / "bayes/favok_ceyrek.csv", index_col="kod").reindex(d.index)
@@ -97,6 +106,10 @@ def uyarilar(x):
         u.append("faiz FAVÖK'ün yarısından çok" if faiz > .5 else "faiz FAVÖK'ün üçte birinden çok")
     if x.bf24 > 0 and x.borc_favok > max(1, x.bf24 + .5):
         u.append("borcu artıyor")
+    if x.fcf_ort > 0 and x.hissedar <= 0:
+        u.append("faizden sonra hissedara nakit kalmıyor")
+    if x.odeme > .1 * x.f26 / 1e6 > 0 and x.hissedar < x.odeme and x.net_borc > 0:
+        u.append("temettüsü kalan nakdinden çok, farkı borçla ödüyor")
     if x.doviz_acik:
         u.append("döviz açığı")
     if x.bedelli >= 2:
@@ -116,6 +129,10 @@ def sorular(x):
         s.append("fiyatını devlet koyuyor")
     if x.kr <= 0:
         s.append("büyümeye para kalmıyor")
+    if x.nd_n > 0 and pd.isna(x.hissedar):
+        s.append("dövizle rapor ediyor ya da verisi eksik, hissedara kalan nakit ölçülmedi")
+    if x.suphe:
+        s.append("bedelli parası nakit akışında görünmüyor, hissedara kalan nakit yüksek çıkabilir")
     if x.bos_nakit:
         s.append("nakdi çok, temettüsü yok")
     if x.bedelli == 1:
@@ -210,9 +227,10 @@ def ana_liste(wb, d):
     a = a.sort_values(["sira", "us", "getiri"])
     kolon = KIMLIK + [("Nereden geldi", 24, None, lambda k, x: "Temettü ve düşen fiyat" if x.k1 and x.k2 else "Temettü" if x.k1 else "Düşen fiyat"), ("Güvenlik payı", 19, None, SONUC), FIYAT,
                       ("Temettü değeri, normal", 10, PARA, al("td_n")), ("Temettü değeri, kötü", 10, PARA, al("td_k")), ("Nakit değeri, normal", 10, PARA, al("nd_n")), ("Nakit değeri, kötü", 10, PARA, al("nd_k")),
+                      ("Serbest nakit, 3 yıl ort. (mn TL)", 11, TAM, al("fcf_ort")), ("Faizden sonra hissedara kalan, 3 yıl ort. (mn TL)", 13, TAM, al("hissedar")),
                       ("Temettü/fiyat, normal", 10, ORAN, bol("Temettü değeri, normal")), ("Temettü/fiyat, kötü", 10, ORAN, bol("Temettü değeri, kötü")),
                       ("Nakit/fiyat, normal", 10, ORAN, bol("Nakit değeri, normal")), ("Nakit/fiyat, kötü", 10, ORAN, bol("Nakit değeri, kötü")),
-                      ("İki yıllık reel getiri", 9, YUZDE, al("getiri")), ("FAVÖK, 2024'e göre reel", 10, YUZDE, lambda k, x: x.favok_deg if x.favok_deg < 10 else "10 kattan çok"),
+                      ("İki yıllık reel getiri", 9, YUZDE, al("getiri")), ("FAVÖK, 2024'e göre reel", 10, YUZDE, lambda k, x: x.favok_deg if x.favok_deg < 10 else ">%1.000"),
                       ("Net borç / FAVÖK", 9, "0.0", al("borc_favok")), ("Değer / net borç", 9, "0.0", al("deger_borc")), ("Son iki çeyrek", 15, None, al("ceyrek"))] + UYARI
     ws, y = sayfa(wb, "Ana liste", "Ana liste: işi sağlam şirketler",
                   "Temettüsü fiyatını taşıyanlar (katman 1) ile fiyatı iki yılda reel %40'tan çok düştüğü hâlde işi bozulmayanlar (katman 2). Alım önerisi değil, incelenecekler listesi.", kolon, a)
@@ -257,8 +275,8 @@ def butun(wb, d, ana, nk, dr):
     a = d[d.unvan.notna() & (d.borc_favok.notna() | d.pddd.notna())].sort_index()
     liste = lambda k, x: ", ".join(t for t, v in (("Ana liste", k in ana.index), ("Nakdi eksi", k in nk.index), ("Derin değer", k in dr.index and dr.durum[k] < 2)) if v) or None
     sayfa(wb, "Bütün şirketler", "Bütün şirketler", "Katmanların ölçüleri tek satırda. Banka, sigorta ve aracı kurumlar yok; gayrimenkul ve holdingde yalnız varlık ölçüleri var. Süzgeçle kendi listeni çıkarabilirsin.",
-          KIMLIK + [("Hangi listede", 18, None, liste), FIYAT, ("İki yıllık reel getiri", 9, YUZDE, al("getiri")), ("FAVÖK, 2024'e göre reel", 10, YUZDE, lambda k, x: x.favok_deg if not x.favok_deg >= 10 else "10 kattan çok"),
-                    ("Serbest nakit, son 12 ay (mn TL)", 12, TAM, lambda k, x: x.fcf / 1e6), ("FAVÖK'ün nakde dönen payı", 10, YUZDE, lambda k, x: x.fcf / x.f26 if x.f26 > 0 else None), ("PD/DD", 8, "0.00", al("pddd")),
+          KIMLIK + [("Hangi listede", 18, None, liste), FIYAT, ("İki yıllık reel getiri", 9, YUZDE, al("getiri")), ("FAVÖK, 2024'e göre reel", 10, YUZDE, lambda k, x: x.favok_deg if not x.favok_deg >= 10 else ">%1.000"),
+                    ("Serbest nakit, son 12 ay (mn TL)", 12, TAM, lambda k, x: x.fcf / 1e6), ("Serbest nakit, 3 yıl ort. (mn TL)", 11, TAM, al("fcf_ort")), ("Faizden sonra hissedara kalan, 3 yıl ort. (mn TL)", 13, TAM, al("hissedar")), ("FAVÖK'ün nakde dönen payı", 10, YUZDE, lambda k, x: x.fcf / x.f26 if x.f26 > 0 else None), ("PD/DD", 8, "0.00", al("pddd")),
                     ("Temettü/fiyat, normal", 10, ORAN, lambda k, x: x.td_n / x.fiyat), ("Temettü/fiyat, kötü", 10, ORAN, lambda k, x: x.td_k / x.fiyat),
                     ("Nakit/fiyat, normal", 10, ORAN, lambda k, x: x.nd_n / x.fiyat), ("Nakit/fiyat, kötü", 10, ORAN, lambda k, x: x.nd_k / x.fiyat), ("Fiyat / temkinli net varlık", 11, ORAN, al("pd_nvd")),
                     ("Net borç / FAVÖK", 9, "0.0", al("borc_favok")), ("Değer / net borç", 9, "0.0", al("deger_borc")), ("Marj", 8, YUZDE, al("m")), ("İşletme sermayesi / satış", 10, YUZDE, al("w")),
@@ -273,7 +291,8 @@ KURAL = [
     ("Derin değer", "Katman 11. Karar: ayrı liste. Sık bedelli yapan ve net varlığı eriyen elenir."),
     ("Değer nasıl hesaplandı", None),
     ("Temettü değeri", "Normal: istenen reel getiri %7, büyüme şirketin kendi büyümesi, en çok %3. Kötü: %10 ve sıfır büyüme."),
-    ("Nakit değeri", "Yazarların değil bizim eklememiz. Normal: üç yılın ortalama serbest nakdi / %7. Kötü: ortalama ile son 12 ayın küçüğü / %10. İkisinde de büyüme yok; net borç düşülür, iştirak ve yatırımlar eklenir (kötüde bilanço değerinin %40'ı). TCELL ve TTKOM'da devlete lisans borcu da düşülür."),
+    ("Nakit değeri", "Yazarların değil bizim eklememiz. Normal: üç yılın ortalama serbest nakdi / %7. Kötü: ortalama ile son 12 ayın küçüğü / %10. İkisinde de büyüme yok; net borç düşülür, iştirak ve yatırımlar eklenir (kötüde bilanço değerinin %40'ı). TCELL ve TTKOM'da devlete lisans borcu da düşülür. Aynı değer ikinci bir yoldan da bulunur: faizden sonra hissedara kalan nakit / aynı getiri (katman 14). İkisinin küçüğü yazılır."),
+    ("Faizden sonra hissedara kalan", "Net borçtaki reel azalış + ödenen temettü + geri alım - ortaklardan alınan para. 2024, 2025 ve son 12 ayın ortalaması. Serbest nakit bankaya gidecek faizi içerir, bu içermez."),
     ("Güvenlik payı", "\"Var\": normal değer fiyatın en az 1,5 katı, kötü değer en az fiyat kadar. \"Sınırda\": kötü değer fiyatın 0,9-1 katı. Sınırlar yukarıda, değiştirebilirsin."),
     ("Uyarılar (elemez)", None),
     ("borç FAVÖK'ün 2 katından çok", "Net borç / FAVÖK 2'nin üstünde."),
@@ -281,6 +300,8 @@ KURAL = [
     ("borca göre değeri düşük", "(Piyasa değeri + net borç) / net borç 2'nin altında: şirketin değerinin yarısından çoğu alacaklıların. Borcunu yenilemesi zorlaşır. Katman 13."),
     ("faiz", "Ödenen faiz FAVÖK'ün üçte birinden ya da yarısından çok. Gıda perakendesinde kullanılmaz: orada faizin içinde kira ve vade farkı var."),
     ("borcu artıyor", "Net borç / FAVÖK 2024'ten beri en az 0,5 artmış ve 1'in üstünde."),
+    ("faizden sonra hissedara nakit kalmıyor", "Serbest nakdi artı ama üç yılda faizden sonra kalanı eksi: para alacaklıya gidiyor."),
+    ("temettüsü kalan nakdinden çok", "Üç yılda ödediği temettü ve geri alım, faizden sonra hissedara kalandan fazla ve şirket net borçlu. Aradaki farkı borç kapatıyor."),
     ("döviz açığı", "Döviz borcu dövizli varlığından bir yıllık FAVÖK'ünden fazla büyük; yurt dışı satışı yarıdan az ya da bilinmiyor."),
     ("sık bedelli", "Son 5 yılın en az ikisinde bedelli sermaye artırımı. Tek bedelli uyarı değildir, yalnız \"Elle bakılacaklar\"da yazar."),
     ("büyümesi nakit yer", "FAVÖK marjı, işletme sermayesinin satışa oranından küçük."),
