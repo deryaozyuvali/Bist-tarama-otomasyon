@@ -200,7 +200,7 @@ ROUND(SUM(CASE WHEN yil=2025 AND ay=9 THEN try_donemsel END)/1000000.0,1) n259, 
 FROM hisse_finansal_tablolari_bilanco_kalemleri WHERE kalem='Net Borç' AND yil>=2023 AND ay IN (9,12) GROUP BY hisse_senedi_kodu ORDER BY hisse_senedi_kodu LIMIT 300;
 
 -- ===================== Katmanlı metodolojinin kendi verisi (katman_veri.py, bayes.py uzun geçmiş) =====================
--- 300'erlik sayfalar (LIMIT 300 OFFSET 300); tutarlar milyon TL. kap_ek.csv Evo'dan değil KAP tablolarından: python3 temel/katman_veri.py KLASOR.
+-- 300'erlik sayfalar (LIMIT 300 OFFSET 300); tutarlar milyon TL.
 -- 2016-2021 o yılın parasıyla, 2022 ve sonrası yıllıklar 2026/9 alım gücüyle. FAVÖK, Net Borç hazır satırları 2021/12'de başlar; gelir tablosu, nakit akışı ve bilanço 2016'ya gider.
 -- ham/katman/bilanco.csv
 WITH son AS (SELECT DISTINCT ON (hisse_senedi_kodu) hisse_senedi_kodu, yil, ay FROM hisse_finansal_tablolari WHERE finansal_tablo_sablonu='default' AND yil>=2026 ORDER BY hisse_senedi_kodu, yil DESC, ay DESC)

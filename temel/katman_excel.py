@@ -9,7 +9,7 @@ Değer, iki yöntem (hisse başına):
 - Nakit: iki yoldan hesaplanır, küçüğü alınır (katman 14, hissedar_nakdi.py). Normal = üç yılın ortalaması / %7, kötü = ortalama ile son 12 ayın küçüğü / %10; büyüme yok.
   Firma yolu: serbest nakit / getiri - net borç (kirasız) - azınlık payı - devlete lisans borcu. Hissedar yolu: faizden sonra hissedara kalan / getiri + varsa net nakit - azınlık payı - lisans borcu.
   İştirak ve yatırımların değeri eklenmez, "Elle bakılacaklar"da yazar. Kötüde şirket en az yıprandığı kadar yatırım yapmış sayılır (6.4).
-Bütün veri katman_veri.py'den: Evo ve KAP tabloları. Çağkan ve adil değer çalışmalarının verisi ve varsayımı kullanılmaz (kullanıcının talimatı).
+Bütün veri katman_veri.py'den: raporlara göre düzeltilmiş nakit rakamları (kullanıcının kararı) ve Evo. Eski çalışmaların kuralı ve varsayımı kullanılmaz.
 """
 import re
 import subprocess
@@ -36,16 +36,17 @@ CIKTI = Path(__file__).resolve().parent.parent / "results/temel/2026-12-31/Katma
 HAM = fiyat_varlik.HAM
 DEVLET_BORCU = {"TCELL": 38600, "TTKOM": 135800, "TAVHL": 22440}                       # mn TL, 2026/9 raporları; net borçta yok
 FIYATI_DEVLET = {"TCELL", "TTKOM", "NTGAZ", "BASGZ", "ARASE", "AHGAZ", "ENJSA"}     # telekom ve dağıtım şirketleri; başka sektörler tek tek işaretlenmedi
+FONU_AYRILMAMIS = {"SSAAT", "KRVGD"}
 PERAKENDE = "Gıda Perakendeciliği"
 NORMAL, KOTU, SINIR = 1.5, 1.0, 0.9
 
 
 def nakit_degeri():
     v, b, akis = katman_veri.tablo(), katman_veri.bilanco(), hissedar_nakdi.akim()
-    v = v.join(b[["net_borc", "azinlik_ozk", "istirak", "fin_yat"]] / 1e6).join(pd.read_csv(HAM / "katman/pay.csv", index_col="kod"))
+    v = v.drop(columns="net_borc").join(b[["net_borc", "azinlik_ozk", "istirak", "fin_yat"]] / 1e6).join(pd.read_csv(HAM / "katman/pay.csv", index_col="kod"))
     v["borc"] = v.net_borc - v.kira_borcu                                        # kira serbest nakitten düşüldü, borçtan ikinci kez düşülmez
     v["ek"] = -v.azinlik_ozk.clip(lower=0).fillna(0) - pd.Series(DEVLET_BORCU).reindex(v.index).fillna(0)
-    v["son"], v["istirak"], v["fin_yat"] = v.fcf, v.istirak.fillna(0), v.fin_yat.fillna(0)
+    v["son"], v["istirak"], v["fin_yat"] = v.fcf_son, v.istirak.fillna(0), v.fin_yat.fillna(0)
     s = {}
     for k, x in v.iterrows():
         n, nakit = x.pay_mn, max(0, -x.borc)
@@ -55,11 +56,11 @@ def nakit_degeri():
         n2, k2 = o / .07 + nakit + x.ek, min(o, o26) / .10 + nakit + x.ek
         k1, k2 = np.fmin(n1, k1), np.fmin(n2, k2)   # eksi nakitte %10'a bölmek kötüyü normalden iyi göstermesin
         odeme = -(akis.loc[k, ["h24", "h25", "h26"]].fillna(0).mean()) if k in akis.index else 0.0
-        s[k] = {"odeme": odeme, "fcf_son": x.son, "istirak_pd": (x.istirak + x.fin_yat) / (x.fiyat * n), "fonlu": x.fin_yat > .2 * x.fiyat * n, "hissedar": o, "hissedar_son": o26, "suphe": bool(akis.suphe.get(k, False)),
+        s[k] = {"odeme": odeme, "fcf_son": x.son, "istirak_pd": (x.istirak + x.fin_yat) / (x.fiyat * n), "hissedar": o, "hissedar_son": o26, "suphe": bool(akis.suphe.get(k, False)),
                 "firma_n": n1 / n, "hissedar_n": n2 / n, "nd_n": np.nan if pd.isna(n1) else np.fmin(n1, n2) / n, "nd_k": np.nan if pd.isna(k1) else np.fmin(k1, k2) / n,
                 "nd_10": (x.fcf_10 / .07 - x.borc + x.ek) / n}
     y = pd.DataFrame(s).T.infer_objects()
-    return y.join(v[["unvan", "fcf_ort", "fcf24", "fcf25", "yil_olculen", "yil_arti", "amortisman_yok", "kaynak", "f24", "diger_borc", "diger_yatirim"]])
+    return y.join(v[["unvan", "fcf_ort", "fcf24", "fcf25", "yil_olculen", "yil_arti", "amortisman_yok", "kaynak", "f24"]])
 
 
 def temettu():
@@ -162,12 +163,8 @@ def sorular(x):
         s.append("son 12 ayın nakdi üç yıl ortalamasının çok üstünde, sürmeyebilir")
     if x.nd_n > 0 and pd.isna(x.f26):
         s.append("borç, faiz ve marj uyarıları ölçülemedi: uyarısız görünmesi temiz demek değil")
-    if x.fonlu is True:
-        s.append("fonu ve kâğıdı çok: nakdinin ne kadarının işten geldiğine raporundan bak")
-    if x.fcf_ort > 0 and x.diger_borc > .4 * x.fcf_ort:
-        s.append("nakdinin büyük kısmı 'diğer borç' artışından, ortaktan alınan para olabilir")
-    if x.fcf_ort > 0 and x.diger_yatirim < -.3 * x.fcf_ort and x.name not in katman_veri.YATIRIM_DIGERDE:
-        s.append("yatırım bölümünde büyük bir 'diğer' çıkış var, gerçek yatırımı daha çok olabilir")
+    if x.name in FONU_AYRILMAMIS:
+        s.append("raporunda fon alım satımı ile fon kazancı ayrılmamış, nakdi yanlış görünebilir")
     if x.istirak_pd > .3:
         s.append(f"iştirak ve yatırımları büyük (piyasa değerinin %{x.istirak_pd * 100:.0f} kadarı), nakit değerine katılmadı")
     if x.nd_n > 0 and x.yil_olculen >= 7 and x.yil_arti < .6 * x.yil_olculen:
@@ -313,7 +310,7 @@ def nakitsiz(wb, d):
     sayfa(wb, "Nakdi eksi olanlar", "İşi sağlam, fiyatı düşmüş ama serbest nakdi eksi olanlar",
           "Ana listeye girmezler. \"Yatırım\": yatırımdan önce nakdi artı, parayı yatırım yiyor. \"İşletme sermayesi\": yatırım yapmasa da nakdi eksi, para alacak ve stokta. Tutarlar milyon TL, son 12 ay.",
           KIMLIK + [("Nakdi ne yiyor", 17, None, al("neden")), FIYAT, ("Serbest nakit", 11, TAM, lambda k, x: x.fcf / 1e6), ("Yatırım", 11, TAM, al("yat")), ("Yatırımdan önceki nakit", 11, TAM, al("once")),
-                    ("Yatırım / yıpranma", 10, '0.0"x"', lambda k, x: x.yat / x.bakim if x.bakim > 0 else None), ("Serbest nakit 2025", 11, TAM, al("fcf25")), ("Serbest nakit 2024", 11, TAM, al("fcf24")),
+                    ("Yatırım / yıpranma", 10, '0.0"x"', lambda k, x: x.yat / x.bakim if x.bakim > 0 else None), ("Serbest nakit, bir önceki 12 ay", 11, TAM, al("fcf25")), ("Serbest nakit, iki önceki 12 ay", 11, TAM, al("fcf24")),
                     ("İki yıllık reel getiri", 9, YUZDE, al("getiri")), ("FAVÖK, 2024'e göre reel", 10, YUZDE, al("favok_deg")), ("Net borç / FAVÖK", 9, "0.0", al("borc_favok")),
                     ("Değer / net borç", 9, "0.0", al("deger_borc"))] + UYARI, a)
     return a
@@ -360,12 +357,12 @@ KURAL = [
     ("Derin değer", "Katman 11. Karar: ayrı liste. Sık bedelli yapan ve net varlığı eriyen elenir.", 'Derin Değer yazıları (dört yazı); ayrı liste senin kararın'),
     ("Değer nasıl hesaplandı", None),
     ("Temettü değeri", "Normal: istenen reel getiri %7, büyüme şirketin kendi büyümesi, en çok %3. Kötü: %10 ve sıfır büyüme.", 'Gordon yazısı. %7 senin kararın; %3 ve %10 bizim'),
-    ("Nakit değeri", 'Normal: üç yılın ortalama nakdi / %7. Kötü: ortalama ile son 12 ayın küçüğü / %10. İkisinde de büyüme yok. İki yoldan bulunur, küçüğü yazılır: (1) serbest nakit / getiri, eksi net borç; (2) faizden sonra hissedara kalan / getiri. Başka ortakların payı ve TCELL, TTKOM, TAVHL\'de devlete lisans borcu düşülür. İştirak ve yatırımların değeri eklenmez, "Elle bakılacaklar"da oranı yazar. Kötüde şirket eskiyeni yeniliyormuş gibi sayılır: üç yılda yatırımı yıpranmasından azsa fark nakitten düşülür.', 'Hissedara düşen nakit (hSNA), Gıda Perakende ve Terminal Değer yazıları. İki yolun küçüğü ve yıpranma payı senin kararın'),
+    ("Nakit değeri", 'Normal: üç yılın ortalama nakdi / %7. Kötü: ortalama ile son 12 ayın küçüğü / %10. İkisinde de büyüme yok. İki yoldan bulunur, küçüğü yazılır: (1) serbest nakit / getiri, eksi net borç; (2) faizden sonra hissedara kalan / getiri. Nakit rakamları şirket raporlarına göre düzeltilmiştir; fon alım satımı ve kart komisyonu çıkarılır. Başka ortakların payı ve TCELL, TTKOM, TAVHL\'de devlete lisans borcu düşülür. İştirak ve yatırımların değeri eklenmez, "Elle bakılacaklar"da oranı yazar. Kötüde şirket eskiyeni yeniliyormuş gibi sayılır: üç yılda yatırımı yıpranmasından azsa fark nakitten düşülür.', 'Hissedara düşen nakit (hSNA), Gıda Perakende ve Terminal Değer yazıları. İki yolun küçüğü ve yıpranma payı senin kararın'),
     ("Faizden sonra hissedara kalan", "Net borçtaki reel azalış + ödenen temettü + geri alım - ortaklardan alınan para. 2024, 2025 ve son 12 ayın ortalaması. Serbest nakit bankaya gidecek faizi içerir, bu içermez.", 'Hissedara düşen nakit (hSNA) yazısı'),
     ("Güvenlik payı", "\"Var\": normal değer fiyatın en az 1,5 katı, kötü değer en az fiyat kadar. \"Sınırda\": kötü değer fiyatın 0,9-1 katı. Sınırlar yukarıda, değiştirebilirsin.", 'Güvenlik Marjı yazısı. 1,5 / 1 / 0,9 sınırları bizim önerimiz, senin onayın'),
     ("Satış için grafiğe bak", "Son iki çeyreğin ikisinde de reel FAVÖK geçen yılın en az %20 altında. Teknik sinyal değildir: işin bozulduğunu haber verir, grafiğe bakıp kararı sen verirsin. Dövizle rapor edende ve çeyreği eksik olanda ölçülmedi.", 'Bayes ve Compounders yazıları; satışı grafikten elle vermek senin kararın; %20 bizim'),
     ("Yatırım / yıpranma, 3 yıl", "Duran varlık alımı / amortisman (kira payı düşülmüş). 0,5'in altındaysa şirket eskiyeni yenilemiyor olabilir; nakdi bugün yüksek görünür, sonra düşer. Baraj gibi uzun ömürlü ve yeniden değerlenmiş varlıkta amortisman abartılıdır. ARASE şebeke yatırımını başka satıra yazar, nakdinden zaten düşülmüştür; oranı bu yüzden boş.", 'Gıda Perakende yazıları (yatırımı kısan, nakdi geçici yüksek gösterir)'),
-    ("2016-2025'te nakdi artı olan yıl", "Evo'daki yıllık tablolardan: ölçülen on yılın kaçında serbest nakit artı. Elemez.", "Hissedara düşen nakit ve Terminal Değer yazıları (nakit sürdürülebilir olmalı); on yıla bakmak bizim"),
+    ("2016-2025'te nakdi artı olan yıl", "Yıllık tablolardan: ölçülen on yılın kaçında serbest nakit artı. Elemez.", "Hissedara düşen nakit ve Terminal Değer yazıları (nakit sürdürülebilir olmalı); on yıla bakmak bizim"),
     ("On yılın nakdine göre değer/fiyat", "Son üç yılın yerine on yılın ortalama nakit payı (nakit / satış) bugünkü satışa uygulanır. 1'in altındaysa bugünkü ucuzluk son yılların iyi geçmesine dayanıyor. Elemez.", "Bizim eklememiz"),
     ("Elindeki hisseye ekleme", "Karar: ilk kötü çeyrekte alma nedenin duruyorsa ekleyebilirsin. Üst üste ikinci kötü çeyrekten sonra (\"Bak\" yazanlar) ekleme yapma, işin düzeldiği ilk çeyreği bekle. Tek hisse portföyün %20'sini geçmesin. Yalnız fiyatın düşmesi bu kurala girmez.", 'Bayes yazısı; "orta yol" senin kararın'),
     ("Sıralama", "Önce grup, sonra güvenlik payının yöntemi. Aynı sonuçtakiler içinde, fiyatı düşenlerde net borcu olmayan önde; sonra uyarısı az olan.", 'Bizim; net borcu olmayanın önde olması senin kararın'),
@@ -387,7 +384,7 @@ KURAL = [
     ("Kaç hisse", "Sabit sayı kuralı yok. BIST'te on yılda belirleyici olan sayı değil, tek hissenin ağırlığı çıktı: 10 hissede hiç dokunulmazsa ortanca 1,91 kat, hiçbir hisse %20'yi geçirilmezse 3,08 kat. Karar: tek hisse portföyün %20'sini geçince yalnız aşan kısmı dağıtılır.", 'Bileşik Getiri ve Compounders yazıları; %20 tavanı senin kararın'),
     ("Ne zaman satılır", "Ana listede fiyat düştü diye değil, işi bozulunca. Derin değerde iş düzelince.", 'Compounders, Bayes ve Derin Değer yazıları'),
     ("Sınırlar", None),
-    ("Fiyat ve bilanço", "Fiyatlar 30.12.2026 kapanışı, bilançolar 2026/9. Tutarlar 2026/9 alım gücüyle. Eylül'den sonraki borç, bedelli ve satışlar burada yok.", "Fiyat ve tablolar Evo; 2025/9'un ilk hâli, kira borcu ve denetçi görüşü KAP"),
+    ("Fiyat ve bilanço", "Fiyatlar 30.12.2026 kapanışı, bilançolar 2026/9. Tutarlar 2026/9 alım gücüyle. Eylül'den sonraki borç, bedelli ve satışlar burada yok.", "Fiyat ve tablolar Evo; nakit, kira ve borç şirket raporlarına göre düzeltildi (senin kararın); denetçi görüşü KAP"),
     ("Geçmiş sınamaları", "Yalnız bugün borsada olan şirketlerle yapıldı; batanlar yok, sonuçlar olduğundan iyi görünür.", 'Bizim'),
     ("Holding adlı işletmeler", "Karar: adında ya da sektöründe holding olup kendi işini yapan 21 şirket nakit ölçüsüne girdi: " + ", ".join(katman_veri.ISLETEN_HOLDING) + ".", 'Senin kararın'),
     ("Öteki holdingler", "KCHOL ve SAHOL gibi değeri sahip olduğu paylardan gelen, finans işi olan ya da özkaynağının çoğu başka ortakların olanlar nakitle ölçülmedi; ucuz olup olmadıkları burada söylenmiyor. Yalnız varlık ölçüleri var.", 'Bizim'),

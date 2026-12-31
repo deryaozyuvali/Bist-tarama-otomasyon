@@ -30,12 +30,12 @@ def kendi(k, w):
 
 def hesapla():
     d = fiyat_varlik.hesapla().join(pd.read_csv(HAM / "isletme_sermayesi/girdi.csv", index_col="kod"))
-    d = d.join(katman_veri.tablo()[["efk", "efk24", "favok_net", "kira", "yat", "fcf24", "fcf_ort"]])
+    d = d.join(katman_veri.tablo()[["efk", "efk24", "favok_net", "kira_favok", "yat", "fcf24", "fcf_ort"]])
     d = d[(d.s26 > 0) & d.efk.notna()].copy()
     sifir = lambda c: d[c].fillna(0)
     d["nis"] = sifir("alacak") + sifir("stok") - sifir("borc")
     d["w"], d["m"] = d.nis / d.s26, d.favok_net / d.s26
-    d["bakim"] = (d.f26 / 1e6 - d.efk - d.kira).clip(lower=0)
+    d["bakim"] = (d.f26 / 1e6 - d.efk - d.kira_favok).clip(lower=0)
     d["vergi_o"] = -sifir("vergi").clip(upper=0) / d.s26
     d["faiz_o"] = -(d.odenen_faiz.fillna(0) / 1e6).clip(upper=0) / d.s26
     d["k"] = d.m - d.vergi_o - d.faiz_o - d.bakim / d.s26
