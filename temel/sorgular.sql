@@ -162,3 +162,10 @@ SELECT hisse_senedi_kodu kod, SUM(CASE WHEN tarih_europe_istanbul BETWEEN '2026-
 FROM hisse_senedi_temettuler WHERE tarih_europe_istanbul >= '2021-01-01' GROUP BY 1 ORDER BY 1 LIMIT 300;
 -- k23..k26 (ay=12 yıllık, 2026/9 son 12 ay): gelir tablosu 'Ana Ortaklık Payları' try_ttm; o23..o26: bilanço 'Ana Ortaklığa Ait Özkaynaklar' try_donemsel.
 -- son_fiyat, piyasa_degeri, sermaye, pb: hisse_senetleri; sektor: sektorler.
+
+-- ===================== ham/fiyat_varlik/girdi.csv (fiyat_varlik.py) =====================
+-- p24, p26: düzeltilmiş kapanış, 31.12.2024 ve 30.12.2026 (mumlar_gunluk_gh; zaman_utc bir gün önce 21:00). 300'erlik sayfalar.
+SELECT kod, MAX(CASE WHEN zaman_utc < TIMESTAMP '2025-01-01 00:00:00' THEN kapanis END) p24, MAX(CASE WHEN zaman_utc > TIMESTAMP '2026-12-01 00:00:00' THEN kapanis END) p26
+FROM mumlar_gunluk_gh WHERE kod IN (SELECT hisse_senedi_kodu FROM hisse_senetleri) AND ((zaman_utc >= TIMESTAMP '2024-12-30 12:00:00' AND zaman_utc < TIMESTAMP '2024-12-31 12:00:00')
+OR (zaman_utc >= TIMESTAMP '2026-12-29 12:00:00' AND zaman_utc < TIMESTAMP '2026-12-30 12:00:00')) GROUP BY kod ORDER BY kod LIMIT 300;
+-- f24 (2024/12), f259 (2025/9), f25 (2025/12), f26 (2026/9): gelir tablosu 'FAVÖK' try_ttm; fd24, fd26: fonksiyonel para birimi USD/EUR olanlarda usd_ttm/eur_ttm.
