@@ -12,13 +12,13 @@ kr = enflasyonu da sayan k: ticari alacak eksi borç TÜFE kadar erir (yerine ko
   (faizin o kısmı aslında anapara ödemesidir): kr = k + e x net borç / satış - e x (alacak - borç) / satış; e = enflasyon / (1 + enflasyon).
   gr = kr / (w - kr): net borcu reel olarak artırmadan yapılabilecek reel büyüme. Döviz borcu TÜFE ile erimez; onlarda kr iyimserdir.
 Yazarın ölçüsü: m < w. Geriye dönük sınama: 2024 sonundaki m, w ve k'ya göre gruplanan şirketlerin 2026/9'a kadar net borcu ve reel getirisi.
-Girdi: temel/ham/isletme_sermayesi/girdi.csv (Evo); FAVÖK, kira ve evren cagkan_tarama ve fiyat_varlik'ten. Vergi iadesi artı sayılmaz.
+Girdi: temel/ham/isletme_sermayesi/girdi.csv (Evo); FAVÖK, kira ve evren katman_veri ve fiyat_varlik'ten. Vergi iadesi artı sayılmaz.
 """
 import numpy as np
 import pandas as pd
 
-import cagkan_tarama
 import fiyat_varlik
+import katman_veri
 
 HAM = fiyat_varlik.HAM
 ERIME, ERIME24 = 1 - 3367.22 / 4368.35, 1 - 1859.38 / 2684.55   # Eylül 2025 -> Eylül 2026; Aralık 2023 -> Aralık 2024
@@ -28,19 +28,14 @@ def kendi(k, w):
     return np.where(k <= 0, 0.0, np.where(w <= k, np.inf, k / (w - k).where(w > k)))
 
 
-def hesapla(holding=None):
-    d = fiyat_varlik.hesapla(holding).join(pd.read_csv(HAM / "isletme_sermayesi/girdi.csv", index_col="kod"))
-    g = pd.read_csv(HAM / "cagkan/deger_girdi.csv", index_col="kod")[["efk", "efk24"]]
-    x = pd.DataFrame(cagkan_tarama.tara()[0]).set_index("k")[["favok_net", "kira_favok", "yat", "pd", "fd"]]
-    if holding is not None:
-        g = pd.concat([g, holding[["efk"]]])
-        x = pd.concat([x, pd.DataFrame({"favok_net": holding.favok - holding.kira, "kira_favok": holding.kira, "yat": holding.yat})])
-    d = d.join(g).join(x)
+def hesapla():
+    d = fiyat_varlik.hesapla().join(pd.read_csv(HAM / "isletme_sermayesi/girdi.csv", index_col="kod"))
+    d = d.join(katman_veri.tablo()[["efk", "efk24", "favok_net", "kira", "yat", "fcf24", "fcf_ort"]])
     d = d[(d.s26 > 0) & d.efk.notna()].copy()
     sifir = lambda c: d[c].fillna(0)
     d["nis"] = sifir("alacak") + sifir("stok") - sifir("borc")
     d["w"], d["m"] = d.nis / d.s26, d.favok_net / d.s26
-    d["bakim"] = (d.f26 / 1e6 - d.efk - d.kira_favok).clip(lower=0)
+    d["bakim"] = (d.f26 / 1e6 - d.efk - d.kira).clip(lower=0)
     d["vergi_o"] = -sifir("vergi").clip(upper=0) / d.s26
     d["faiz_o"] = -(d.odenen_faiz.fillna(0) / 1e6).clip(upper=0) / d.s26
     d["k"] = d.m - d.vergi_o - d.faiz_o - d.bakim / d.s26

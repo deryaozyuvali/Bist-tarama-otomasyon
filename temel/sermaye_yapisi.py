@@ -10,6 +10,7 @@ import pandas as pd
 
 import bilesik_getiri
 import isletme_sermayesi
+import katman_veri
 from fiyat_varlik import HAM, piyasa_degeri
 
 
@@ -43,8 +44,7 @@ def main():
     print("\n2024 sonu net borç / FAVÖK ve 2025-2026\n", d.groupby(k, observed=True).agg(n=("getiri", "size"), getiri=("getiri", "median"), favok_dusen=("dustu", "mean"), marj24=("m24", "median")).round(3).to_string())
     d["faiz_pay"] = -d.odenen_faiz / d.f26.where(d.f26 > 0)
     print("bugün ödenen faiz FAVÖK'ün yarısını geçen", int((d.faiz_pay > .5).sum()), "| FAVÖK'ten çok faiz ödeyen", int((d.faiz_pay > 1).sum()), "| ikisi de sayılabilen", int(d.faiz_pay.notna().sum()))
-    p = pd.read_csv(HAM / "piyasa.csv", index_col="kod")
-    a = isletme_sermayesi.hesapla().join(p[["temettu_yil_5y", "son_bedelli"]]).join(piyasa_degeri())
+    a = isletme_sermayesi.hesapla().join(katman_veri.oku("sirket.csv").temettu_yil.rename("temettu_yil_5y")).join(piyasa_degeri())
     a["nn"] = -a.net_borc / a.piyasa_degeri
     print("\nNet nakdi piyasa değerinin %30'unu geçen", int((a.nn > .3).sum()), "| bunlardan beş yılda hiç temettü ödemeyen:")
     z = a[(a.nn > .3) & (a.temettu_yil_5y == 0)].sort_values("nn", ascending=False)

@@ -6,13 +6,14 @@ Yazarın kısa yolu: net borçtaki azalış + ödenen temettü + pay geri alım�
 Rakamlar 2026/9 alım gücüyle olduğu için sonuç reeldir: borçlunun borcu enflasyonla erir (artı), nakdi olanın nakdi erir (eksi). Yani nominal faiz değil reel faiz düşülmüş olur.
 Pencereler: 2023, 2024, 2025, son 12 ay (2025/9 -> 2026/9). ort = son üç pencerenin ortalaması (nakit yöntemindeki gibi).
 Değer = ort / %7; net borç ayrıca düşülmez, faiz zaten düşülmüştür. Evo'nun net borcu kiraları da sayar: yeni kira borcu da eksi yazılır.
-Sınırlar: şirket alımı, uzun vadeli fona geçen para ve kur farkı da net borcu değiştirir. Dövizle rapor edenler sınamada yok. Bedelli parası Evo'nun nakit akışında yoksa hissedara kalan olduğundan yüksek çıkar (suphe).
+Sınırlar: şirket alımı, uzun vadeli fona geçen para ve kur farkı da net borcu değiştirir. Dövizle rapor edenler kendi parasıyla hesaplanır (ham/katman/doviz.csv), sınamada yok. Bedelli parası Evo'nun nakit akışında yoksa hissedara kalan olduğundan yüksek çıkar (suphe).
 Girdi: temel/ham/hissedar_nakdi/akim.csv (n: net borç, h: temettü + geri alım (eksi) + sermaye artışı (artı), o ve a: ödenen, alınan faiz) ve gecmis.csv (n22, h23); mn TL.
 """
 import numpy as np
 import pandas as pd
 
 import isletme_sermayesi
+import katman_veri
 from fiyat_varlik import HAM, TUFE_2024, piyasa_degeri
 
 TUFE_BILANCO = 4368.35
@@ -21,6 +22,11 @@ KE = .07
 
 def akim():
     a = pd.read_csv(HAM / "hissedar_nakdi/akim.csv", index_col="kod").join(pd.read_csv(HAM / "hissedar_nakdi/gecmis.csv", index_col="kod"))
+    x = katman_veri.oku("doviz.csv")
+    a = a.reindex(a.index.union(x.index))
+    kur = x.pb.map(katman_veri.KUR)
+    for c in ("n23", "n24", "n259", "n25", "n26", "h24", "h25", "h26"):   # dövizle rapor eden: kendi parasıyla, bugünkü kurla
+        a.loc[x.index, c] = x[c] * kur
     h = a[["h23", "h24", "h25", "h26"]].fillna(0)
     a["s23"], a["s24"] = a.n22 - a.n23 - h.h23, a.n23 - a.n24 - h.h24
     a["s25"], a["s26"] = a.n24 - a.n25 - h.h25, a.n259 - a.n26 - h.h26
@@ -39,9 +45,6 @@ def dortte(d, s, n=4):
 def main():
     pd.set_option("display.width", 220); pd.set_option("display.max_rows", 200)
     d = isletme_sermayesi.hesapla().join(akim().drop(columns=["n24", "n26"]).rename(columns=lambda c: c.replace("s2", "hs2"))).join(pd.read_csv(HAM / "katman/pay.csv", index_col="kod").pay_mn)
-    g = pd.read_csv(HAM / "cagkan/deger_girdi.csv", index_col="kod")
-    d["fcf24"] = g.fcf24
-    d["fcf_ort"] = pd.concat([d.fcf / 1e6, g.fcf25, g.fcf24], axis=1).reindex(d.index).mean(axis=1)
     b = pd.read_csv(HAM / "sermaye_yapisi/bedelli.csv", index_col="kod")
     d["bedelli_sonra"] = d.index.isin(b[b.b25.notna() | b.b26.notna()].index)
     d["pd26"] = piyasa_degeri().reindex(d.index) / 1e6

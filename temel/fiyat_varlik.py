@@ -6,19 +6,18 @@
 2. İş sağlam     : son 12 ay FAVÖK'ü reel olarak 2024'ün en az %90'ı ve serbest nakit akışı artı
 3. Borç uyarısı (elemez; kullanıcının kararı), şunlardan biri tutmazsa: net borç / FAVÖK en çok 2; kısa vadeli finansal borç, nakit + serbest nakit akışından küçük; FAVÖK / ödenen faiz en az 3
 Eşikler bizim. Girdi: temel/ham/fiyat_varlik/girdi.csv (Evo; p24 31.12.2024, p26 30.12.2026 kapanışı; f24, f25 yıllık, f259 ve f26 son 12 ay
-FAVÖK, 2026/9 alım gücüyle TL; dövizle rapor edenlerin eski TL rakamı enflasyona göre taşınmadığından onlarda fd24, fd26: kendi parası), temel/ham/bilanco.csv ve nakit.csv (son bilanço), serbest nakit akışı cagkan_tarama.tara() (banka, sigorta,
-finans, holding dışarıda; GYO da burada çıkarılır). FAVÖK'ü Evo'da amortismansız olan beş şirket (AMORTISMANSIZ) sayılmaz.
+FAVÖK, 2026/9 alım gücüyle TL; dövizle rapor edenlerin eski TL rakamı enflasyona göre taşınmadığından onlarda fd24, fd26: kendi parası), bilanço, serbest nakit ve evren katman_veri.py (banka, sigorta,
+finans, holding dışarıda; GYO da burada çıkarılır). Evo'da amortismanı boş ya da eksi olan şirketlerin FAVÖK'ü eksiktir, sayılmaz.
 """
 import argparse
 from pathlib import Path
 
 import pandas as pd
 
-import cagkan_tarama
+import katman_veri
 
 HAM = Path(__file__).resolve().parent / "ham"
-TUFE_2024, TUFE_2026 = 2684.55, 3513.87 * 1.30   # 2026 sonu: kullanıcının %30 beklentisi
-AMORTISMANSIZ = ["ERBOS", "KRTEK", "PKENT", "USAK", "YAYLA"]
+TUFE_2024, TUFE_2026 = 2684.55, 4481.04 * 1.0111   # 2026: açıklanan son endeks, Kasım (Ekim 4481,04, Kasım artışı %1,11)
 
 
 def piyasa_degeri():
@@ -27,16 +26,14 @@ def piyasa_degeri():
     return (d.fiyat * d.pay_mn * 1e6).rename("piyasa_degeri")
 
 
-def hesapla(holding=None):
-    """holding: holding_isletme.oku(); verilirse adında holding olan işletmeler de eklenir (yalnız katman_excel verir, sınamaların evreni değişmez)"""
-    d = pd.DataFrame({x["k"]: {"fcf": x["fcf"] * 1e6} for x in cagkan_tarama.tara()[0]}).T
-    if holding is not None:
-        d = pd.concat([d, (holding[["fcf26"]] * 1e6).set_axis(["fcf"], axis=1)])
+def hesapla():
+    v = katman_veri.tablo()
+    d = pd.DataFrame({"fcf": v.fcf * 1e6, "odenen_faiz": v.odenen_faiz * 1e6, "sektor": v.sektor})
     d = d.join(pd.read_csv(HAM / "fiyat_varlik/girdi.csv", index_col="kod"))
-    d = d.join(pd.read_csv(HAM / "bilanco.csv", index_col="kod")[["nakit", "net_borc", "kv_fin_borc"]])
-    d = d.join(pd.read_csv(HAM / "nakit.csv", index_col="kod")["odenen_faiz"])
-    d = d.join(pd.read_csv(HAM / "piyasa.csv", index_col="kod")[["sektor", "bedelli_5y"]])
-    d = d[(d.sektor != "Gayrimenkul") & ~d.index.isin(AMORTISMANSIZ)]
+    d = d.join(katman_veri.bilanco()[["nakit", "net_borc", "kv_fin_borc"]])
+    b = pd.read_csv(HAM / "sermaye_yapisi/bedelli.csv", index_col="kod")
+    d["bedelli_5y"] = b[[f"b{i}" for i in range(22, 27)]].notna().sum(axis=1).reindex(d.index).fillna(0).astype(int)
+    d = d[(d.sektor != "Gayrimenkul") & ~v.amortisman_yok.reindex(d.index).astype(bool)]
     d = d.dropna(subset=["p24", "p26", "f24", "f26", "net_borc"]).copy()
     d["getiri"] = d.p26 / d.p24 * TUFE_2024 / TUFE_2026 - 1
     ilk, son = d.fd24.fillna(d.f24), d.fd26.where(d.fd24.notna(), d.f26)   # dövizle rapor eden: kendi parasıyla

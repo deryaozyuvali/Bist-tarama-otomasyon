@@ -3,7 +3,7 @@
     python3 temel/terminal_deger.py
 
 Tutarlı FD/FAVÖK = (serbest nakit akışı / FAVÖK) x (1 + g) / (K - g). K ve g reel; K = %10, g = 0 Adil Değer Excel'inin DCF varsayımı, %7 ve %3 katman 1'inki.
-Girdi: temel/ham/cagkan/rasyo_girdi.csv (fd: bütün geçmişin ortanca FD/FAVÖK'ü; geçmişi beş yıldan kısa olan sayılmaz), fiyat_varlik.hesapla().
+Girdi: temel/ham/guvenlik/carpan_yil_sonu.csv (yıl sonlarındaki FD/FAVÖK'ün ortancası; beş yıldan az olan sayılmaz), fiyat_varlik.hesapla().
 """
 import pandas as pd
 
@@ -23,9 +23,10 @@ def main():
     for k, g in ((.07, .03), (.07, 0), (.10, .03), (.10, 0)):
         print(f"  K %{k * 100:.0f} g %{g * 100:.0f}: çarpan {carpan(k, g):.1f} |", *(f"{1 - ((1 + g) / (1 + k)) ** n:.0%}" for n in (10, 20, 30)))
     d = fiyat_varlik.hesapla()
-    h = pd.read_csv(fiyat_varlik.HAM / "cagkan/rasyo_girdi.csv", index_col="kod")
-    d = d.join(h[["fd", "gun_fd"]])
-    d = d[(d.f26 > 0) & (d.gun_fd >= 1250) & (d.fd > 0)].copy()
+    h = pd.read_csv(fiyat_varlik.HAM / "guvenlik/carpan_yil_sonu.csv", index_col="kod").filter(regex="^e")
+    h = h.where(h > 0)
+    d["fd"] = h.median(axis=1).where(h.notna().sum(axis=1) >= 5).reindex(d.index)
+    d = d[(d.f26 > 0) & (d.fd > 0)].copy()
     d["cev"] = d.fcf / d.f26
     d["cev"] = d.cev.clip(-1, 1)
     print("\nşirket", len(d), "| FAVÖK'ün nakde dönen payı: ortanca", round(d.cev.median(), 2), "| artı olanlar", int((d.cev > 0).sum()), "ortanca", round(d.cev[d.cev > 0].median(), 2),

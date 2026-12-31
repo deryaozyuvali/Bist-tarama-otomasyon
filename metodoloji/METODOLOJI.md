@@ -1,8 +1,8 @@
 # BIST hisse seçim metodolojisi
 
 Okunan yazılardan katman katman kuruluyor. Her yazı bir katman. Yazıların metni buraya konmaz (depo herkese açık); yalnız kendi
-cümlelerimizle kurallar, kaynağı ve verilen kararlar yazılır. Sıfırdan kuruluyor: Çağkan ve GEM çalışmaları kural kaynağı değil,
-sonradan karşılaştırma için. Onların hazır verisi kullanılır.
+cümlelerimizle kurallar, kaynağı ve verilen kararlar yazılır. Sıfırdan kuruluyor: Çağkan, GEM ve adil değer çalışmalarının
+ne kuralı ne verisi ne varsayımı buraya girer (kullanıcının talimatı, 31.12.2026). Veri Evo'dan ve KAP raporlarından, `temel/katman_veri.py` ile. Kurallar numarasıyla, yazıdan mı bizden mi geldiği yanında yazılı.
 
 Kural türleri: **ELEME** (geçemeyen çıkar) · **PUAN** (sıralar) · **UYARI** (elemez, yanına yazılır) · **SORU** (elle bakılır) · **İLKE** (düşünme biçimi)
 Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da eklememiz
@@ -49,8 +49,6 @@ Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da ekleme
 | 2.2 | AYIRMA (ana listede elemez, gruplar; kullanıcı, 31.12.2026) | İş sağlam: son 12 ay FAVÖK'ü 2024'ün reel olarak en az %90'ı, serbest nakit akışı artı (dövizle rapor edende kendi parasıyla) | Fikir [Y], ölçü [B] |
 | 2.3 | UYARI (hiçbir yerde elemez) | Şirket zorla satışa düşmez: net borç / FAVÖK ≤ 2; kısa vadeli finansal borç ≤ nakit + serbest nakit; FAVÖK / ödenen faiz ≥ 3 | Fikir [Y], ölçü [B] |
 | 2.4 | İLKE | Yatırımcı zorla satışa düşmez: kredili alım yok, yakında lazım olacak para hisseye konmaz | Yazıdaki şartın bizdeki karşılığı [B] |
-| 2.5 | SORU | Satan neden satıyor? Zorunlu satış (kredi kapatma, fon çıkışı, endeksten çıkma) mı, işi bilen biri mi? | [B] |
-| 2.6 | SORU | Hissede vade yok. Fiyatı değere ne yaklaştıracak: temettü, geri alım, borç azalması? | [B] |
 | 3.1 | SORU | Büyüme kendini besliyor mu: vergi, amortisman kadar yatırım ve enflasyonun işletme sermayesinde erittiği düştükten sonra satıştan kalan pay (kr) sıfırdan büyük mü | Fikir [Y], ölçü [B] |
 | 3.2 | UYARI | FAVÖK marjı, işletme sermayesi / satış oranından küçük | [Y] |
 | 3.3 | UYARI | Net borç / FAVÖK yıldan yıla artıyor | [B] |
@@ -104,8 +102,7 @@ Katman 1 yönteminin uygulanmadığı yerler: kârının çoğunu şirkette tutu
 - **Kaynak:** Substack yazısı; yazar adı ve tarihi bekleniyor.
 - **Hesap:** `python3 temel/temettu_degeri.py [--ke 0.07]`, veri `temel/ham/temettu/girdi.csv` (30.12.2026 kapanışı).
 - **BIST sonucu:** 2026'da ödeyen finans dışı 154 şirketten 85'i düzenli ödüyor; GYO ve holdingler çıkınca 70, kârlı olanlar 51, temettüsü
-  kârla karşılanan 46, nakitle de karşılanan 26. Değeri fiyatın üstünde çıkan: Ke %7'de 13; bunların 4'ü %10'da da
-  geçiyor (dayanıklı), 9'u yalnız %7'de (aday). Ke %7 iken büyüme tavanı %2 olursa 9, %1 olursa 8, sıfır olursa 5 şirket kalıyor.
+  kârla karşılanan 46, nakitle de karşılanan 27, borçla ödemeyen 21. Değeri fiyatın üstünde çıkan: Ke %7'de 11, %10'da 3.
 - **Eksik:** 2026/9 rakamı sorguda olmayan 7 şirket (AYES, BASCM, BORSK, DOCO, ISBIR, KSTUR, SUMAS) hesaba girmedi. Temettü stopajı düşülmedi.
   Özkaynak kârlılığı yalnız üç dönemden; yazar 5-10 yıl istiyor.
 
@@ -113,9 +110,9 @@ Katman 1 yönteminin uygulanmadığı yerler: kârının çoğunu şirkette tutu
 
 - **Kaynak:** Kısa yazı (İngilizce); yazar adı ve tarihi bekleniyor.
 - **Hesap:** `python3 temel/fiyat_varlik.py [--dusus 0.40]`, veri `temel/ham/fiyat_varlik/girdi.csv` (31.12.2024 - 30.12.2026).
-- **BIST sonucu:** 377 şirketin (finans, holding, GYO dışı) ortanca iki yıllık reel getirisi −%63. Reel %40 ve fazla düşen 297 şirketin 239'unda
-  iş de bozulmuş ya da nakit yok, 58'inde iş sağlam, bunların 21'inde borç uyarısı yok, 37'sinde var. İşi sağlam oranı düşenlerde %20, ötekilerde %41.
-- **Sınırı:** Yazının varlığı vadeli kredi: vadesinde anapara döner. Hissede böyle bir gün yok (2.6). Yazı ayrıca ayakta kalanın hikâyesi;
+- **BIST sonucu:** 393 şirketin (finans, holding, GYO dışı) ortanca iki yıllık reel getirisi −%62. Reel %40 ve fazla düşen 306 şirketin 243'ünde
+  iş de bozulmuş ya da nakit yok, 63'ünde iş sağlam, bunların 25'inde borç uyarısı yok, 38'inde var.
+- **Sınırı:** Yazının varlığı vadeli kredi: vadesinde anapara döner. Hissede böyle bir gün yok. Yazı ayrıca ayakta kalanın hikâyesi;
   aynı işi yapıp satmaya zorlananlar anlatılmıyor.
 - **Eksik:** Geçmişte bu kuralın kazandırıp kazandırmadığı sınanmadı. Perakendecide ödenen faizin içinde kira ve vade farkı olabilir
   (MGROS, SOKM, BIZIM): 2.3'te haksız yere kalmış olabilirler. 2024 kârı çok düşük olanlarda FAVÖK artışı abartılı görünür (KENT, KNFRT).
@@ -129,8 +126,8 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **Hesap düzeltmesi:** Yazının %15 büyüme örneğinde nakit −33 değil **−69** (35'lik bir kalem unutulmuş). Marjın işletme sermayesi oranından küçük olması büyümeyi
   imkânsız kılmaz; sınır büyüme = k / (w − k) (k: satıştan kalan nakit payı, w: işletme sermayesi / satış).
 - **Hesap:** `temel/isletme_sermayesi.py`, veri `temel/ham/isletme_sermayesi/girdi.csv`.
-- **BIST sonucu:** 375 şirketin 143'ünde enflasyon düzeltmesinden sonra büyümeye para kalmıyor. 2024 sonundan bugüne: yazarın ölçüsünde kötü olanların (marj < w, 217 şirket)
-  reel getirisi −%65, FAVÖK'ünü koruyan %37; ötekilerin −%56 ve %53. Bizim ölçümüzde fark daha az (−%65 / −%61). Bu yüzden 3.2 uyarı, 3.1 soru; ikisi de elemez.
+- **BIST sonucu:** 392 şirketin 148'inde enflasyon düzeltmesinden sonra büyümeye para kalmıyor. 2024 sonundan bugüne: yazarın ölçüsünde kötü olanların (marj < w, 228 şirket)
+  reel getirisi −%65, FAVÖK'ünü koruyan %38; ötekilerin −%56 ve %51. Bizim ölçümüzde fark daha az (−%65 / −%61). Bu yüzden 3.2 uyarı, 3.1 soru; ikisi de elemez.
 
 ### Katman 4: Telekom (5 Eylül 2026)
 
@@ -157,9 +154,8 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **2.3'e etkisi:** Perakendecide ödenen faizin içinde vade farkı ve kira var; faiz karşılama uyarısı orada tek başına kullanılmaz.
 - **Yazardan, sonradan eklenen:** Yatırım satışın %2-3'ü olağan. İyi bir mağaza parasını yaklaşık 2,5 yılda çıkarır. Çok hızlı büyüyenin sonradan mağaza kapatma ihtimali yüksek. Büyüyemeyen perakendeci borçlanır, düşüş hızlı olur.
   Oturmuş büyük zincirde marj ortalamasına döner (sınanmadı). Fiyatı BIM belirler. Pazar doydukça ayıran şey verimlilik yatırımı olacak. "Şimdi al sonra öde" büyürse tahsilat süresini uzatabilir.
-- **6.4'ün sonucu:** `temel/bakim_yatirimi.py`; 2024 ve 2025 KAP tablolarından, son 12 ay düzeltilmiş rakamdan. Ölçülen 441 şirketin 74'ünde üç yılın yatırımı yıpranmanın yarısından az. Güvenlik payını kaybedenler: BAKAB (oran 0,42; karamsar değer / fiyat 2,19'dan 0,78'e),
-  BRKSN (0,42; 1,34'ten 0,67'ye), AYDEM (0,18; 1,71'den eksiye). Normal değer değişmedi. Tablosu olmayanda yalnız son 12 ay kullanılır.
-  AYDEM'de amortisman yeniden değerlenmiş santrallerden geliyor, gerçek ihtiyaç daha az olabilir. ARASE kural dışında: şebeke yatırımını işletme bölümüne yazıyor, serbest nakdinden zaten düşülmüş.
+- **6.4'ün sonucu:** `temel/bakim_yatirimi.py`; 2024 ve 2025 KAP tablolarından. Ölçülen 463 şirketin 80'inde üç yılın yatırımı yıpranmanın yarısından az. Güvenlik payını kaybedenler: BAKAB, BRKSN. Tablosu olmayanda yalnız son 12 ay kullanılır.
+  ARASE kural dışında: şebeke yatırımını nakit akışının "diğer" satırına yazıyor; serbest nakdinden düşüldü (KAP tablosundan, 3 yılda yılda 4,9 milyar TL).
 
 ### Katman 7: Sermaye yapısı (6-27 Haziran 2026, dört yazı) ve döviz borcu notu (tarih yok)
 
@@ -176,11 +172,19 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 
 - **Özü:** Fikir veriyle güncellenir; kötü haber fiyata yavaş girer.
 - **Hesap:** `temel/bayes.py`, veri `temel/ham/bayes/` (639 şirketin çeyreklik FAVÖK'ü, sekiz dönem).
-- **BIST sonucu:** Yön doğru, etki küçük. Çeyreklik reel FAVÖK'ü yarıdan çok düşen, sonraki iki dönemde piyasanın 4,3 puan gerisinde kaldı. İlk kötü çeyrek −1,4 puan, üst üste ikinci −4,2; ikinciden sonra üçüncünün de kötü gelme ihtimali %73. Üst üste iki iyi çeyrek +5,1.
+- **BIST sonucu, kısa süre (2024-2026):** Yön doğru, etki küçük. Çeyreklik reel FAVÖK'ü yarıdan çok düşen, sonraki iki dönemde piyasanın 4,3 puan gerisinde kaldı; üst üste ikinci kötüden sonra −4,2 puan.
 - **Yazarla ayrıldığımız yer:** Yazar uzun vadeli alımda kötü bir-iki çeyreği ekleme fırsatı da sayıyor. Karar orta yol (8.2): ilkinde olabilir, ikincisinden sonra düzelme beklenir. Söz konusu olan fiyatın değil işin düşmesi.
-- **BIST sonucu, bir yıl tutunca:** Ekleme ilk kötü çeyrekten sonra yapılsaydı piyasayla aynı (−0,5 puan); ikinciden sonra −4,9; net borcu yoksa −2,1, net borçluysa −8,4. Farklar küçük, süre bir yıl: çok yıllık vade sınanamadı.
-- **Düzeltme (31.12.2026):** Burada "iki kötüden sonra düzelen +3,5" yazıyordu; o ölçüm yalnız bir kötü çeyreği şart koşuyordu. Gerçekten iki kötüden sonra düzelen 114 örnekte bir yıllık fark ortanca hisseye göre +3,3 puan; aynı dönemlerden rastgele seçilen gruplar da bu kadarını sık sık yapıyor, kanıt sayılmaz. BIST 100'e göre ortanca −22 puan, endeksi geçen %32 (bütün hisselerde −16 ve %34). 8.2 kararı değişmedi, dayanağı zayıfladı.
-- **Düzelmeyi önceden bilmek:** İki kötüden sonraki çeyrek 674 örnekte %26 düzeldi; son iki çeyreğin ortalaması geçen yılın aynı çeyreğinin 1,2 katını geçiyorsa %65 (81 örnek). Fiyata yansımadı: o 81 örnekte sonraki dönem ortanca −4 puan, endeksi geçen %37. Yani düzelme tek başına alım nedeni değil, ucuzluk şartının üstüne ek bilgi.
+- **"İki kötü çeyrek", uzun geçmiş (31.12.2026):** Önce "kâr verisi 2022 sonunda başlıyor" denmişti, yanlıştı: Evo'da gelir tablosu, nakit akışı ve bilanço 2016'ya gidiyor, yalnız hazır FAVÖK satırı 2021 sonunda başlıyor. FAVÖK
+  parçalarından hesaplandı, sınama 34 çeyreğe çıktı (2017 1. çeyrek - 2022 3. çeyrek ve 2024 1. çeyrek - 2026 3. çeyrek; arada enflasyon muhasebesine geçiş yılı karşılaştırılamıyor). 1.662 örnek, 1.288'inin bir yıllık fiyatı var:
+
+  | Ne zaman alınırsa | Sonraki çeyrek işi artıda | Bir yıl sonra işi artıda | Bir yılda ortanca hisseden fark | Ortanca hisseyi geçen |
+  |---|---|---|---|---|
+  | Herhangi bir çeyrek | %52 | %54 | 0 | %50 |
+  | İlk kötü çeyrekten sonra | %41 | %64 | 0 puan | %49 |
+  | Üst üste ikinci kötüden sonra | %30 | %61 | −5 puan | %45 |
+  | İki kötüden sonra düzelen ilk çeyrekte | %56 | %45 | +3 puan | %53 |
+
+  İş çoğu kez düzeliyor (bir kısmı kendiliğinden: karşılaştırılan çeyrek kötü), ama ikinci kötü çeyrekte alan ortancanın gerisinde kalmış. Düzelmeyi bekleyen az da olsa önde. Yıldan yıla değişiyor: 2019'da +4, 2021 ve 2022'de −14 puan. 8.2 kararını destekliyor, etkisi küçük; tek başına alım nedeni değil.
 
 ### Katman 9: Güvenlik marjı (19 Mayıs 2026)
 
@@ -188,15 +192,14 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **Hesap düzeltmesi:** Yazarın örneğindeki "20 puanlık marj" (Ke %40, beklenen %60) aslında fiyatın değerin yalnız **%12,5** altında olması demek (1,60 / 1,40 = 1,14). Pay, getiri farkıyla değil değer / fiyatla ölçülür.
 - **Hesap:** `temel/guvenlik_marji.py`, veri `temel/ham/guvenlik/` (2017-2026, 3.491 şirket-yıl).
 - **BIST sonucu:** PD/DD'si en düşük beşte bir üç yılda ortanca 1,48 kat, en yüksek 1,07; yarısını kaybeden %11'e karşı %24. FD/FAVÖK'te fark daha az (1,31 / 1,09), F/K'da çok az (1,26 / 1,15). "Kötü yılda korur" çıkmadı: kötü yıllarda fark yok.
-  9.1'i bugün katman 1 listesinden FROTO (3,05; kötüde 1,18) ve NTGAZ (2,90; 1,13) geçiyor; CLEBI (2,50; 0,97) sınırda.
 
 ### Katman 10: Terminal değer #1 (22 Şubat 2026)
 
 - **Özü:** İndirgenmiş nakit akışında değerin çoğu son yıldan sonraki tahminden gelir; onu çarpanla değil nakitle sına.
 - **Hesap notu:** Yazının iki yöntemi ancak yaklaşık %3,5 sonsuz büyümeyle aynı yere çıkıyor; sermaye maliyetindeki indirim yapılmazsa toplam değer %8 düşüyor.
 - **Hesap:** `temel/terminal_deger.py`.
-- **BIST sonucu:** Reel Ke %7, büyüme %3 iken değerin %32'si ilk 10 yıldan; Ke %10, büyüme 0 iken %61'i. 230 şirkette FAVÖK'ün serbest nakde dönen ortanca payı %13. Kendi geçmiş çarpanını Ke %10 ve sıfır büyümeyle taşıyan 28 şirket.
-  FAVÖK'ten nakde dönüş: FROTO %88, CLEBI %82, AKSA %77, BIMAS %44, NTGAZ %35, TBORG %28, TCELL %6.
+- **BIST sonucu:** Reel Ke %7, büyüme %3 iken değerin %32'si ilk 10 yıldan; Ke %10, büyüme 0 iken %61'i. 242 şirkette FAVÖK'ün serbest nakde dönen ortanca payı %15. Kendi geçmiş çarpanını Ke %10 ve sıfır büyümeyle taşıyan 33 şirket.
+  FAVÖK'ten nakde dönüş: FROTO %88, CLEBI %90, AKSA %82, BIMAS %41, NTGAZ %35, TBORG %28, TCELL %2.
 
 ### Katman 11: Derin değer (24 Ocak - 14 Şubat 2026, dört yazı)
 
@@ -204,8 +207,8 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **Hesap:** geçmiş `temel/guvenlik_marji.py`, bugünkü liste `temel/derin_deger.py`.
 - **BIST sonucu, geçmiş:** En düşük PD/DD'li beşte birin içinde zarar edenler üç yılda ortanca 1,89 kat, kâr edenler 1,32 (ilk yıl zarar edenler geride: −%9). Yıllar eşitlenince fark 1,81 / 1,61'e iniyor; örnek küçük (118) ve batanlar eksik.
   Ucuzların içinde son 3 yılda bedelli yapanlar 0,79, yapmayanlar 1,67: "kötü patron" bedelliyle geldiğinde para kazandırmamış. "Betası düşüktür" çıkmadı (0,98).
-- **BIST sonucu, bugün (30.12.2026 fiyatıyla):** 583 şirketten 206'sının PD/DD'si 0,5'in altında, 67'sinin temkinli net varlığı eksi. Piyasa değeri temkinli net varlığın yarısından az
-  olan 9: RUBNS, EUHOL, MERIT, MNDRS, YYAPI, EDIP, IHGZT ve net varlığı eridiği için elenen ASGYO, OZGYO. Çift iskontolu yalnız RUBNS; EDIP sınırın hemen dışında. Yazarın istediği
+- **BIST sonucu, bugün (30.12.2026 fiyatıyla):** 567 şirketten 198'inin PD/DD'si 0,5'in altında. Piyasa değeri temkinli net varlığın yarısından az
+  olan 9: RUBNS, EUHOL, MERIT, MNDRS, YYAPI, EDIP, IHGZT ve net varlığı eridiği için elenen ASGYO, OZGYO. Çift iskontolu yalnız RUBNS; Sektörün kendisi pahalıysa karşılaştırma borsanın ortancasıyla yapılır. Yazarın istediği
   "düzinelerce" pay bugün bu ölçüyle dolmuyor.
 - **Düzeltme (31.12.2026):** ilk hesap eski tarihli piyasa değeri kullanıyordu; ayrıca tek çeyrekten gelen FAVÖK artık "normal yıl" sayılmıyor (EUHOL).
 - **Yazardan, sonradan eklenen:** "İnceleyince beğendiğinden kaçın, cesaret edemediğini al": kötünün iyisi zaten doğru fiyatlanmıştır. Bizim 11.3 (sık bedelliyi elemek) buna ters; dayanağı BIST sonucu. Hisse 3-5 kat yapınca satılır.
@@ -230,9 +233,9 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **Özü:** Borç / FAVÖK sabit kalsa da şirketin değeri düşünce borcu yenilemek zorlaşır. Merton (1974): hisse, varlıklar üzerinde bir alım hakkıdır; temerrüde uzaklık değer / borç ile oynaklıktan çıkar.
 - **Not:** Model bir varsayımdır, kanıt değil. "V" piyasadan alınınca piyasanın kötümserliği de içine girer.
 - **Hesap:** `temel/borc_yastigi.py` (`temel/ham/katman/`: pay sayısı, 30.12.2026 fiyatı, oynaklık).
-- **BIST sonucu:** 2024 sonunda net borçlu 177 şirket. Borç / FAVÖK'ü en yüksek dörtte birin %39'u reel %75'ten çok kaybetti, %20'si bedelli yaptı; en düşükte %9 ve %4. Değer / borç'un en ince dörtte birinde %33 ve %13, en kalında %18 ve %5.
+- **BIST sonucu:** 2024 sonunda net borçlu 187 şirket. Borç / FAVÖK'ü en yüksek dörtte birin %36'sı reel %75'ten çok kaybetti, %19'u bedelli yaptı; en düşükte %6 ve %4. Değer / borç'un en ince dörtte birinde %32 ve %13, en kalında %17 ve %4.
   Yani BIST'te borç / FAVÖK daha iyi ayırdı; değer / borç onun yanına ekleniyor, yerine geçmiyor. FAVÖK'ünün 2 katından çok borçlu olup yastığı da ince olanların %17'si bedelli yaptı, kalın olanların %6'sı.
-- **Bugün:** 247 net borçlu şirketin 77'si 13.1'e takılıyor. Borç / FAVÖK'ü 2'nin altında olduğu hâlde takılanlar: ALVES, BESLR, BIZIM, KOTON, SUWEN, TKNSA.
+- **Bugün:** 260 net borçlu şirketin 80'i 13.1'e takılıyor. Borç / FAVÖK'ü 2'nin altında olduğu hâlde takılanlar: ALVES, BESLR, BIZIM, KOTON, SUWEN, TKNSA.
 
 ### Katman 14: Hissedara düşen serbest nakit (jfjgfjk'nin Hatıra Defteri; tarih yok)
 
@@ -241,12 +244,11 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **Not:** Hesapları doğru (120 / 0,20 = 600). Kısa yolda "net borçtaki değişim" azalış olarak okunmalı, artış değil. Vergi: nakit akış tablosundan gidilirse ödenen vergi zaten faizin vergi avantajını içerir, faiz bir daha (1 - vergi) ile çarpılmaz.
   Örnekteki %20 büyüme enflasyonun altındaysa şirket reel olarak küçülüyordur; biz bu yüzden reel hesaplıyoruz.
 - **Bizim eklediğimiz [B]:** Kısa yol 2026/9 alım gücüyle hesaplanınca kendiliğinden reel faizi düşer: borçlunun borcu, nakitlinin nakdi enflasyonla erir. Nakit değeri artık iki yoldan bulunuyor, küçüğü yazılıyor (14.1).
-- **Hesap:** `temel/hissedar_nakdi.py` (`temel/ham/hissedar_nakdi/`). 2020 ve öncesinin net borcu Evo'da yok, "uzun vadede belirler" iddiası sınanamadı.
-- **BIST sonucu, asıl kazanç:** Üç yılın serbest nakdi artı olan 176 şirketin 64'ünde (%36) hissedara kalan eksi. Net borcu FAVÖK'ün 4 katını aşanlarda bu %65, net nakitlilerde %21.
-- **BIST sonucu, getiri:** İki yılda ayırma gücü zayıf: 2024 sonunda en yüksek verimli dörtte bir reel -%62, en düşük -%65; sıra korelasyonu 0,10 (serbest nakitte 0,02). %75'ten çok kaybedenler %18'e %30. 2023 verimiyle 2024 getirisi: en düşük -%20, en yüksek -%2.
-- **BIST sonucu, "borçlanıp temettü ödemezler":** Tutmuyor. Dağıttığı, FAVÖK'ünün %10'unu geçen 71 şirketin 48'inde hissedara kalan dağıtılana yetmemiş, 35'i net borçlu (FROTO 0,90, BRISA 0,61, DOAS 0,23, TTRAK 0,18; AKSA, SISE, TOASO, ENJSA eksi).
-- **Listeye etkisi:** Güvenlik payı olanlar 18'den 10'a, 1.2 kararıyla FROTO da çıkınca 9'a indi (6.4 kararıyla sonra 6'ya: BAKAB, BRKSN, AYDEM de çıktı): NTGAZ (temettüyle); ARASE, MACKO, MERIT, PCILT, BAKAB, BRKSN, YUNSA, AYDEM (nakitle). Düşen sekizi: MAVI, SOKM, LOGO, BRISA, BIZIM, SILVR, SNICA, KARSN. MERIT'in değeri iştirak ve yatırımlarından.
-- **Sınır:** Şirket alımı, uzun vadeli fona giden para, yeni mağaza kiraları ve kur farkı da net borcu değiştirir; hızlı büyüyen şirketi cezalandırır (MAVI, SOKM). Dövizle rapor edenlerde ölçülmedi (CLEBI), onlarda yalnız ilk yol var.
+- **Hesap:** `temel/hissedar_nakdi.py` (`temel/ham/hissedar_nakdi/`). Net borç satırı Evo'da 2021 sonunda başlıyor; daha eski yıllar bilançodaki borç kalemlerinden kurulabilir, "uzun vadede belirler" iddiası henüz sınanmadı.
+- **BIST sonucu, asıl kazanç:** Üç yılın serbest nakdi artı olan 188 şirketin 67'sinde (%36) hissedara kalan eksi. Net borcu FAVÖK'ün 4 katını aşanlarda bu %52, net nakitlilerde %22.
+- **BIST sonucu, getiri:** İki yılda ayırma gücü zayıf: 2024 sonunda en yüksek verimli dörtte bir reel -%61, en düşük -%65; sıra korelasyonu 0,10 (serbest nakitte 0,08). %75'ten çok kaybedenler %17'ye %30. 2023 verimiyle 2024 getirisi: en düşük -%20, en yüksek -%2.
+- **BIST sonucu, "borçlanıp temettü ödemezler":** Tutmuyor. Dağıttığı, FAVÖK'ünün %10'unu geçen 76 şirketin 52'sinde hissedara kalan dağıtılana yetmemiş, 39'u net borçlu (FROTO 0,90, BRISA 0,61, DOAS 0,23, TTRAK 0,18; AKSA, SISE, TOASO, ENJSA eksi).
+- **Sınır:** Şirket alımı, uzun vadeli fona giden para, yeni mağaza kiraları ve kur farkı da net borcu değiştirir; hızlı büyüyen şirketi cezalandırır (MAVI, SOKM). Dövizle rapor edenler kendi parasıyla ölçülür (`ham/katman/doviz.csv`): PGSUS bu ölçümle listeden çıktı, uçak borcu nakdinden hızlı artıyor.
 
 ## Yazılarla karşılaştırma (31.12.2026)
 
@@ -255,13 +257,21 @@ Bize metin olarak gelmeyenler: yazıların tablo, grafik ve resimleri (Gordon ç
 
 ## Excel
 
-`python3 temel/katman_excel.py` -> `results/temel/2026-12-31/Katmanli_Hisse_Secimi.xlsx`: Ana liste, Ucuz çıkmayanlar, Nakdi eksi olanlar, Derin değer, Bütün şirketler, Kurallar. Öteki Excel'lerden ayrı durur (kullanıcının kararı).
+`python3 temel/katman_excel.py` -> `results/temel/2026-12-31/Katmanli_Hisse_Secimi.xlsx`: Ana liste, Ucuz çıkmayanlar, Nakdi eksi olanlar, Derin değer, Bütün şirketler, Kurallar. Öteki Excel'lerden ayrı durur (kullanıcının kararı). "Kurallar" sayfasında her satırın hangi yazıdan ya da kimin kararından geldiği yazar.
+
+**Yeniden kuruluş (31.12.2026).** Kullanıcı eski çalışmaların bu taramaya karıştığını fark etti. Karışan seçim kuralı değil veriydi: serbest nakit tanımı ve şirket düzeltmeleri, şirket evreni, iştirak ve "diğer borç" kalemleri, 30 kat çarpan sınırı,
+%30 enflasyon beklentisi, amortismansız şirket listesi. Hepsi çıkarıldı; nakit, borç ve kâr Evo'dan baştan çekildi, 2025/9'un ilk hâli, kira borcu ve denetçi görüşü KAP tablolarından alındı. Ana listedekilerin nakit rakamı KAP tablolarıyla tek tek karşılaştırıldı
+(AAGYO, MASFN, SSAAT'ın 2025 tablosu arşivde yok, onlarda yalnız 2026/9 karşılaştırıldı). İştirak ve yatırımlar artık değere katılmıyor, soru olarak yazılıyor. On yılın nakdi bilgi olarak eklendi [B].
+- **Ana liste, 23 şirket:** 1) NTGAZ DERIM PCILT TUPRS YUNSA ARASE YKSLN MACKO KLMSN; 2) AFYON BNTAS ULUUN LILAK TEZOL GOKNR DYOBY; 3) AAGYO AKSGY EDIP KRTEK MASFN SSAAT TATGD.
+- **Çıkanlar:** MERIT (değeri işten değil iştirak ve yatırımlarından geliyordu), GSDDE ve MCARD (kötü hesapta fiyatını karşılamıyor), PGSUS (faizden sonra hissedara kalan eksi). **Girenler:** DERIM, YKSLN, KLMSN, MASFN, TATGD.
+- **Düzeltilen iki tuzak:** DITAS'ın işletme nakdindeki para ortağından aldığı borç; ARASE ve ENJSA'nın şebeke yatırımı yatırım satırında değil "diğer"de.
+- **Sınır:** Şirketlerin kendi tablolarındaki sınıflama hataları yalnız ana listede kontrol edildi; öteki şirketlerde rakam Evo'da nasılsa öyle.
 
 ## Kararlar ve çelişkiler
 
 | Konu | Durum |
 |---|---|
-| Çağkan ve GEM ile ilişki | Sıfırdan kuruluyor; kullanıcı itiraz ederse değişir |
+| Çağkan, GEM ve adil değer ile ilişki | **Karar (31.12.2026), kullanıcı:** hiçbir şeyi bu çalışmaya girmez: ne kural ne veri ne varsayım. Yalnız gönderilen yazılar, Evo ve KAP |
 | Reel Ke | **Karar (31.12.2026): %7**, kullanıcı. Yazarın %42 örneği %25 enflasyonda reel %13,6 eder |
 | Ke ile risksiz getiri | **Karar (31.12.2026), kullanıcı: %7 kalır**, tahvil karşılaştırması bilinerek. Gerilim sürüyor: Yazar Ke'nin uzun vadeli risksiz getirinin üstünde olmasını istiyor. 10 yıllık tahvil Aralık 2026 sonunda %37,7: reel %7'yi ancak 10 yıllık ortalama enflasyon %28,7 olursa verir, daha düşükse tahvil daha çok kazandırır. %7'nin savunması: bugünkü reel faiz kalıcı değil, uzun vadeli normal oran alınır (yazar da aşırı faiz dönemlerinde bunu öneriyor). Önlem: 1.6a |
 | Adil değer Excel'i | O çalışma reel %10 kullanıyor; değiştirilmedi |
@@ -281,7 +291,7 @@ Bize metin olarak gelmeyenler: yazıların tablo, grafik ve resimleri (Gordon ç
 | Katman 13 ile 2: düşen fiyat | **Karar (31.12.2026), kullanıcı:** 13.1 uyarı kalır; düşen hissede net borcu olmayan öne alınır |
 | Katman 14 ile 9 (nakit yöntemi) | **Karar (31.12.2026), kullanıcı: kalır.** eski yöntem net borcu düşüyor ama brüt borcun faizini görmüyordu; iki yolun küçüğü alınıyor |
 | Katman 14 ile 1.2: temettü neyle karşılanmalı | **Karar (31.12.2026), kullanıcı:** faizden sonra kalanla da karşılaştırılır; FROTO ve AKSA temettü listesinden çıktı. Bizim ayrıntımız: kural yalnız net borçluya uygulanıyor, kasasından ödeyene not düşülüyor (NTGAZ 0,98, EGPRO, BASGZ, MAVI, TBORG); herkese uygulansa beşi de çıkardı |
-| Katman 6 ile 9: yatırımını kısan şirketin nakdi | **Karar (31.12.2026), kullanıcı:** karamsar hesapta yatırım en az yıpranma kadar sayılır (6.4). BAKAB, BRKSN ve AYDEM güvenlik payını kaybetti; kalan 6: NTGAZ, ARASE, MACKO, MERIT, PCILT, YUNSA |
+| Katman 6 ile 9: yatırımını kısan şirketin nakdi | **Karar (31.12.2026), kullanıcı:** karamsar hesapta yatırım en az yıpranma kadar sayılır (6.4). BAKAB ve BRKSN güvenlik payını kaybediyor |
 | Katman 8: iş kötüyken ekleme (8.2) | **Karar (31.12.2026), kullanıcı: orta yol.** İlk kötü çeyrekte gerekçe duruyorsa eklenebilir; ikinci kötüden sonra eklenmez, ilk düzelen çeyrek beklenir. %20 tavanı (12.3) her durumda geçerli |
-| Giriş kapısı: 2.1 ve 2.2 ana listeye girişi kesiyordu | **Karar (31.12.2026), kullanıcı:** ana liste, güvenlik payı (9.1) olan herkes; ölçü aynı. 2.1 belgede puan olduğu hâlde Excel'de şart yapılmıştı: payı olan 22 şirketin 16'sı görünmüyordu. Üç grup: 1) işi sağlam (7: NTGAZ MERIT PCILT TUPRS YUNSA ARASE MACKO), 2) işi geriliyor (9: AFYON BNTAS ULUUN GSDDE LILAK TEZOL GOKNR PGSUS DYOBY), 3) ayrı incelenmeli: gayrimenkul, kısa geçmiş, eksik FAVÖK (6: AKSGY EDIP AAGYO KRTEK MCARD SSAAT). Kapıdan geçip ucuz çıkmayan 59 şirket ayrı sayfada |
-| Holding adlı işletmeler | Adında holding geçen ama kendi işini yapanlar (DEVA, PETKM, TAVHL, TKFEN) ile holdingler nakit ölçüsüne girmiyor: ucuz olup olmadıkları bilinmiyordu. **Karar (31.12.2026), kullanıcı: eklensin.** `temel/holding_isletme.py`: 21 şirket (finans işi yok, satışı varlığının en az %5'i, iştirak ve finansal yatırımı %40'tan az, özkaynağının yarısından çoğu kendi ortaklarının; sınırlar bizim). Hiçbiri güvenlik payını geçmedi. Normalde ucuz görünüp kötüde kalanlar: ECOGR 3,46 ve eksi, MOGAN 2,02 ve eksi. DEVA firma yolundan 3,77, hissedar yolundan 0,68. TKFEN'in 2025 raporunda sınırlı olumlu görüş ve süreklilik belirsizliği var |
+| Giriş kapısı: 2.1 ve 2.2 ana listeye girişi kesiyordu | **Karar (31.12.2026), kullanıcı:** ana liste, güvenlik payı (9.1) olan herkes; ölçü aynı. 2.1 belgede puan olduğu hâlde Excel'de şart yapılmıştı: payı olan 22 şirketin 16'sı görünmüyordu. Üç grup: işi sağlam, işi geriliyor, ayrı incelenmeli (bugünkü üyeler Excel bölümünde). Kapıdan geçip ucuz çıkmayan 59 şirket ayrı sayfada |
+| Holding adlı işletmeler | Adında holding geçen ama kendi işini yapanlar (DEVA, PETKM, TAVHL, TKFEN) ile holdingler nakit ölçüsüne girmiyor: ucuz olup olmadıkları bilinmiyordu. **Karar (31.12.2026), kullanıcı: eklensin.** 21 şirketin listesi `katman_veri.py`, `ISLETEN_HOLDING`; hiçbiri güvenlik payını geçmiyor. TKFEN'in 2025 raporunda sınırlı olumlu görüş ve süreklilik belirsizliği var |

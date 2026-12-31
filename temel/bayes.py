@@ -4,6 +4,8 @@
 
 Girdi (Evo): temel/ham/bayes/favok_ceyrek.csv (çeyreklik FAVÖK, milyon TL, 2026/9 alım gücü), fiyat.csv (her bilanço döneminin son açıklama gününden sonraki
 kapanışlar). Çeyrek geçen yılın aynı çeyreğiyle karşılaştırılır; getiri, son açıklama gününden bir sonrakine kadar, o dönemin hisse ortancasından fark.
+Uzun geçmiş: efk_ceyrek.csv ve amortisman_ceyrek.csv (2016-2022, o günün parasıyla; yıllık TÜFE ile reele çevrilir), fiyat_10yil.csv. 2022/12-2023/12 arası karşılaştırılamıyor: enflasyon muhasebesine
+geçiş yılı, önceki yılın aynı çeyreği iki ayrı ölçüde. Karşılaştırılabilen: 2017 1. çeyrek - 2022 3. çeyrek (23 çeyrek) ve 2024 1. çeyrek - 2026 3. çeyrek (11 çeyrek).
 Haber günü ile son açıklama günü arasında oynayan fiyat burada görünmez. Dövizle rapor edenler ve gelir tablosu bu kalıpta olmayanlar (banka, sigorta) dışarıda.
 """
 import numpy as np
@@ -50,19 +52,67 @@ def main():
     uzun(t)
 
 
-def uzun(t):
-    """Kural 8.2 ve 8.3: kötü çeyrekten sonra eklenip yaklaşık bir yıl (dört dönem) tutulsaydı; fark aynı dönemin hisse ortancasından"""
-    p = pd.read_csv(HAM / "bayes/fiyat.csv", index_col="kod")
+# yıllık TÜFE, çeyrek sonu (TÜİK)
+TUFE = dict(zip([(y, c) for y in range(17, 23) for c in (1, 2, 3, 4)], (11.29, 10.90, 11.20, 11.92, 10.23, 15.39, 24.52, 20.30, 19.71, 15.72, 9.26, 11.84, 11.86, 12.62, 11.75, 14.60, 16.19, 17.53, 19.58, 36.08, 61.14, 78.62, 83.45)))
+XU100_10 = dict(zip("1703 1705 1708 1711 1803 1805 1808 1811 1903 1905 1908 1911 2003 2006 2008 2011 2103 2105 2108 2111 2203 2205 2208 2211 2303 2305 2308 2311".split(),
+                    (894.46, 964, 1086.15, 1077.17, 1172.02, 1022.58, 887.35, 932.97, 1033.04, 867.71, 960.32, 1053.8, 878.88, 1151.9, 1126.8, 1292.99, 1555.47, 1449.82, 1444.63, 1702.49, 2079.38, 2372.35, 3062.49, 4657, 5121.57, 4466.19, 7796.65, 7665.87)))
+
+
+def _satir(D, p, endeks, gunler, donem):
+    """D: çeyreklerin reel yıllık değişimi (sütunlar sırayla), gunler: her çeyreğin rakamı açıklandıktan sonraki fiyat günü"""
+    s, c = [], list(D.columns)
+    for i, k in enumerate(c):
+        if i < 1:
+            continue
+        a = gunler[i]
+        g = pd.DataFrame({"d": D[k], "o1": D[c[i - 1]], "o2": D[c[i - 2]] if i > 1 else np.nan, "s1": D[c[i + 1]] if i + 1 < len(c) else np.nan, "s2": D[c[i + 2]] if i + 2 < len(c) else np.nan,
+                          "s4": D[c[i + 4]] if i + 4 < len(c) else np.nan})
+        b = gunler[i + 4] if i + 4 < len(gunler) else None
+        g["yil"] = p["p" + b] / p["p" + a] - 1 if b else np.nan
+        g["endeks"] = (1 + g.yil) / (endeks[b] / endeks[a]) - 1 if b else np.nan
+        g["yil"] -= g.yil[D.index.intersection(g.index[g.d.notna()])].median()
+        s.append(g.assign(ceyrek=k, donem=donem))
+    return pd.concat(s).reset_index(names="kod")
+
+
+def uzun_tablo():
+    doviz = pd.read_csv(HAM / "fiyat_varlik/girdi.csv", index_col="kod").fd24.dropna().index
+    oku = lambda f: pd.read_csv(HAM / f"bayes/{f}.csv", index_col="kod")
+    e, a, p1, q, p2 = oku("efk_ceyrek"), oku("amortisman_ceyrek"), oku("fiyat_10yil"), oku("favok_ceyrek"), oku("fiyat")
+    a = a.reindex(e.index)
+    f = pd.DataFrame({k[1:]: e[k] + a["a" + k[1:]] for k in e.columns}).drop(index=doviz, errors="ignore")
+    D1 = pd.DataFrame({f"{y}{c}": f[f"{y}{c}"] / (f[f"{y - 1}{c}"].where(lambda v: v > 0) * (1 + TUFE[y, c] / 100)) - 1 for y, c in TUFE})
+    q = q.drop(index=doviz, errors="ignore")
+    D2 = pd.DataFrame({f"{y}{c}": q[f"q{y}{c}"] / q[f"q{y - 1}{c}"].where(lambda v: v > 0) - 1 for y in (24, 25, 26) for c in (1, 2, 3, 4) if (y, c) != (26, 4)})
+    # 2024'ün ilk iki çeyreğinin fiyatı elde yok: getiri 2024 3. çeyrekten başlar
+    g1, g2 = [k for k in XU100_10 if k != "1703"], ["2405", "2409"] + list(XU100)
+    p2 = p2.assign(p2405=np.nan, p2409=np.nan)
+    return pd.concat([_satir(D1, p1.reindex(D1.index), XU100_10, g1, "2017-2022"), _satir(D2, p2.reindex(D2.index), {**XU100, "2405": np.nan, "2409": np.nan}, g2, "2024-2026")], ignore_index=True)
+
+
+def uzun(_=None):
+    """Kural 8.2 ve 8.3: kötü çeyrekten sonra iş ne yaptı, hisse bir yıl tutulsaydı ne oldu"""
+    t = uzun_tablo()
     n24 = pd.read_csv(HAM / "hissedar_nakdi/akim.csv", index_col="kod").n24
-    f, D = list(p.columns), [x[0] for x in DONEM]
-    t = t.drop(columns="grup").reset_index(names="kod")
-    t["yil"] = [p[f[D.index(d) + 4]].get(k) / p[f[D.index(d)]].get(k) - 1 if D.index(d) + 4 < len(f) else np.nan for k, d in zip(t.kod, t.donem)]
-    x = list(XU100.values())
-    t["endeks"] = (1 + t.yil) / t.donem.map(lambda d: x[D.index(d) + 4] / x[D.index(d)] if D.index(d) + 4 < len(f) else np.nan) - 1
-    t["yil"] -= t.groupby("donem").yil.transform("median")
-    n, kotu, once, iki = t.kod.map(n24), t.d <= -.2, t.onceki <= -.2, (t.onceki <= -.2) & (t.onceki2 <= -.2)
-    g = {"ilk kötü": kotu & (t.onceki > -.2), "ikinci kötü": kotu & once, "ikinci kötü, net borcu yok": kotu & once & (n <= 0), "ikinci kötü, net borçlu": kotu & once & (n > 0), "bir kötüden sonra düzelen": (t.d >= 0) & once, "iki kötüden sonra düzelen": (t.d >= 0) & iki, "hepsi": t.d.notna()}
-    print("\nbir yıl tutulsa\n", pd.DataFrame({k: {"n": t[m].yil.notna().sum(), "fark": t[m].yil.median(), "geride kalan": (t[m].yil.dropna() < 0).mean(), "BIST 100'den fark": t[m].endeks.median(), "BIST 100'ü geçen": (t[m].endeks.dropna() > 0).mean()} for k, m in g.items()}).T.round(3).to_string())
+    k0, k1, k2 = t.d <= -.2, t.o1 <= -.2, t.o2 <= -.2
+    t["ilk_iki"] = k0 & k1 & (t.o2 > -.2)
+    g = {"hepsi": t.d.notna(), "ilk kötü": k0 & (t.o1 > -.2), "üst üste ikinci kötü": k0 & k1, "yalnız iki (öncesi iyi)": t.ilk_iki, "üç ve daha çok": k0 & k1 & k2,
+         "bir kötüden sonra düzelen": (t.d >= 0) & k1, "iki kötüden sonra düzelen": (t.d >= 0) & k1 & k2, "iki iyi (+%20)": (t.d >= .2) & (t.o1 >= .2)}
+
+    def oz(x):
+        v, z, s4 = x.yil.dropna(), x.endeks.dropna(), x.s4.dropna()
+        return {"n": len(x), "sonraki çeyrek artı": (x.s1.dropna() >= 0).mean(), "bir yıl sonra artı": (s4 >= 0).mean(), "fiyatlı n": len(v), "ortancadan fark": v.median(), "ortancayı geçen": (v > 0).mean(), "BIST100 fark": z.median(), "BIST100 geçen": (z > 0).mean(),
+                "2 kat": (z > 1).mean(), "yarıdan az": (z < -.5).mean()}
+    for ad, m in (("bütün geçmiş", t.d.notna()), ("2017-2022", t.donem == "2017-2022"), ("2024-2026", t.donem == "2024-2026")):
+        print("\n" + ad + "\n", pd.DataFrame({k: oz(t[m & v]) for k, v in g.items()}).T.round(3).to_string())
+    x = t[t.donem.eq("2017-2022") & k0 & k1]
+    print("\nikinci kötü çeyrek, yıl yıl (hisse ortancasından fark, BIST 100'ü geçen)\n", x.assign(y=x.ceyrek.str[:2]).groupby("y").agg(n=("yil", "count"), fark=("yil", "median"), gecen=("endeks", lambda v: (v.dropna() > 0).mean())).round(3).T.to_string())
+    y = t[k0 & k1 & t.donem.eq("2017-2022") & t.yil.notna()]
+    y = y.assign(duzeldi=np.where(y.s4.isna(), None, np.where(y.s4 >= 0, "bir yıl sonra işi düzelmiş", "düzelmemiş")))
+    print("\nikinci kötüden bir yıl sonra işi düzelen ve düzelmeyen (bu alırken bilinmez)\n", y.groupby("duzeldi").agg(n=("yil", "count"), fark=("yil", "median"), gecen=("endeks", lambda v: (v.dropna() > 0).mean())).round(3).to_string())
+    m = t[t.donem.eq("2024-2026") & k0 & k1]
+    n = m.kod.map(n24)
+    print("\n2024-2026, ikinci kötü: net borcu olmayan / olan\n", pd.DataFrame({"yok": oz(m[n <= 0]), "var": oz(m[n > 0])}).T.round(3).to_string())
 
 
 if __name__ == "__main__":

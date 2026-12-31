@@ -5,7 +5,7 @@
 Girdi : temel/ham/temettu/girdi.csv (TL; Evo, 31.12.2026 sabahı, yani 30.12.2026 kapanışı). 2024'ten beri temettü ödeyen 235 şirket.
         d21..d27 o takvim yılında ödenen brüt nakit temettü, m24..m26 = toplam(tutar x ay) (ödeme ayını bulmak için);
         k23..k25 yıllık, k26 = 2026/9 son 12 ay ana ortaklık kârı; o23..o26 ana ortaklık özkaynağı.
-        Serbest nakit akışı: cagkan_tarama.tara().
+        Serbest nakit akışı: katman_veri.tablo().
 Hesap reeldir: Evo kâr ve özkaynağı 2026/9 alım gücüne taşıyor (KAP ile sınandı: TUPRS 2025 özkaynağı x1,2432 = TÜFE), eski temettüler
 de TÜFE ile taşınır. Ke ve g bu yüzden enflasyondan arındırılmış orandır; nominal Ke ile karıştırılmaz.
     temettü     = min(2026 ödemesi, 2024-2026 ortalaması): bir defalık yüksek ödeme sayılmaz
@@ -22,14 +22,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import cagkan_tarama
 import fiyat_varlik
+import katman_veri
+from katman_veri import FINANS
 
 GIRDI = Path(__file__).resolve().parent / "ham/temettu/girdi.csv"
-# 2026/12: 2025 sonu x 1,30 (kullanıcının 2026 enflasyon beklentisi); aradaki aylar oransal
-TUFE = {(2023, 12): 1859.38, (2024, 12): 2684.55, (2025, 12): 3513.87, (2026, 6): 4137.93, (2026, 9): 4368.35, (2026, 12): 3513.87 * 1.30}
-FINANS = {"Bankacılık", "Sigorta", "Emeklilik", "Faktoring", "Finansal Kiralama", "Tasarruf Finansman", "Varlık Yönetimi",
-          "Aracı Kurum", "Menkul Kıymet Yat. Ort.", "Girişim Sermayesi Yat. Ort."}
+# 2026/11: açıklanan son endeks (Ekim 4481,04 x 1,0111); Aralık 2026 için de o kullanılır; aradaki aylar oransal
+TUFE = {(2023, 12): 1859.38, (2024, 12): 2684.55, (2025, 12): 3513.87, (2026, 6): 4137.93, (2026, 9): 4368.35, (2026, 11): 4481.04 * 1.0111}
 AYRI = {"Gayrimenkul", "Holding"}   # kârın çoğu nakit olmayan değer artışı ya da iştirak kârı
 
 
@@ -48,7 +47,7 @@ def hesapla(ke, tavan):
     d["roe_ort"], d["roe_son"] = roe.mean(axis=1, skipna=False), roe[26]
     d["zarar_yok"] = (d[["k24", "k25", "k26"]] > 0).all(axis=1)
     d["dagitim"] = np.where(d.k26 > 0, d.r26 / d.k26, np.nan)
-    d["fcf"] = pd.Series({x["k"]: x["fcf"] * 1e6 for x in cagkan_tarama.tara()[0]})
+    d["fcf"] = katman_veri.tablo().fcf * 1e6
     d["verim"] = d.d26 / d.piyasa_degeri
     d0 = np.minimum(d.r26, (d.r24 + d.r25 + d.r26) / 3) * tufe(2026, 12) / baz
     d["verim_n"] = d0 / d.piyasa_degeri

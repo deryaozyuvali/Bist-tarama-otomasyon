@@ -4,7 +4,7 @@
     python3 temel/doviz_pozisyonu.py                                                         sınar, ekrana yazar
 
 Satır: "Net yabancı para varlık / (yükümlülük) pozisyonu"nun ilk rakamı (TL karşılığı, türev dahil toplam). Birim, aynı rapordaki "Toplam varlıklar" ile
-temel/ham/bilanco.csv'nin aktifi karşılaştırılarak bulunur. Döviz tutarları yaklaşık kurla çarpılıp TL ile tutmayan ya da birimi bulunamayan `kontrol`da işaretlidir.
+katman_veri.bilanco() aktifi karşılaştırılarak bulunur. Döviz tutarları yaklaşık kurla çarpılıp TL ile tutmayan ya da birimi bulunamayan `kontrol`da işaretlidir.
 """
 import re
 import sys
@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import katman_veri
 from fiyat_varlik import HAM
 
 AD = re.compile(r"ne\s?t\s+(yabancı\s+para|döviz)\s*\(?(varlık\w*|\(?yükümlülük\w*|pozisyon\w*)", re.I)
@@ -38,7 +39,7 @@ def birim(m, aktif):
 
 
 def oku(klasor):
-    b = pd.read_csv(HAM / "bilanco.csv", index_col="kod").aktif
+    b = katman_veri.bilanco().aktif
     s = []
     for y in sorted(Path(klasor).glob("txt/*_202609_0.txt")):
         k = y.name.split("_")[0]
@@ -76,9 +77,9 @@ def tutuyor(poz, kalan):
 
 def hesapla():
     d = pd.read_csv(HAM / "doviz/pozisyon.csv", index_col="kod")
-    b, p = pd.read_csv(HAM / "bilanco.csv", index_col="kod"), pd.read_csv(HAM / "piyasa.csv", index_col="kod")
+    b = katman_veri.bilanco()
     g, i = pd.read_csv(HAM / "fiyat_varlik/girdi.csv", index_col="kod"), pd.read_csv(HAM / "doviz/yurtdisi.csv", index_col="kod")
-    d = d.join(b[["ana_ozk", "net_borc", "aktif"]]).join(p[["sektor", "piyasa_degeri"]]).join(g[["f26", "fd24"]]).join(i)
+    d = d.join(b[["ana_ozk", "net_borc", "aktif", "sektor"]]).join(g[["f26", "fd24"]]).join(i)
     d = d[d.fd24.isna() & d.birim.notna()].copy()   # dövizle rapor edenin "yabancı parası" TL'dir
     d["kontrol"] = [not tutuyor(a, k) for a, k in zip(d.poz, d.sonrakiler)]
     d["acik"] = -(d.poz * d.birim).clip(upper=0)

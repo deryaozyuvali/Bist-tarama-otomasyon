@@ -3,7 +3,7 @@
     python3 temel/bilesik_getiri.py
 
 Girdi: temel/ham/bilesik/yil_sonu.csv (Evo; 2016-2026 yıl sonu düzeltilmiş kapanış, 2016'da işlem gören ve bugün hâlâ listede olanlar).
-Borsadan çıkanlar listede yok: gerçek sonuç bundan kötüdür. Reel: TÜFE (Aralık'a en yakın aylık değer; Aralık 2026 kullanıcının %30 beklentisi).
+Borsadan çıkanlar listede yok: gerçek sonuç bundan kötüdür. Reel: TÜFE (Aralık'a en yakın aylık değer; Aralık 2026 için açıklanan son endeks, Kasım).
 Portföy: 2016 sonunda eşit parayla N hisse, on yıl dokunulmaz ("tut") ya da her yıl sonu eşitlenir ("eşitle"). Komisyon ve vergi yok.
 """
 import numpy as np
@@ -11,7 +11,7 @@ import pandas as pd
 
 import fiyat_varlik
 
-TUFE = [292.54, 327.41, 393.88, 440.5, 504.81, 686.95, 1128.45, 1859.38, 2684.55, 3513.87, 3513.87 * 1.3]
+TUFE = [292.54, 327.41, 393.88, 440.5, 504.81, 686.95, 1128.45, 1859.38, 2684.55, 3513.87, 4481.04 * 1.0111]
 
 
 def getiriler():
