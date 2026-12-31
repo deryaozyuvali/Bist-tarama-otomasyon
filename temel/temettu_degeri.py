@@ -58,6 +58,14 @@ def hesapla(ke, tavan):
     return d
 
 
+def borcla_odeyen(d):
+    """Kural 1.2 ve 14.3: net borçlu ve üç yılda dağıttığı (temettü + geri alım - ortaktan alınan), faizden sonra hissedara kalandan fazla. Dövizle rapor edende ölçülmez."""
+    import hissedar_nakdi
+    a = hissedar_nakdi.akim().reindex(d.index)
+    fazla = -a[["h24", "h25", "h26"]].fillna(0).mean(axis=1) > a.ort_h
+    return fazla & (a.n26 > 0) & d.pb.isna(), fazla & (a.n26 <= 0) & d.pb.isna()
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--ke", type=float, default=0.07)
@@ -72,6 +80,7 @@ def main():
     for ad, kosul in [("son 6 yılın en az 5'inde ödeyen", lambda x: x.yil >= 5), ("GYO ve holding dışı", lambda x: ~x.sektor.isin(AYRI)),
                       ("2024, 2025 ve son 12 ay kârlı", lambda x: x.zarar_yok), ("temettü son 12 ay kârından küçük", lambda x: x.dagitim <= 1),
                       ("temettü serbest nakit akışından küçük", lambda x: x.fcf >= x.r26),
+                      ("temettüsünü borçla ödemeyen", lambda x: ~borcla_odeyen(x)[0]),
                       (f"değer fiyatın üstünde (Ke {a.ke:.0%})", lambda x: x.deger_fiyat > 1)]:
         yeni = q[kosul(q)]
         adim.append((ad, yeni))

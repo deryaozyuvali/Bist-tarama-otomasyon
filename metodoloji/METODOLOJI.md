@@ -35,7 +35,7 @@ Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da ekleme
 | No | Tür | Kural | Kaynak |
 |---|---|---|---|
 | 1.1 | ELEME (yalnız bu yöntem için) | Temettü yöntemi olgun ve istikrarlı şirkete uygulanır: son 6 yılın en az 5'inde ödeme; 2024, 2025 ve son 12 ay kârlı | İlke [Y], eşikler [B] |
-| 1.2 | ELEME (yalnız bu yöntem için) | Temettü son 12 ayın hem kârından hem serbest nakit akışından küçük | [B] |
+| 1.2 | ELEME (yalnız bu yöntem için) | Temettü son 12 ayın hem kârından hem serbest nakit akışından küçük. Net borçlu şirkette üç yılda dağıtılan, faizden sonra hissedara kalandan da küçük (kullanıcı, 31.12.2026) | [B] |
 | 1.3 | PUAN | Değer = gelecek yılın temettüsü / (Ke − g) | [Y] |
 | 1.4 | Sınır | g = (1 − dağıtım oranı) x özkaynak kârlılığı; g < Ke | [Y] |
 | 1.5 | Sınır | g reel olarak en çok %3 (şirket ekonomiden sonsuza dek hızlı büyüyemez) | Fikir [Y], %3 [B] |
@@ -76,8 +76,8 @@ Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da ekleme
 | 11.3 | ELEME (ayrı listede) | Sık bedelli (7.1: 5 yılda iki ve üstü; tek bedelli sık değildir); net varlığı reel eriyen | Erime [Y], bedelli [B] |
 | 11.4 | İLKE (ayrı listede) | Çok sayıda küçük pay; iş düzelince satılır | [Y] |
 | 12.1 | İLKE | Fiyatı yükselmiş ve işi iyi giden hisse, yalnız yükseldi diye satılmaz | Fikir [Y], iş şartı [B] |
-| 12.2 | UYARI (eldeki hissede) | Fiyatı yükselmiş ama FAVÖK'ü iki çeyrektir düşen hisse: ilk satış adayı | [B] |
-| 12.3 | İLKE | Tek hissenin ağırlığı büyüyünce fazlası dağıtılır; tavan %20 (öneri, karar bekliyor) | [B] |
+| 12.2 | UYARI (eldeki hissede) | Fiyatı yükselmiş ama FAVÖK'ü iki çeyrektir düşen hisse: ilk satış adayı. Sistem yalnız "grafiğe bak" der; satış kararını kullanıcı grafikten elle verir, otomatik teknik sinyal yok | [B], elle bakmak kullanıcının |
+| 12.3 | İLKE | Tek hissenin ağırlığı büyüyünce fazlası dağıtılır; tavan %20, yalnız aşan kısım (kullanıcı, 31.12.2026) | [B] |
 | 13.1 | UYARI | (Piyasa değeri + net borç) / net borç 2'nin altında | Fikir [Y], eşik [B] |
 | 14.1 | PUAN | 9.1'deki nakit değeri iki yoldan bulunur, küçüğü alınır: (a) serbest nakit / getiri - net borç, (b) faizden sonra hissedara kalan / getiri (borç düşülmez, net nakit eklenir) | (b) [Y], küçüğünü almak [B] |
 | 14.2 | UYARI | Üç yılın serbest nakdi artı, faizden sonra hissedara kalanı eksi | Fikir [Y], ölçü [B] |
@@ -219,7 +219,7 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **BIST sonucu, asıl kazanç:** Üç yılın serbest nakdi artı olan 176 şirketin 64'ünde (%36) hissedara kalan eksi. Net borcu FAVÖK'ün 4 katını aşanlarda bu %65, net nakitlilerde %21.
 - **BIST sonucu, getiri:** İki yılda ayırma gücü zayıf: 2024 sonunda en yüksek verimli dörtte bir reel -%62, en düşük -%65; sıra korelasyonu 0,10 (serbest nakitte 0,02). %75'ten çok kaybedenler %18'e %30. 2023 verimiyle 2024 getirisi: en düşük -%20, en yüksek -%2.
 - **BIST sonucu, "borçlanıp temettü ödemezler":** Tutmuyor. Dağıttığı, FAVÖK'ünün %10'unu geçen 71 şirketin 48'inde hissedara kalan dağıtılana yetmemiş, 35'i net borçlu (FROTO 0,90, BRISA 0,61, DOAS 0,23, TTRAK 0,18; AKSA, SISE, TOASO, ENJSA eksi).
-- **Listeye etkisi:** Güvenlik payı olanlar 18'den 10'a indi: NTGAZ, FROTO (temettüyle); ARASE, MACKO, MERIT, PCILT, BAKAB, BRKSN, YUNSA, AYDEM (nakitle). Düşen sekizi: MAVI, SOKM, LOGO, BRISA, BIZIM, SILVR, SNICA, KARSN. MERIT'in değeri iştirak ve yatırımlarından.
+- **Listeye etkisi:** Güvenlik payı olanlar 18'den 10'a, 1.2 kararıyla FROTO da çıkınca 9'a indi: NTGAZ (temettüyle); ARASE, MACKO, MERIT, PCILT, BAKAB, BRKSN, YUNSA, AYDEM (nakitle). Düşen sekizi: MAVI, SOKM, LOGO, BRISA, BIZIM, SILVR, SNICA, KARSN. MERIT'in değeri iştirak ve yatırımlarından.
 - **Sınır:** Şirket alımı, uzun vadeli fona giden para, yeni mağaza kiraları ve kur farkı da net borcu değiştirir; hızlı büyüyen şirketi cezalandırır (MAVI, SOKM). Dövizle rapor edenlerde ölçülmedi (CLEBI), onlarda yalnız ilk yol var.
 
 ## Excel
@@ -241,12 +241,12 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 | Katman 2 ile 11: sağlam iş mi, kötü iş mi | **Karar (31.12.2026): iki ayrı liste**, kullanıcı. Derin değer toplamın en çok %10-15'i, hisse başına en çok %1 |
 | Katman 3 ve 6 ile 2.2: serbest nakit artı olmalı mı | **Karar (31.12.2026): ayrı liste**, kullanıcı. Düzeltme: 31 şirketin yalnız 12'sinde nakdi yiyen yatırım (TTKOM MEGMT CIMSA ALTNY EUPWR YIGIT TRILC ISKPL BEYAZ HTTBT TUREX SEGMN); 19'unda yatırımdan önce de eksi, para işletme sermayesinde. Listede iki grup |
 | Katman 4: devletin koyduğu fiyat | **Karar (31.12.2026): Ke bütün şirketlerde %7**, kullanıcı. Ayrı oran yok; 4.1 soru olarak kalır |
-| Katman 5: kaç hisse | **Karar (31.12.2026): sabit sayı kuralı yok**, kullanıcı sordu, sınama da sayının değil ağırlığın belirlediğini gösterdi. **Açık:** tek hissede %20 tavan (12.3) |
+| Katman 5: kaç hisse | **Karar (31.12.2026): sabit sayı kuralı yok**, kullanıcı sordu, sınama da sayının değil ağırlığın belirlediğini gösterdi. Tek hissede %20 tavan (12.3): **karar, evet** |
 | Katman 7: sık bedelli | **Karar (31.12.2026):** ana listede uyarı, derin değerde eleme; tek bedelli sık değildir, kullanıcı. Sık = 5 yılda iki ve üstü yılda. Sınama: sonraki üç yılda sık yapan 0,57 kat, bir kez yapan 0,81, yapmayan 1,27 (farkın bir kısmı dönemlerden gelir) |
 | Katman 9: ne kadar pay | **Karar (31.12.2026): 9.1**, kullanıcı. CLEBI 0,97 ile "sınırda" kalır |
 | Katman 10 ile adil değer Excel'i | **Karar (31.12.2026): o Excel'e dokunulmaz**, kullanıcı |
 | Katman 8 ve 11: ne zaman satılır | Çelişki değil, iki ayrı listenin iki kuralı: ana listede gerekçe bozulunca, derin değerde iş düzelince |
-| Katman 12 ile 5 ve 11: kazananı satma | **Açık.** Yazı kazananı hiç satma diyor; BIST'te dağıtmak kazandırdı, katman 11 de düzelince sat diyor. Öneri: 12.1-12.3, yani işi iyi gideni sat değil, yalnız %20'yi aşan kısmını dağıt; derin değer listesi ayrı |
-| Katman 13 ile 2: düşen fiyat | **Açık.** Katman 2 düşen fiyatı fırsat sayıyor, katman 13 aynı düşüşün borcu yenilemeyi zorlaştırdığını söylüyor. İkisi de doğru: ayıran borç. Öneri: 13.1 uyarı; düşen hissede net borcu olmayan öne alınır |
+| Katman 12 ile 5 ve 11: kazananı satma | **Karar (31.12.2026), kullanıcı:** %20'yi aşan kısım dağıtılır. Satışı kullanıcı grafikten, elle takip eder. Sistemin işi iki çeyrektir bozulan şirketi haber vermek (8.2, 12.2; Excel'de "Satış için grafiğe bak"). Otomatik teknik kural kurulmaz |
+| Katman 13 ile 2: düşen fiyat | **Karar (31.12.2026), kullanıcı:** 13.1 uyarı kalır; düşen hissede net borcu olmayan öne alınır |
 | Katman 14 ile 9 (nakit yöntemi) | **Uygulandı, itiraza açık:** eski yöntem net borcu düşüyor ama brüt borcun faizini görmüyordu; iki yolun küçüğü alınıyor |
-| Katman 14 ile 1.2: temettü neyle karşılanmalı | **Açık.** 1.2 temettüyü faizden önceki nakitle karşılaştırıyor. FROTO o yüzden geçiyor, oysa üç yılda kalanı dağıttığının 0,90'ı ve borcu FAVÖK'ünün 3,1 katı. Öneri: karşılaştırma faizden sonra kalanla yapılsın; FROTO o zaman temettü listesinden çıkar |
+| Katman 14 ile 1.2: temettü neyle karşılanmalı | **Karar (31.12.2026), kullanıcı:** faizden sonra kalanla da karşılaştırılır; FROTO ve AKSA temettü listesinden çıktı. Bizim ayrıntımız: kural yalnız net borçluya uygulanıyor, kasasından ödeyene not düşülüyor (NTGAZ 0,98, EGPRO, BASGZ, MAVI, TBORG); herkese uygulansa beşi de çıkardı |
