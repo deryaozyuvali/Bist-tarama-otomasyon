@@ -178,7 +178,9 @@ ve çıkarılanlar yok. Sonuçlar olduğundan iyi görünür; en çok katman 11'
 - **Hesap:** `temel/bayes.py`, veri `temel/ham/bayes/` (639 şirketin çeyreklik FAVÖK'ü, sekiz dönem).
 - **BIST sonucu:** Yön doğru, etki küçük. Çeyreklik reel FAVÖK'ü yarıdan çok düşen, sonraki iki dönemde piyasanın 4,3 puan gerisinde kaldı. İlk kötü çeyrek −1,4 puan, üst üste ikinci −4,2; ikinciden sonra üçüncünün de kötü gelme ihtimali %73. Üst üste iki iyi çeyrek +5,1.
 - **Yazarla ayrıldığımız yer:** Yazar uzun vadeli alımda kötü bir-iki çeyreği ekleme fırsatı da sayıyor. Karar orta yol (8.2): ilkinde olabilir, ikincisinden sonra düzelme beklenir. Söz konusu olan fiyatın değil işin düşmesi.
-- **BIST sonucu, bir yıl tutunca:** Ekleme ilk kötü çeyrekten sonra yapılsaydı piyasayla aynı (−0,5 puan); ikinciden sonra −4,9; net borcu yoksa −2,1, net borçluysa −8,4. İki kötüden sonra düzelen ilk çeyrek beklenseydi +3,5. Farklar küçük, süre bir yıl: çok yıllık vade sınanamadı.
+- **BIST sonucu, bir yıl tutunca:** Ekleme ilk kötü çeyrekten sonra yapılsaydı piyasayla aynı (−0,5 puan); ikinciden sonra −4,9; net borcu yoksa −2,1, net borçluysa −8,4. Farklar küçük, süre bir yıl: çok yıllık vade sınanamadı.
+- **Düzeltme (31.12.2026):** Burada "iki kötüden sonra düzelen +3,5" yazıyordu; o ölçüm yalnız bir kötü çeyreği şart koşuyordu. Gerçekten iki kötüden sonra düzelen 114 örnekte bir yıllık fark ortanca hisseye göre +3,3 puan; aynı dönemlerden rastgele seçilen gruplar da bu kadarını sık sık yapıyor, kanıt sayılmaz. BIST 100'e göre ortanca −22 puan, endeksi geçen %32 (bütün hisselerde −16 ve %34). 8.2 kararı değişmedi, dayanağı zayıfladı.
+- **Düzelmeyi önceden bilmek:** İki kötüden sonraki çeyrek 674 örnekte %26 düzeldi; son iki çeyreğin ortalaması geçen yılın aynı çeyreğinin 1,2 katını geçiyorsa %65 (81 örnek). Fiyata yansımadı: o 81 örnekte sonraki dönem ortanca −4 puan, endeksi geçen %37. Yani düzelme tek başına alım nedeni değil, ucuzluk şartının üstüne ek bilgi.
 
 ### Katman 9: Güvenlik marjı (19 Mayıs 2026)
 
