@@ -1,6 +1,6 @@
 """Katman 1 sınaması: temettü akışının değeri (Gordon büyüme modeli) ve fiyatın içindeki büyüme. Dosya üretmez, ekrana yazar.
 
-    python3 temel/temettu_degeri.py [--ke 0.10] [--g-tavan 0.03]
+    python3 temel/temettu_degeri.py [--ke 0.07] [--g-tavan 0.03]
 
 Girdi : temel/ham/temettu/girdi.csv (TL; Evo, 31.12.2026 sabahı, yani 30.12.2026 kapanışı). 2024'ten beri temettü ödeyen 235 şirket.
         d21..d27 o takvim yılında ödenen brüt nakit temettü, m24..m26 = toplam(tutar x ay) (ödeme ayını bulmak için);
@@ -12,6 +12,7 @@ de TÜFE ile taşınır. Ke ve g bu yüzden enflasyondan arındırılmış orand
     g           = (1 - dağıtım oranı) x özkaynak kârlılığı, en çok g-tavan
     dağıtım     = 2026 temettüsü / son 12 ay kârı;  kârlılık = min(üç dönem ortalaması, son 12 ay)
     değer       = temettü x (1 + g) / (Ke - g)
+    Ke: reel %7, kullanıcının kararı. Yanında reel %10 ile de bakılır (deger_fiyat_10): ikisini de geçen "dayanıklı".
     fiyatın içindeki g = (Ke - verim) / (1 + verim)
 Dövizle rapor edenlerde (pb USD/EUR) özkaynak kârlılığı döviz bazındadır, sonuç yaklaşıktır.
 """
@@ -58,10 +59,11 @@ def hesapla(ke, tavan):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("--ke", type=float, default=0.10)
+    a.add_argument("--ke", type=float, default=0.07)
     a.add_argument("--g-tavan", type=float, default=0.03)
     a = a.parse_args()
     d = hesapla(a.ke, a.g_tavan)
+    d["deger_fiyat_10"] = hesapla(0.10, a.g_tavan).deger_fiyat   # dayanıklılık: reel %10 istense de fiyatın üstünde mi
     print("finans dışı, 2024'ten beri ödeyen:", len(d))
     q = d[d.d26 > 0]
     adim = [("2026'da ödeyen", q)]
@@ -74,7 +76,7 @@ def main():
         q = yeni
     for ad, x in adim:
         print(f"{len(x):4d}  {ad}")
-    s = ["sektor", "pb", "verim", "verim_n", "yil", "dagitim", "roe_ort", "roe_son", "g", "g_fiyat", "deger_fiyat"]
+    s = ["sektor", "pb", "verim", "verim_n", "yil", "dagitim", "roe_ort", "roe_son", "g", "g_fiyat", "deger_fiyat", "deger_fiyat_10"]
     pd.set_option("display.width", 220)
     pd.set_option("display.max_rows", 300)
     print("\nTemettüsü kâr ve nakitle karşılananlar, değer/fiyat sırasıyla")

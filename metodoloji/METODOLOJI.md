@@ -23,7 +23,8 @@ Kaynak: **[Y]** yazar söylüyor · **[B]** bizim BIST uyarlamamız ya da ekleme
 | 1.3 | PUAN | Değer = gelecek yılın temettüsü / (Ke − g) | [Y] |
 | 1.4 | Sınır | g = (1 − dağıtım oranı) x özkaynak kârlılığı; g < Ke | [Y] |
 | 1.5 | Sınır | g reel olarak en çok %3 (şirket ekonomiden sonsuza dek hızlı büyüyemez) | Fikir [Y], %3 [B] |
-| 1.6 | Sınır | Hesap reel yapılır. TMS 29 kârı ve özkaynağı reeldir; nominal Ke ile karıştırılmaz. Ke reel %10, yanında %8 ve %12 | [B] |
+| 1.6 | Sınır | Hesap reel yapılır. TMS 29 kârı ve özkaynağı reeldir; nominal Ke ile karıştırılmaz | [B] |
+| 1.6a | Sınır | Ke reel %7 (kullanıcının kararı). Reel %10 ile de değeri fiyatın üstünde kalan "dayanıklı", yalnız %7 ile geçen "aday" | Karar + [B] |
 | 1.7 | Sınır | Bir defalık yüksek ödeme sayılmaz: 2026 ödemesi ile üç yıl ortalamasının küçüğü | [B] |
 | 1.8 | SORU | Kâr artıyor mu, eriyor mu? Eriyen kârda sabit büyüme varsayımı tutmaz | [B] |
 | 1.9 | İLKE | Özkaynak kârlılığı Ke'nin altındaysa kârı şirkette tutmak değer yakar: o şirkette büyüme artı değil eksidir | Formülün sonucu [B] |
@@ -36,9 +37,10 @@ Yöntemin uygulanmadığı yerler: kârının çoğunu şirkette tutup hızlı b
 ### Katman 1: Temettü akışının değeri (Gordon büyüme modeli)
 
 - **Kaynak:** Substack yazısı; yazar adı ve tarihi bekleniyor.
-- **Hesap:** `python3 temel/temettu_degeri.py [--ke 0.10]`, veri `temel/ham/temettu/girdi.csv` (30.12.2026 kapanışı).
+- **Hesap:** `python3 temel/temettu_degeri.py [--ke 0.07]`, veri `temel/ham/temettu/girdi.csv` (30.12.2026 kapanışı).
 - **BIST sonucu:** 2026'da ödeyen finans dışı 154 şirketten 85'i düzenli ödüyor; GYO ve holdingler çıkınca 70, kârlı olanlar 51, temettüsü
-  kârla karşılanan 46, nakitle de karşılanan 26. Değeri fiyatın üstünde çıkan: Ke %8'de 9, %10'da 4, %12'de 3, %13,6'da 2.
+  kârla karşılanan 46, nakitle de karşılanan 26. Değeri fiyatın üstünde çıkan: Ke %7'de 13; bunların 4'ü %10'da da
+  geçiyor (dayanıklı), 9'u yalnız %7'de (aday). Ke %7 iken büyüme tavanı %2 olursa 9, %1 olursa 8, sıfır olursa 5 şirket kalıyor.
 - **Eksik:** 2026/9 rakamı sorguda olmayan 7 şirket (AYES, BASCM, BORSK, DOCO, ISBIR, KSTUR, SUMAS) hesaba girmedi. Temettü stopajı düşülmedi.
   Özkaynak kârlılığı yalnız üç dönemden; yazar 5-10 yıl istiyor.
 
@@ -47,5 +49,7 @@ Yöntemin uygulanmadığı yerler: kârının çoğunu şirkette tutup hızlı b
 | Konu | Durum |
 |---|---|
 | Çağkan ve GEM ile ilişki | Sıfırdan kuruluyor; kullanıcı itiraz ederse değişir |
-| Reel Ke (%10) | Açık. Yazarın %42 örneği %25 enflasyonda reel %13,6 eder |
+| Reel Ke | **Karar (31.12.2026): %7**, kullanıcı. Yazarın %42 örneği %25 enflasyonda reel %13,6 eder |
+| Ke ile risksiz getiri | **Gerilim, açık.** Yazar Ke'nin uzun vadeli risksiz getirinin üstünde olmasını istiyor. 10 yıllık tahvil Aralık 2026 sonunda %37,7: reel %7'yi ancak 10 yıllık ortalama enflasyon %28,7 olursa verir, daha düşükse tahvil daha çok kazandırır. %7'nin savunması: bugünkü reel faiz kalıcı değil, uzun vadeli normal oran alınır (yazar da aşırı faiz dönemlerinde bunu öneriyor). Önlem: 1.6a |
+| Adil değer Excel'i | O çalışma reel %10 kullanıyor; değiştirilmedi |
 | Şirkete göre değişen risk primi (beta) | Açık. Şimdilik herkese aynı Ke |
