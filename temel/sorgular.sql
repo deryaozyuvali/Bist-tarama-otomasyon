@@ -155,3 +155,10 @@ FROM hisse_finansal_tablolari_gelir_tablosu_kalemleri WHERE yil=2026 AND ay=9 GR
 SELECT hisse_senedi_kodu kod, MAX(CASE WHEN kalem='Ana Ortaklığa Ait Özkaynaklar' THEN ROUND(CAST(try_donemsel AS numeric)/1000000,3) END) ozk,
 MAX(CASE WHEN kalem='Toplam Özkaynaklar' THEN ROUND(CAST(try_donemsel AS numeric)/1000000,3) END) top
 FROM hisse_finansal_tablolari_bilanco_kalemleri WHERE yil=2026 AND ay=9 GROUP BY hisse_senedi_kodu ORDER BY kod LIMIT 300;
+
+-- ===================== ham/temettu/girdi.csv (temettu_degeri.py; 2024'ten beri temettü ödeyenler) =====================
+-- d21..d27 ve m24..m26: hisse_senedi_temettuler. Her yıl için aynı kalıp; m = SUM(nakit_temettu * EXTRACT(MONTH FROM tarih_europe_istanbul)).
+SELECT hisse_senedi_kodu kod, SUM(CASE WHEN tarih_europe_istanbul BETWEEN '2026-01-01' AND '2026-12-31' THEN nakit_temettu END) d26
+FROM hisse_senedi_temettuler WHERE tarih_europe_istanbul >= '2021-01-01' GROUP BY 1 ORDER BY 1 LIMIT 300;
+-- k23..k26 (ay=12 yıllık, 2026/9 son 12 ay): gelir tablosu 'Ana Ortaklık Payları' try_ttm; o23..o26: bilanço 'Ana Ortaklığa Ait Özkaynaklar' try_donemsel.
+-- son_fiyat, piyasa_degeri, sermaye, pb: hisse_senetleri; sektor: sektorler.
