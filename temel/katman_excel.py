@@ -25,6 +25,7 @@ import borc_yastigi
 import cagkan_deger
 import derin_deger
 import doviz_pozisyonu
+import bakim_yatirimi
 import fiyat_varlik
 import hissedar_nakdi
 import temettu_degeri
@@ -91,6 +92,9 @@ def veri():
     # 12.2 ve 8.2: satış kararı elle, grafikten (kullanıcı). Buradaki yalnız işin bozulduğunu haber verir
     kotu = d.ceyrek == "iki çeyrek kötü"
     d["bak"] = np.where(kotu & (d.getiri > 0), "Bak: iş bozuluyor, fiyatı yükselmiş", np.where(kotu, "Bak: iş bozuluyor", np.where(d.ceyrek.isna() | d.doviz.fillna(False).astype(bool), "ölçülmedi", None)))
+    d = d.join(bakim_yatirimi.hesapla())
+    dn = pd.read_csv(HAM / "katman/denetci.csv", index_col="kod").reindex(d.index)
+    d["denetci"] = np.where(dn.gorus.notna(), dn.gorus, np.where(dn.okundu == 1, "çekince bulunmadı", "okunamadı"))
     d["uyari"], d["soru"] = d.apply(uyarilar, axis=1), d.apply(sorular, axis=1)
     return d
 
@@ -113,6 +117,8 @@ def uyarilar(x):
         u.append("faizden sonra hissedara nakit kalmıyor")
     if x.odeme > .1 * x.f26 / 1e6 > 0 and x.hissedar < x.odeme and x.net_borc > 0:
         u.append("temettüsü kalan nakdinden çok, farkı borçla ödüyor")
+    if x.denetci not in ("çekince bulunmadı", "okunamadı"):
+        u.append("denetçi: " + x.denetci)
     if x.doviz_acik:
         u.append("döviz açığı")
     if x.bedelli >= 2:
@@ -134,6 +140,8 @@ def sorular(x):
         s.append("büyümeye para kalmıyor")
     if x.nd_n > 0 and pd.isna(x.hissedar):
         s.append("dövizle rapor ediyor ya da verisi eksik, hissedara kalan nakit ölçülmedi")
+    if x.nd_n > 0 and x.yat_oran < .5 and not x.yat >= .5 * x.bakim:
+        s.append("yatırımı yıpranmasının yarısından az, nakdi geçici olarak yüksek olabilir")
     if x.kasadan is True:
         s.append("dağıttığı üç yılda kalan nakdinden çok, farkı kasasından ödüyor")
     if x.suphe:
@@ -238,7 +246,7 @@ def ana_liste(wb, d):
                       ("Temettü/fiyat, normal", 10, ORAN, bol("Temettü değeri, normal")), ("Temettü/fiyat, kötü", 10, ORAN, bol("Temettü değeri, kötü")),
                       ("Nakit/fiyat, normal", 10, ORAN, bol("Nakit değeri, normal")), ("Nakit/fiyat, kötü", 10, ORAN, bol("Nakit değeri, kötü")),
                       ("İki yıllık reel getiri", 9, YUZDE, al("getiri")), ("FAVÖK, 2024'e göre reel", 10, YUZDE, lambda k, x: x.favok_deg if x.favok_deg < 10 else ">%1.000"),
-                      ("Net borç / FAVÖK", 9, "0.0", al("borc_favok")), ("Değer / net borç", 9, "0.0", al("deger_borc")), ("Son iki çeyrek", 15, None, al("ceyrek")), BAK] + UYARI
+                      ("Net borç / FAVÖK", 9, "0.0", al("borc_favok")), ("Değer / net borç", 9, "0.0", al("deger_borc")), ("Yatırım / yıpranma, 3 yıl", 10, '0.0"x"', al("yat_oran")), ("Son iki çeyrek", 15, None, al("ceyrek")), BAK] + UYARI
     ws, y = sayfa(wb, "Ana liste", "Ana liste: işi sağlam şirketler",
                   "Temettüsü fiyatını taşıyanlar (katman 1) ile fiyatı iki yılda reel %40'tan çok düştüğü hâlde işi bozulmayanlar (katman 2). Alım önerisi değil, incelenecekler listesi.", kolon, a)
     son, s = BAS + len(a), y["Güvenlik payı"]
@@ -274,7 +282,7 @@ def derin(wb, d):
                             ("Fiyat / temkinli net varlık", 11, ORAN, "={Fiyat 30.12.2026 (TL)}/{Temkinli net varlık, hisse başına (TL)}"), ("PD/DD", 8, "0.00", al("pddd")),
                             ("FD / normal yıl FAVÖK'ü", 10, "0.0", al("fd_nf")), ("Sektörün ortancası", 10, "0.0", al("sektor_c")), ("Net varlığın yıllık reel değişimi", 11, YUZDE, al("erime")),
                             ("5 yılda bedelli yapılan yıl", 9, "0", al("bedelli")), ("Son 12 ay FAVÖK'ü", 11, None, lambda k, x: None if pd.isna(x.son4) else "artı" if x.son4 > 0 else "eksi"),
-                            ("Dövizle rapor ediyor", 9, None, lambda k, x: "evet" if x.doviz else None)], a)
+                            ("Denetçi görüşü, son yıllık rapor", 26, None, al("denetci")), ("Dövizle rapor ediyor", 9, None, lambda k, x: "evet" if x.doviz else None)], a)
     return a
 
 
@@ -302,6 +310,7 @@ KURAL = [
     ("Faizden sonra hissedara kalan", "Net borçtaki reel azalış + ödenen temettü + geri alım - ortaklardan alınan para. 2024, 2025 ve son 12 ayın ortalaması. Serbest nakit bankaya gidecek faizi içerir, bu içermez."),
     ("Güvenlik payı", "\"Var\": normal değer fiyatın en az 1,5 katı, kötü değer en az fiyat kadar. \"Sınırda\": kötü değer fiyatın 0,9-1 katı. Sınırlar yukarıda, değiştirebilirsin."),
     ("Satış için grafiğe bak", "Son iki çeyreğin ikisinde de reel FAVÖK geçen yılın en az %20 altında. Teknik sinyal değildir: işin bozulduğunu haber verir, grafiğe bakıp kararı sen verirsin. Dövizle rapor edende ve çeyreği eksik olanda ölçülmedi."),
+    ("Yatırım / yıpranma, 3 yıl", "Duran varlık alımı / amortisman (kira payı düşülmüş). 0,5'in altındaysa şirket eskiyeni yenilemiyor olabilir; nakdi bugün yüksek görünür, sonra düşer. Baraj gibi uzun ömürlü ve yeniden değerlenmiş varlıkta amortisman abartılıdır. Dağıtım şirketi şebeke yatırımını başka satıra yazar (ARASE)."),
     ("Sıralama", "Güvenlik payı olan üstte. Aynı sonuçtakiler içinde, fiyatı düşenlerde net borcu olmayan önde; sonra uyarısı az olan."),
     ("Uyarılar (elemez)", None),
     ("borç FAVÖK'ün 2 katından çok", "Net borç / FAVÖK 2'nin üstünde."),
@@ -311,6 +320,7 @@ KURAL = [
     ("borcu artıyor", "Net borç / FAVÖK 2024'ten beri en az 0,5 artmış ve 1'in üstünde."),
     ("faizden sonra hissedara nakit kalmıyor", "Serbest nakdi artı ama üç yılda faizden sonra kalanı eksi: para alacaklıya gidiyor."),
     ("temettüsü kalan nakdinden çok", "Üç yılda ödediği temettü ve geri alım, faizden sonra hissedara kalandan fazla ve şirket net borçlu. Aradaki farkı borç kapatıyor."),
+    ("denetçi: ...", "Son yıllık raporda denetçi sınırlı olumlu görüş vermiş ya da şirketin ayakta kalmasıyla ilgili önemli belirsizlik yazmış."),
     ("döviz açığı", "Döviz borcu dövizli varlığından bir yıllık FAVÖK'ünden fazla büyük; yurt dışı satışı yarıdan az ya da bilinmiyor."),
     ("sık bedelli", "Son 5 yılın en az ikisinde bedelli sermaye artırımı. Tek bedelli uyarı değildir, yalnız \"Elle bakılacaklar\"da yazar."),
     ("büyümesi nakit yer", "FAVÖK marjı, işletme sermayesinin satışa oranından küçük."),
