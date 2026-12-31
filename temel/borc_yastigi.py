@@ -22,9 +22,9 @@ def uzaklik(E, D, s, T=1.0, m=0.0):
     return (np.log(V / D) + (m - sv ** 2 / 2) * T) / (sv * np.sqrt(T))
 
 
-def hesapla():
+def hesapla(holding=None):
     o, p = pd.read_csv(HAM / "katman/oynaklik.csv", index_col="kod"), pd.read_csv(HAM / "katman/pay.csv", index_col="kod")
-    d = isletme_sermayesi.hesapla().join(o[["s24", "s26"]].rename(columns={"s24": "oy24", "s26": "oy26"})).join(piyasa_degeri()).join(p.pay_mn)
+    d = isletme_sermayesi.hesapla(holding).join(o[["s24", "s26"]].rename(columns={"s24": "oy24", "s26": "oy26"})).join(piyasa_degeri()).join(p.pay_mn)
     D = d.net_borc.where(d.net_borc > 0)
     d["deger_borc"], d["uzaklik"] = d.piyasa_degeri / D + 1, uzaklik(d.piyasa_degeri, D, d.oy26)
     E24, D24 = d.p24 * d.pay_mn * TUFE_BILANCO / TUFE_2024, d.nb24.where(d.nb24 > 0)

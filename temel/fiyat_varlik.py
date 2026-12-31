@@ -27,8 +27,11 @@ def piyasa_degeri():
     return (d.fiyat * d.pay_mn * 1e6).rename("piyasa_degeri")
 
 
-def hesapla():
+def hesapla(holding=None):
+    """holding: holding_isletme.oku(); verilirse adında holding olan işletmeler de eklenir (yalnız katman_excel verir, sınamaların evreni değişmez)"""
     d = pd.DataFrame({x["k"]: {"fcf": x["fcf"] * 1e6} for x in cagkan_tarama.tara()[0]}).T
+    if holding is not None:
+        d = pd.concat([d, (holding[["fcf26"]] * 1e6).set_axis(["fcf"], axis=1)])
     d = d.join(pd.read_csv(HAM / "fiyat_varlik/girdi.csv", index_col="kod"))
     d = d.join(pd.read_csv(HAM / "bilanco.csv", index_col="kod")[["nakit", "net_borc", "kv_fin_borc"]])
     d = d.join(pd.read_csv(HAM / "nakit.csv", index_col="kod")["odenen_faiz"])

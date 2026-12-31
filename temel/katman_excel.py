@@ -28,6 +28,7 @@ import doviz_pozisyonu
 import bakim_yatirimi
 import fiyat_varlik
 import hissedar_nakdi
+import holding_isletme
 import temettu_degeri
 
 CIKTI = Path(__file__).resolve().parent.parent / "results/temel/2026-12-31/Katmanli_Hisse_Secimi.xlsx"
@@ -43,22 +44,25 @@ def nakit_degeri(dovizli):
     out, G, R = cagkan_deger.hazirla()
     pay = pd.read_csv(HAM / "katman/pay.csv", index_col="kod").pay_mn
     z, s = cagkan_deger.m.z, {}
+    satir = []
     for x in out:
-        k, g = x["k"], G[x["k"]]
-        h = cagkan_deger.hesapla(x, g, R[k])
+        g = G[x["k"]]
+        h = cagkan_deger.hesapla(x, g, R[x["k"]])
+        satir.append((x["k"], x["unvan"], h["ort"], x["fcf"] - z(g["fcf_komisyon"]) - z(g["fcf_fon"]), h["istirak"], z(x["azinlik"]), z(g["diger_borc"]), x["net_borc"] - z(x["borc"]), g["fcf25"], g["fcf24"]))
+    for k, x in holding_isletme.oku().iterrows():
+        satir.append((k, x.unvan, (x.fcf26 + x.fcf25 + x.fcf24) / 3 - x.fon, x.fcf26 - x.fon, x.istirak, x.azinlik, x.diger_borc, x.net_borc - x.kira_borcu, x.fcf25, x.fcf24))
+    for k, unvan, ort, son, istirak, azinlik, diger, borc, fcf25, fcf24 in satir:
         n = pay.get(k)
-        son = x["fcf"] - z(g["fcf_komisyon"]) - z(g["fcf_fon"])
-        ek = h["istirak"] - max(0, z(x["azinlik"])) - z(g["diger_borc"]) - DEVLET_BORCU.get(k, 0)
-        borc = x["net_borc"] - z(x["borc"])
-        ort, e40 = h["ort"], ek - .6 * h["istirak"]
+        ek = istirak - max(0, azinlik) - diger - DEVLET_BORCU.get(k, 0)
+        e40 = ek - .6 * istirak
         # 1. yol, firma: serbest nakit / getiri - net borç. 2. yol, hissedar (katman 14): faizden sonra kalan / getiri; borç düşülmez, net nakit varsa eklenir
         n1, k1 = (ort / .07 - borc + ek, min(ort, son) / .10 - borc + e40) if ort > 0 else (np.nan, np.nan)
         o, o26 = (akis.ort_h.get(k, np.nan), akis.s26.get(k, np.nan)) if k not in dovizli else (np.nan, np.nan)
         n2, k2 = o / .07 + max(0, -borc) + ek, min(o, o26) / .10 + max(0, -borc) + e40
         k1, k2 = np.fmin(n1, k1), np.fmin(n2, k2)   # eksi nakitte %10'a bölmek kötüyü normalden iyi göstermesin
         odeme = -(akis.loc[k, ["h24", "h25", "h26"]].fillna(0).mean()) if k in akis.index else 0.0
-        s[k] = {"odeme": odeme, "unvan": x["unvan"], "fcf_ort": ort, "fcf_son": son, "istirak": h["istirak"], "hissedar": o, "hissedar_son": o26, "suphe": bool(akis.suphe.get(k, False)), "firma_n": n1 / n, "hissedar_n": n2 / n,
-                "nd_n": np.nan if pd.isna(n1) else np.fmin(n1, n2) / n, "nd_k": np.nan if pd.isna(k1) else np.fmin(k1, k2) / n, "fcf25": g["fcf25"], "fcf24": g["fcf24"]}
+        s[k] = {"odeme": odeme, "unvan": unvan, "fcf_ort": ort, "fcf_son": son, "istirak": istirak, "hissedar": o, "hissedar_son": o26, "suphe": bool(akis.suphe.get(k, False)), "firma_n": n1 / n, "hissedar_n": n2 / n,
+                "nd_n": np.nan if pd.isna(n1) else np.fmin(n1, n2) / n, "nd_k": np.nan if pd.isna(k1) else np.fmin(k1, k2) / n, "fcf25": fcf25, "fcf24": fcf24}
     return pd.DataFrame(s).T.infer_objects()
 
 
@@ -71,8 +75,9 @@ def temettu():
 def veri():
     f = pd.read_csv(HAM / "katman/pay.csv", index_col="kod")
     dd = derin_deger.hesapla()
-    a = borc_yastigi.hesapla()
-    fv = fiyat_varlik.hesapla()
+    hl = holding_isletme.oku()
+    a = borc_yastigi.hesapla(hl)
+    fv = fiyat_varlik.hesapla(hl)
     d = f.join(dd[["pddd", "nvd", "pd_nvd", "fd_nf", "sektor_c", "erime", "doviz", "son4"]], how="left")
     d["sektor"] = pd.read_csv(HAM / "piyasa.csv", index_col="kod").sektor.reindex(d.index)
     d = d.join(fv[["getiri", "favok_deg", "is_saglam", "fcf", "borc_favok", "borc_uyarisi", "faiz_kat", "odenen_faiz", "f26", "dayanir"]])
@@ -331,7 +336,7 @@ def derin(wb, d):
 def butun(wb, d, ana, ucuz_degil, nk, dr):
     a = d[d.unvan.notna() & (d.borc_favok.notna() | d.pddd.notna())].sort_index()
     liste = lambda k, x: ", ".join(t for t, v in (("Ana liste", k in ana.index), ("Ucuz çıkmayan", k in ucuz_degil.index), ("Nakdi eksi", k in nk.index), ("Derin değer", k in dr.index and dr.durum[k] < 2)) if v) or None
-    sayfa(wb, "Bütün şirketler", "Bütün şirketler", "Katmanların ölçüleri tek satırda. Banka, sigorta ve aracı kurumlar yok; gayrimenkul ve holdingde yalnız varlık ölçüleri var. Süzgeçle kendi listeni çıkarabilirsin.",
+    sayfa(wb, "Bütün şirketler", "Bütün şirketler", "Katmanların ölçüleri tek satırda. Banka, sigorta ve aracı kurumlar yok; gayrimenkulde ve sahip olduğu paylarla değerlenen holdinglerde borç ve faiz ölçüleri yok. Süzgeçle kendi listeni çıkarabilirsin.",
           KIMLIK + [("Hangi listede", 18, None, liste), FIYAT, ("İki yıllık reel getiri", 9, YUZDE, al("getiri")), ("FAVÖK, 2024'e göre reel", 10, YUZDE, lambda k, x: x.favok_deg if not x.favok_deg >= 10 else ">%1.000"),
                     ("Serbest nakit, son 12 ay (mn TL)", 12, TAM, lambda k, x: x.fcf / 1e6), ("Serbest nakit, 3 yıl ort. (mn TL)", 11, TAM, al("fcf_ort")), ("Faizden sonra hissedara kalan, 3 yıl ort. (mn TL)", 13, TAM, al("hissedar")), ("FAVÖK'ün nakde dönen payı", 10, YUZDE, lambda k, x: x.fcf / x.f26 if x.f26 > 0 else None), ("PD/DD", 8, "0.00", al("pddd")),
                     ("Temettü/fiyat, normal", 10, ORAN, lambda k, x: x.td_n / x.fiyat), ("Temettü/fiyat, kötü", 10, ORAN, lambda k, x: x.td_k / x.fiyat),
@@ -379,7 +384,8 @@ KURAL = [
     ("Sınırlar", None),
     ("Fiyat ve bilanço", "Fiyatlar 30.12.2026 kapanışı, bilançolar 2026/9. Tutarlar 2026/9 alım gücüyle. Eylül'den sonraki borç, bedelli ve satışlar burada yok."),
     ("Geçmiş sınamaları", "Yalnız bugün borsada olan şirketlerle yapıldı; batanlar yok, sonuçlar olduğundan iyi görünür."),
-    ("Holdingler", "Adında holding olan şirketler (DEVA, PETKM, TAVHL, TKFEN gibi kendi işini yapanlar da) FAVÖK ve nakit ölçülerine girmiyor; ucuz olup olmadıkları bu yüzden bilinmiyor. Yalnız varlık ölçüleri var."),
+    ("Holding adlı işletmeler", "Karar: adında ya da sektöründe holding olup kendi işini yapan 21 şirket nakit ölçüsüne girdi: " + ", ".join(holding_isletme.SIRKET) + ". 2025 rakamları KAP raporlarıyla karşılaştırıldı."),
+    ("Öteki holdingler", "KCHOL ve SAHOL gibi değeri sahip olduğu paylardan gelen, finans işi olan ya da özkaynağının çoğu başka ortakların olanlar nakitle ölçülmedi; ucuz olup olmadıkları burada söylenmiyor. Yalnız varlık ölçüleri var."),
     ("Uyarısız olmak", "Temiz demek değil, ölçtüklerimizde takılmadı demek. Dava, ilişkili taraf ve ortaklık yapısına bakılmadı."),
 ]
 

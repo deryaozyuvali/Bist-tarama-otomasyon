@@ -4,11 +4,11 @@
   dediği ile bizim eklediğimiz ayrı yazılır, BIST verisiyle sınanır, önceki katmanlarla çelişki kullanıcıyla tartışılır ve karar belgeye işlenir.
   Yazıların metni depoya konmaz. Hesaplar `temel/` içinde: 1 `temettu_degeri.py`, 2 `fiyat_varlik.py`,
   3 `isletme_sermayesi.py`, 5 `bilesik_getiri.py`, 6 `perakende.py`, 7 `sermaye_yapisi.py` ve `doviz_pozisyonu.py`, 8 `bayes.py`, 9 `guvenlik_marji.py`,
-  10 `terminal_deger.py`, 11 `derin_deger.py`, 12 `firsat_maliyeti.py`, 13 `borc_yastigi.py`, 14 `hissedar_nakdi.py`, 6.4 ve 11.6 (yatırım/yıpranma, denetçi görüşü) `bakim_yatirimi.py`. Metodolojinin kendi Excel'i `katman_excel.py`
+  10 `terminal_deger.py`, 11 `derin_deger.py`, 12 `firsat_maliyeti.py`, 13 `borc_yastigi.py`, 14 `hissedar_nakdi.py`, 6.4 ve 11.6 (yatırım/yıpranma, denetçi görüşü) `bakim_yatirimi.py`. Holding adlı 21 işletmenin nakdi `holding_isletme.py` (yalnız katman Excel'inde; Çağkan ve adil değer evreni değişmez). Metodolojinin kendi Excel'i `katman_excel.py`
   (`Katmanli_Hisse_Secimi.xlsx`); fiyat ve pay sayısı `ham/katman/pay.csv`'den, yenilenince bütün katmanlar aynı güne gelir. Satış kararını kullanıcı grafikten elle verir: Excel yalnız işi bozulanı haber verir ("Satış için grafiğe bak"), otomatik teknik sinyal ya da sınama kurulmaz (kullanıcının talimatı). Sık bedelli = 5 yılda en az iki yılda; tek bedelli sık değildir (kullanıcı). Geçmiş sınamalarında yalnız bugün borsada olan şirketler var. Belgenin sonundaki "Açık" satırlar kullanıcının kararını bekliyor.
 - **KAP raporu indirmeden önce arşive bak:** `temel/ham/kap/` içinde 2026/9 döneminin 577 rapor metni ve
   568 KAP tablosu, 496 şirketin 2025/12 rapor metni (478'inin tablosu), 467 şirketin 2025/9 tablosu (özel dönemlilerde 2025/3 ya da
-  2025/6) ve 15 şirketin 2025/9 rapor metni var. `python3 temel/kap_rapor.py ac KLASOR` hepsini açar; `indir` yalnız klasörde olmayanları
+  2025/6) ve 15 şirketin 2025/9 rapor metni var; ayrıca holding adlı 21 işletmenin 2025/9 ve 2025/12 raporu ve tablosu (`*_holding_2025`). `python3 temel/kap_rapor.py ac KLASOR` hepsini açar; `indir` yalnız klasörde olmayanları
   indirir, `sakla` yenileri arşive ekler. GYO'lar KAP'a solo ve konsolide iki rapor koyar: hep konsolide olan alınır. Yeni halka arz olanın
   2025 yıllık raporu izahnamenin ekindedir (`izahname_2025.csv`; taranmış olanların okunan rakamları da orada).
 - **Çağkan'ın FD/FAVÖK ve FD/FCF hesabı:** `temel/cagkan_excel.py` bütün evrenin Excel'ini üretir,

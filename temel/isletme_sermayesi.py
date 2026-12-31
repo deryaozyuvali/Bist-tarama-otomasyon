@@ -28,10 +28,14 @@ def kendi(k, w):
     return np.where(k <= 0, 0.0, np.where(w <= k, np.inf, k / (w - k).where(w > k)))
 
 
-def hesapla():
-    d = fiyat_varlik.hesapla().join(pd.read_csv(HAM / "isletme_sermayesi/girdi.csv", index_col="kod"))
-    d = d.join(pd.read_csv(HAM / "cagkan/deger_girdi.csv", index_col="kod")[["efk", "efk24"]])
-    d = d.join(pd.DataFrame(cagkan_tarama.tara()[0]).set_index("k")[["favok_net", "kira_favok", "yat", "pd", "fd"]])
+def hesapla(holding=None):
+    d = fiyat_varlik.hesapla(holding).join(pd.read_csv(HAM / "isletme_sermayesi/girdi.csv", index_col="kod"))
+    g = pd.read_csv(HAM / "cagkan/deger_girdi.csv", index_col="kod")[["efk", "efk24"]]
+    x = pd.DataFrame(cagkan_tarama.tara()[0]).set_index("k")[["favok_net", "kira_favok", "yat", "pd", "fd"]]
+    if holding is not None:
+        g = pd.concat([g, holding[["efk"]]])
+        x = pd.concat([x, pd.DataFrame({"favok_net": holding.favok - holding.kira, "kira_favok": holding.kira, "yat": holding.yat})])
+    d = d.join(g).join(x)
     d = d[(d.s26 > 0) & d.efk.notna()].copy()
     sifir = lambda c: d[c].fillna(0)
     d["nis"] = sifir("alacak") + sifir("stok") - sifir("borc")
