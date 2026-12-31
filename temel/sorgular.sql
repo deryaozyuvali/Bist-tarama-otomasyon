@@ -169,3 +169,22 @@ SELECT kod, MAX(CASE WHEN zaman_utc < TIMESTAMP '2025-01-01 00:00:00' THEN kapan
 FROM mumlar_gunluk_gh WHERE kod IN (SELECT hisse_senedi_kodu FROM hisse_senetleri) AND ((zaman_utc >= TIMESTAMP '2024-12-30 12:00:00' AND zaman_utc < TIMESTAMP '2024-12-31 12:00:00')
 OR (zaman_utc >= TIMESTAMP '2026-12-29 12:00:00' AND zaman_utc < TIMESTAMP '2026-12-30 12:00:00')) GROUP BY kod ORDER BY kod LIMIT 300;
 -- f24 (2024/12), f259 (2025/9), f25 (2025/12), f26 (2026/9): gelir tablosu 'FAVÖK' try_ttm; fd24, fd26: fonksiyonel para birimi USD/EUR olanlarda usd_ttm/eur_ttm.
+
+-- ===================== Katman 3-11 (metodoloji/METODOLOJI.md) =====================
+-- Hepsi 300'erlik sayfalarla; bilanço ve gelir tablosu 2026/9 alım gücüyle TL.
+-- ham/isletme_sermayesi/girdi.csv: 2024/12 ve 2025/9, 2025/12, 2026/3, 2026/6, 2026/9 bilanço kalemlerinin toplamı ve dönem sayısı (ortalama için); gelir ve nakit akışı 2024/12 ve 2026/9 try_ttm
+-- (Satış Gelirleri, FAVÖK, vergi, ödenen faiz, işletme sermayesi değişimi).
+-- ham/perakende/girdi.csv: BIMAS, MGROS, SOKM, CRFSA, BIZIM; 2017-2026, aynı kalemler ve kira ödemesi.
+-- ham/bilesik/yil_sonu.csv: her yıl 20-30 Aralık arasındaki son kapanış (mumlar_gunluk_gh). ham/bayes/fiyat.csv: aynı tablodan bilanço son günlerine göre dokuz tarih.
+-- ham/bayes/favok_ceyrek.csv: 'FAVÖK' try_ceyreklik / 1e6, 2022/4 - 2026/9.
+-- ham/sermaye_yapisi/bedelli.csv: yıl başına bedelli oranı toplamı (ihrac_orani > 0), 2017-2026.
+-- ham/guvenlik/carpan_yil_sonu.csv (pddd, fd_favok) ve fk_yil_sonu.csv (fk): hisse_senedi_tarihsel_carpanlar, her yıl 20-30 Aralık'taki son satır (ROW_NUMBER).
+-- ham/guvenlik/ozkaynak.csv: 'Ana Ortaklığa Ait Özkaynaklar' try_donemsel / 1e6; 2023/12, 2024/9, 2024/12, 2025/9, 2025/12, 2026/9.
+-- ham/guvenlik/beta.csv: günlük getirinin bütün hisselerin eşit ağırlıklı ortalamasına göre eğimi, 2025-2026.
+WITH g AS (SELECT kod, zaman_utc, kapanis / NULLIF(LAG(kapanis) OVER (PARTITION BY kod ORDER BY zaman_utc), 0) - 1 r FROM mumlar_gunluk_gh
+WHERE zaman_utc >= '2024-12-30 12:00' AND zaman_utc < '2026-12-30 12:00' AND kod IN (SELECT hisse_senedi_kodu FROM hisse_senetleri)), p AS (SELECT zaman_utc, AVG(r) m FROM g GROUP BY zaman_utc)
+SELECT g.kod, REGR_SLOPE(g.r, p.m) beta, CORR(g.r, p.m) kor, COUNT(g.r) n FROM g JOIN p ON p.zaman_utc = g.zaman_utc GROUP BY g.kod HAVING COUNT(g.r) > 350 ORDER BY g.kod LIMIT 300;
+-- ham/doviz/pozisyon.csv: KAP rapor metinlerinden (python3 temel/doviz_pozisyonu.py oku KLASOR). ham/doviz/yurtdisi.csv:
+SELECT hisse_senedi_kodu kod, ROUND(SUM(CASE WHEN kalem='Yurt Dışı Satışlar' THEN CAST(try_ttm AS numeric) END)/1000000,1) yd, ROUND(SUM(CASE WHEN kalem='Yurt İçi Satışlar' THEN CAST(try_ttm AS numeric) END)/1000000,1) yi,
+ROUND(SUM(CASE WHEN kalem='Satış Gelirleri' THEN CAST(try_ttm AS numeric) END)/1000000,1) s FROM hisse_finansal_tablolari_gelir_tablosu_kalemleri
+WHERE yil=2026 AND ay=9 AND kalem IN ('Yurt Dışı Satışlar','Yurt İçi Satışlar','Satış Gelirleri') GROUP BY hisse_senedi_kodu ORDER BY hisse_senedi_kodu LIMIT 300;

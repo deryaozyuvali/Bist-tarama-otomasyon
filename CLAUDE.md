@@ -2,7 +2,9 @@
 
 - **Hisse seçim metodolojisi (yazılardan, katman katman):** `metodoloji/METODOLOJI.md`. Kullanıcının gönderdiği her yazı yeni bir katman: yazarın
   dediği ile bizim eklediğimiz ayrı yazılır, BIST verisiyle sınanır, önceki katmanlarla çelişki kullanıcıyla tartışılır ve karar belgeye işlenir.
-  Yazıların metni depoya konmaz. Hesaplar: katman 1 `temel/temettu_degeri.py`, katman 2 `temel/fiyat_varlik.py`.
+  Yazıların metni depoya konmaz. Hesaplar `temel/` içinde: 1 `temettu_degeri.py`, 2 `fiyat_varlik.py`,
+  3 `isletme_sermayesi.py`, 5 `bilesik_getiri.py`, 6 `perakende.py`, 7 `sermaye_yapisi.py` ve `doviz_pozisyonu.py`, 8 `bayes.py`, 9 `guvenlik_marji.py`,
+  10 `terminal_deger.py`, 11 `derin_deger.py`. Geçmiş sınamalarında yalnız bugün borsada olan şirketler var. Belgenin sonundaki "Açık" satırlar kullanıcının kararını bekliyor.
 - **KAP raporu indirmeden önce arşive bak:** `temel/ham/kap/` içinde 2026/9 döneminin 577 rapor metni ve
   568 KAP tablosu, 496 şirketin 2025/12 rapor metni (478'inin tablosu), 467 şirketin 2025/9 tablosu (özel dönemlilerde 2025/3 ya da
   2025/6) ve 15 şirketin 2025/9 rapor metni var. `python3 temel/kap_rapor.py ac KLASOR` hepsini açar; `indir` yalnız klasörde olmayanları
