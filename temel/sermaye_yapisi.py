@@ -10,7 +10,7 @@ import pandas as pd
 
 import bilesik_getiri
 import isletme_sermayesi
-from fiyat_varlik import HAM
+from fiyat_varlik import HAM, piyasa_degeri
 
 
 def altta(v):
@@ -44,7 +44,7 @@ def main():
     d["faiz_pay"] = -d.odenen_faiz / d.f26.where(d.f26 > 0)
     print("bugün ödenen faiz FAVÖK'ün yarısını geçen", int((d.faiz_pay > .5).sum()), "| FAVÖK'ten çok faiz ödeyen", int((d.faiz_pay > 1).sum()), "| ikisi de sayılabilen", int(d.faiz_pay.notna().sum()))
     p = pd.read_csv(HAM / "piyasa.csv", index_col="kod")
-    a = isletme_sermayesi.hesapla().join(p[["piyasa_degeri", "temettu_yil_5y", "son_bedelli"]])
+    a = isletme_sermayesi.hesapla().join(p[["temettu_yil_5y", "son_bedelli"]]).join(piyasa_degeri())
     a["nn"] = -a.net_borc / a.piyasa_degeri
     print("\nNet nakdi piyasa değerinin %30'unu geçen", int((a.nn > .3).sum()), "| bunlardan beş yılda hiç temettü ödemeyen:")
     z = a[(a.nn > .3) & (a.temettu_yil_5y == 0)].sort_values("nn", ascending=False)

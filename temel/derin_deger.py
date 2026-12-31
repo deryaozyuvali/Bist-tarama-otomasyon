@@ -4,13 +4,13 @@
 
 Temkinli net varlık [oranlar bizim]: nakit %100, ticari alacak %75, stok %50, öteki varlıklar (makine, bina, arsa, iştirak) %40, maddi olmayan ve kullanım hakkı 0; eksi
 bütün yükümlülükler ve azınlık payı. 1. iskonto: piyasa değeri bunun yarısından az. 2. iskonto (teyit): FD / normal FAVÖK, sektör ortancasının yarısından az;
-normal FAVÖK = 2023/3-2026/9 arası 15 çeyreğin reel ortalaması x 4 (yoksa ya da eksiyse teyit yok). Erime: ana ortaklık özkaynağının 2023/12-2026/9 yıllık reel değişimi.
-Girdi: temel/ham/bilanco.csv, piyasa.csv, bayes/favok_ceyrek.csv, guvenlik/ozkaynak.csv, sermaye_yapisi/bedelli.csv.
+normal FAVÖK = 2023/3-2026/9 arası 15 çeyreğin reel ortalaması x 4 (yoksa, eksiyse ya da çeyreklerin yarısından çoğu eksiyse teyit yok: EUHOL'ün ortalaması tek çeyrekten geliyor). Erime: ana ortaklık özkaynağının 2023/12-2026/9 yıllık reel değişimi.
+Girdi: temel/ham/bilanco.csv, piyasa.csv (sektör, temettü), katman/pay.csv (30.12.2026 fiyatı ve pay sayısı), bayes/favok_ceyrek.csv, guvenlik/ozkaynak.csv, sermaye_yapisi/bedelli.csv.
 Bakılmayanlar, elle: denetçi görüşü, ilişkili taraf alacağı, imtiyazlı pay, dava. Dövizle rapor edenlerde erime TL'ye çevrim yüzünden yanıltır (işaretli).
 """
 import pandas as pd
 
-from fiyat_varlik import HAM
+from fiyat_varlik import HAM, piyasa_degeri
 
 ORAN = {"nakit": 1.0, "tic_alacak": .75, "stok": .5}
 OTEKI = .40
@@ -22,15 +22,16 @@ def oku(ad):
 
 def hesapla():
     b, p = oku("bilanco.csv"), oku("piyasa.csv")
-    d = b.join(p[["piyasa_degeri", "sektor", "temettu_yil_5y"]]).dropna(subset=["aktif", "ozk", "ana_ozk", "piyasa_degeri"])
+    d = b.join(p[["sektor", "temettu_yil_5y"]]).join(piyasa_degeri()).dropna(subset=["aktif", "ozk", "ana_ozk", "piyasa_degeri"])
     d = d[d.sektor != "Aracı Kurum"].copy()   # kasadaki para müşterinin
     s = d[["nakit", "tic_alacak", "stok", "modv", "kullanim_hakki", "azinlik_ozk", "net_borc"]].fillna(0)
     d["nvd"] = sum(s[k] * v for k, v in ORAN.items()) + OTEKI * (d.aktif - s[["nakit", "tic_alacak", "stok", "modv", "kullanim_hakki"]].sum(axis=1)) - (d.aktif - d.ozk) - s.azinlik_ozk
     d["pd_nvd"], d["pddd"] = d.piyasa_degeri / d.nvd.where(d.nvd > 0), d.piyasa_degeri / d.ana_ozk.where(d.ana_ozk > 0)
     q = oku("bayes/favok_ceyrek.csv").drop(columns="q224")
-    d["nf"] = (q.mean(axis=1) * 4e6).where(q.notna().sum(axis=1) >= 12).reindex(d.index)
+    d["nf"] = (q.mean(axis=1) * 4e6).where((q.notna().sum(axis=1) >= 12) & ((q > 0).sum(axis=1) >= q.notna().sum(axis=1) / 2)).reindex(d.index)
     d["fd_nf"] = ((d.piyasa_degeri + s.net_borc + s.azinlik_ozk) / d.nf.where(d.nf > 0))
-    d["sektor_c"] = d.fd_nf.where(d.fd_nf > 0).groupby(d.sektor).transform("median")
+    c = d.fd_nf.where((d.fd_nf > 0) & (d.fd_nf <= 30))   # 30'un üstü anlamsız (cagkan_deger.EN_COK)
+    d["sektor_c"] = c.groupby(d.sektor).transform("median").where(c.groupby(d.sektor).transform("count") >= 5, c.median())   # beşten az şirketli sektörde bütün şirketler
     o = oku("guvenlik/ozkaynak.csv").reindex(d.index)
     d["erime"] = (o.o26 / o.o23.where(o.o23 > 0)).where(o.o26 > 0) ** (1 / 2.75) - 1
     d["son4"] = q[["q254", "q261", "q262", "q263"]].sum(axis=1, min_count=4).reindex(d.index)

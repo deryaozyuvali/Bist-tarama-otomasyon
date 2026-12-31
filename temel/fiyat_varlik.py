@@ -21,6 +21,12 @@ TUFE_2024, TUFE_2026 = 2684.55, 3513.87 * 1.30   # 2026 sonu: kullanıcının %3
 AMORTISMANSIZ = ["ERBOS", "KRTEK", "PKENT", "USAK", "YAYLA"]
 
 
+def piyasa_degeri():
+    """TL, 30.12.2026 kapanışı x güncel pay sayısı (ham/katman/pay.csv; Evo hisse_senetleri.odenmis_sermaye)"""
+    d = pd.read_csv(HAM / "katman/pay.csv", index_col="kod")
+    return (d.fiyat * d.pay_mn * 1e6).rename("piyasa_degeri")
+
+
 def hesapla():
     d = pd.DataFrame({x["k"]: {"fcf": x["fcf"] * 1e6} for x in cagkan_tarama.tara()[0]}).T
     d = d.join(pd.read_csv(HAM / "fiyat_varlik/girdi.csv", index_col="kod"))

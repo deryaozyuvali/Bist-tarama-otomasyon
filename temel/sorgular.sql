@@ -188,3 +188,8 @@ SELECT g.kod, REGR_SLOPE(g.r, p.m) beta, CORR(g.r, p.m) kor, COUNT(g.r) n FROM g
 SELECT hisse_senedi_kodu kod, ROUND(SUM(CASE WHEN kalem='Yurt Dışı Satışlar' THEN CAST(try_ttm AS numeric) END)/1000000,1) yd, ROUND(SUM(CASE WHEN kalem='Yurt İçi Satışlar' THEN CAST(try_ttm AS numeric) END)/1000000,1) yi,
 ROUND(SUM(CASE WHEN kalem='Satış Gelirleri' THEN CAST(try_ttm AS numeric) END)/1000000,1) s FROM hisse_finansal_tablolari_gelir_tablosu_kalemleri
 WHERE yil=2026 AND ay=9 AND kalem IN ('Yurt Dışı Satışlar','Yurt İçi Satışlar','Satış Gelirleri') GROUP BY hisse_senedi_kodu ORDER BY hisse_senedi_kodu LIMIT 300;
+-- ham/katman/pay.csv: hisse_senetleri.odenmis_sermaye / 1e6; fiyat = ham/fiyat_varlik/girdi.csv p26 (30.12.2026), yoksa son_fiyat. ham/katman/unvan.csv: hisse_senetleri.unvan, cagkan/girdi.csv'de olmayanlar.
+-- ham/katman/oynaklik.csv: günlük getirinin standart sapması, 2024 (s24) ve 2026 (s26):
+WITH g AS (SELECT kod, zaman_utc, LN(kapanis / NULLIF(LAG(kapanis) OVER (PARTITION BY kod ORDER BY zaman_utc), 0)) r FROM mumlar_gunluk_gh WHERE zaman_utc >= '2023-12-28 12:00' AND zaman_utc < '2026-12-30 12:00'
+AND kapanis > 0 AND kod IN (SELECT hisse_senedi_kodu FROM hisse_senetleri)) SELECT kod, ROUND(CAST(STDDEV(CASE WHEN zaman_utc < '2024-12-31 12:00' THEN r END) AS numeric),5) s24,
+ROUND(CAST(STDDEV(CASE WHEN zaman_utc >= '2025-12-31 12:00' THEN r END) AS numeric),5) s26 FROM g GROUP BY kod ORDER BY kod LIMIT 300;
